@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import photoSrc from './photo.jpeg';
 
 const CV = {
@@ -96,7 +96,18 @@ const CV = {
   ],
 };
 
-const App = () => (
+const App = () => {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.1 }
+    );
+    els.forEach(el => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+
+  return (
   <div className="page-bg">
     <style>{`
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
@@ -456,6 +467,82 @@ const App = () => (
         font-weight: 500;
       }
 
+      /* ── Animations ── */
+      @keyframes slideInLeft {
+        from { opacity: 0; transform: translateX(-28px); }
+        to   { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes slideInRight {
+        from { opacity: 0; transform: translateX(28px); }
+        to   { opacity: 1; transform: translateX(0); }
+      }
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Page entrance */
+      .sidebar { animation: slideInLeft 0.65s cubic-bezier(0.22,1,0.36,1) both; }
+      .content { animation: slideInRight 0.65s cubic-bezier(0.22,1,0.36,1) 0.08s both; }
+
+      /* Sidebar children cascade in */
+      .sidebar > * { opacity: 0; animation: fadeUp 0.45s ease forwards; }
+      .sidebar > *:nth-child(1) { animation-delay: 0.2s; }
+      .sidebar > *:nth-child(2) { animation-delay: 0.3s; }
+      .sidebar > *:nth-child(3) { animation-delay: 0.4s; }
+      .sidebar > *:nth-child(4) { animation-delay: 0.5s; }
+      .sidebar > *:nth-child(5) { animation-delay: 0.6s; }
+      .sidebar > *:nth-child(6) { animation-delay: 0.7s; }
+      .sidebar > *:nth-child(7) { animation-delay: 0.8s; }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+      .reveal.visible { opacity: 1; transform: translateY(0); }
+
+      /* Photo zoom on hover */
+      .photo-wrap img { transition: transform 0.6s ease; }
+      .photo-wrap:hover img { transform: scale(1.05); }
+
+      /* Skill / digital tag hover */
+      .skill-tag {
+        transition: background 0.2s, transform 0.2s;
+        cursor: default;
+      }
+      .skill-tag:hover { background: #3C3C3E; transform: translateY(-2px); }
+
+      .digital-tag {
+        transition: background 0.2s, border-color 0.2s, transform 0.2s;
+        cursor: default;
+      }
+      .digital-tag:hover { background: rgba(156,163,175,0.22); transform: translateY(-2px); }
+
+      /* Interest hover */
+      .interest-item { transition: transform 0.25s ease; cursor: default; }
+      .interest-item:hover { transform: translateY(-6px); }
+      .interest-icon { display: inline-block; transition: transform 0.25s ease; }
+      .interest-item:hover .interest-icon { transform: scale(1.2); }
+
+      /* Contact icon bounce */
+      .contact-icon-box { transition: transform 0.2s ease; }
+      .contact-item:hover .contact-icon-box { transform: scale(1.12) rotate(-4deg); }
+
+      /* Experience entry left-border reveal */
+      .exp-entry {
+        border-left: 2px solid transparent;
+        padding-left: 10px;
+        margin-left: -12px;
+        transition: border-color 0.3s ease;
+      }
+      .exp-entry:hover { border-left-color: #FF0066; }
+
+      /* Cert link arrow slide */
+      .cert-link { transition: color 0.2s, letter-spacing 0.2s; }
+      .cert-link:hover { color: #FF0066; text-decoration: none; letter-spacing: 0.06em; }
+
       /* ── Responsive ── */
       @media (max-width: 680px) {
         .page-bg { padding: 0; align-items: stretch; }
@@ -628,7 +715,7 @@ const App = () => (
       {/* ── CONTENT ── */}
       <main className="content">
         {/* Name + title */}
-        <div className="content-header">
+        <div className="content-header reveal">
           <h1 className="content-name">
             {CV.name.first} <strong>{CV.name.last}</strong>
           </h1>
@@ -636,14 +723,14 @@ const App = () => (
         </div>
 
         {/* Profile */}
-        <div className="c-section">
+        <div className="c-section reveal">
           <h2 className="c-heading">Profile</h2>
           <div className="c-accent" />
           <p className="profile-text">{CV.summary}</p>
         </div>
 
         {/* Work Experience */}
-        <div className="c-section">
+        <div className="c-section reveal">
           <h2 className="c-heading">Work Experience</h2>
           <div className="c-accent" />
           {CV.experience.map((job, i) => (
@@ -661,7 +748,7 @@ const App = () => (
         </div>
 
         {/* Volunteering */}
-        <div className="c-section">
+        <div className="c-section reveal">
           <h2 className="c-heading">Volunteering</h2>
           <div className="c-accent" />
           {CV.volunteering.map((v, i) => (
@@ -679,7 +766,7 @@ const App = () => (
         </div>
 
         {/* Certifications */}
-        <div className="c-section">
+        <div className="c-section reveal">
           <h2 className="c-heading">Certifications</h2>
           <div className="c-accent" />
           {CV.certifications.map((cert, i) => (
@@ -695,7 +782,7 @@ const App = () => (
         </div>
 
         {/* Interests */}
-        <div className="c-section">
+        <div className="c-section reveal">
           <h2 className="c-heading">Interests</h2>
           <div className="c-accent" />
           <div className="interests-row">
@@ -710,6 +797,7 @@ const App = () => (
       </main>
     </div>
   </div>
-);
+  );
+};
 
 export default App;
