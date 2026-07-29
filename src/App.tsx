@@ -1,7 +1,55 @@
 import React, { useEffect } from 'react';
 import photoSrc from './photo.jpeg';
 
-const CV = {
+interface Education {
+  degree: string;
+  school: string;
+  years: string;
+}
+
+interface ExperienceEntry {
+  title: string;
+  company: string;
+  years: string;
+  points: string[];
+}
+
+interface Certification {
+  name: string;
+  issuer: string;
+  date: string;
+  link: string;
+}
+
+interface Interest {
+  icon: string;
+  label: string;
+}
+
+interface Contact {
+  phone: string;
+  email: string;
+  location: string;
+  linkedin: string;
+  github: string;
+}
+
+interface CVData {
+  name: { first: string; last: string };
+  title: string;
+  summary: string;
+  contact: Contact;
+  education: Education[];
+  skills: string[];
+  digitalSkills: string[];
+  languages: string[];
+  experience: ExperienceEntry[];
+  volunteering: ExperienceEntry[];
+  certifications: Certification[];
+  interests: Interest[];
+}
+
+const CV: CVData = {
   name: { first: 'Vlad-Ioan', last: 'Codreanu' },
   title: 'Growth-focused',
   summary: `I am a responsible and motivated individual with a strong focus on efficiency and collaboration. I adapt easily to new environments, communicate clearly, and take ownership of my responsibilities to achieve consistent results.`,
@@ -96,14 +144,14 @@ const CV = {
   ],
 };
 
-const App = () => {
+const App: React.FC = () => {
   useEffect(() => {
-    const els = document.querySelectorAll('.reveal');
+    const els = document.querySelectorAll<HTMLElement>('.reveal');
     const obs = new IntersectionObserver(
-      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); }),
       { threshold: 0.1 }
     );
-    els.forEach(el => obs.observe(el));
+    els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
   }, []);
 
@@ -160,7 +208,9 @@ const App = () => {
         object-fit: cover;
         object-position: 65% 70%;
         display: block;
+        transition: transform 0.6s ease;
       }
+      .photo-wrap:hover img { transform: scale(1.05); }
 
       .role-badge {
         background: #9CA3AF;
@@ -215,11 +265,7 @@ const App = () => {
       .edu-years { font-size: 10px; color: #666; }
 
       /* Skills tags */
-      .skill-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
+      .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
       .skill-tag {
         font-size: 9px;
         font-weight: 600;
@@ -228,7 +274,10 @@ const App = () => {
         border-radius: 3px;
         padding: 3px 7px;
         letter-spacing: 0.03em;
+        cursor: default;
+        transition: background 0.2s, transform 0.2s;
       }
+      .skill-tag:hover { background: #3C3C3E; transform: translateY(-2px); }
 
       /* Languages */
       .lang-item {
@@ -252,11 +301,7 @@ const App = () => {
       .lang-item:last-child { margin-bottom: 0; }
 
       /* Digital Skills */
-      .digital-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-      }
+      .digital-tags { display: flex; flex-wrap: wrap; gap: 6px; }
       .digital-tag {
         font-size: 9px;
         font-weight: 600;
@@ -266,7 +311,10 @@ const App = () => {
         border-radius: 3px;
         padding: 3px 7px;
         letter-spacing: 0.03em;
+        cursor: default;
+        transition: background 0.2s, border-color 0.2s, transform 0.2s;
       }
+      .digital-tag:hover { background: rgba(156,163,175,0.22); transform: translateY(-2px); }
 
       /* Contact */
       .contact-item {
@@ -286,7 +334,9 @@ const App = () => {
         justify-content: center;
         font-size: 12px;
         flex-shrink: 0;
+        transition: transform 0.2s ease;
       }
+      .contact-item:hover .contact-icon-box { transform: scale(1.12) rotate(-4deg); }
       .contact-info { display: flex; flex-direction: column; }
       .contact-label {
         font-size: 9px;
@@ -316,7 +366,6 @@ const App = () => {
         gap: 22px;
       }
 
-      .content-header { }
       .content-name {
         font-size: 30px;
         font-weight: 300;
@@ -337,7 +386,6 @@ const App = () => {
       }
 
       /* Sections */
-      .c-section { }
       .c-heading {
         font-size: 12px;
         font-weight: 700;
@@ -355,27 +403,20 @@ const App = () => {
       }
 
       /* Profile */
-      .profile-text {
-        font-size: 12px;
-        color: #555;
-        line-height: 1.75;
-      }
+      .profile-text { font-size: 12px; color: #555; line-height: 1.75; }
 
       /* Experience */
-      .exp-entry { margin-bottom: 14px; }
+      .exp-entry {
+        margin-bottom: 14px;
+        border-left: 2px solid transparent;
+        padding-left: 10px;
+        margin-left: -12px;
+        transition: border-color 0.3s ease;
+      }
       .exp-entry:last-child { margin-bottom: 0; }
-      .exp-title {
-        font-size: 13px;
-        font-weight: 700;
-        color: #111;
-        margin-bottom: 4px;
-      }
-      .exp-meta {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 6px;
-      }
+      .exp-entry:hover { border-left-color: #FF0066; }
+      .exp-title { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 4px; }
+      .exp-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
       .exp-date {
         background: #FF0066;
         color: #fff;
@@ -385,16 +426,8 @@ const App = () => {
         border-radius: 3px;
         letter-spacing: 0.04em;
       }
-      .exp-company {
-        font-size: 11px;
-        color: #888;
-      }
-      .exp-points {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-      }
+      .exp-company { font-size: 11px; color: #888; }
+      .exp-points { list-style: none; display: flex; flex-direction: column; gap: 3px; }
       .exp-points li {
         font-size: 11px;
         color: #555;
@@ -402,38 +435,20 @@ const App = () => {
         position: relative;
         line-height: 1.55;
       }
-      .exp-points li::before {
-        content: '•';
-        position: absolute;
-        left: 0;
-        color: #FF0066;
-      }
+      .exp-points li::before { content: '•'; position: absolute; left: 0; color: #FF0066; }
 
       /* Certifications */
-      .cert-entry {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
-      }
-      .cert-name {
-        font-size: 13px;
-        font-weight: 700;
-        color: #111;
-        margin-bottom: 2px;
-      }
-      .cert-issuer {
-        font-size: 11px;
-        color: #888;
-        margin-bottom: 4px;
-      }
+      .cert-entry { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+      .cert-name { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 2px; }
+      .cert-issuer { font-size: 11px; color: #888; margin-bottom: 4px; }
       .cert-link {
         font-size: 10px;
         color: #9CA3AF;
         text-decoration: none;
         font-weight: 600;
+        transition: color 0.2s, letter-spacing 0.2s;
       }
-      .cert-link:hover { text-decoration: underline; }
+      .cert-link:hover { color: #FF0066; letter-spacing: 0.06em; }
       .cert-date {
         background: #FF0066;
         color: #fff;
@@ -446,26 +461,24 @@ const App = () => {
       }
 
       /* Interests */
-      .interests-row {
-        display: flex;
-        gap: 24px;
-        flex-wrap: wrap;
-      }
+      .interests-row { display: flex; gap: 24px; flex-wrap: wrap; }
       .interest-item {
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 5px;
+        cursor: default;
+        transition: transform 0.25s ease;
       }
+      .interest-item:hover { transform: translateY(-6px); }
       .interest-icon {
         font-size: 26px;
         line-height: 1;
+        display: inline-block;
+        transition: transform 0.25s ease;
       }
-      .interest-label {
-        font-size: 10px;
-        color: #666;
-        font-weight: 500;
-      }
+      .interest-item:hover .interest-icon { transform: scale(1.2); }
+      .interest-label { font-size: 10px; color: #666; font-weight: 500; }
 
       /* ── Animations ── */
       @keyframes slideInLeft {
@@ -481,11 +494,9 @@ const App = () => {
         to   { opacity: 1; transform: translateY(0); }
       }
 
-      /* Page entrance */
       .sidebar { animation: slideInLeft 0.65s cubic-bezier(0.22,1,0.36,1) both; }
       .content { animation: slideInRight 0.65s cubic-bezier(0.22,1,0.36,1) 0.08s both; }
 
-      /* Sidebar children cascade in */
       .sidebar > * { opacity: 0; animation: fadeUp 0.45s ease forwards; }
       .sidebar > *:nth-child(1) { animation-delay: 0.2s; }
       .sidebar > *:nth-child(2) { animation-delay: 0.3s; }
@@ -495,7 +506,6 @@ const App = () => {
       .sidebar > *:nth-child(6) { animation-delay: 0.7s; }
       .sidebar > *:nth-child(7) { animation-delay: 0.8s; }
 
-      /* Scroll reveal */
       .reveal {
         opacity: 0;
         transform: translateY(20px);
@@ -503,108 +513,36 @@ const App = () => {
       }
       .reveal.visible { opacity: 1; transform: translateY(0); }
 
-      /* Photo zoom on hover */
-      .photo-wrap img { transition: transform 0.6s ease; }
-      .photo-wrap:hover img { transform: scale(1.05); }
-
-      /* Skill / digital tag hover */
-      .skill-tag {
-        transition: background 0.2s, transform 0.2s;
-        cursor: default;
-      }
-      .skill-tag:hover { background: #3C3C3E; transform: translateY(-2px); }
-
-      .digital-tag {
-        transition: background 0.2s, border-color 0.2s, transform 0.2s;
-        cursor: default;
-      }
-      .digital-tag:hover { background: rgba(156,163,175,0.22); transform: translateY(-2px); }
-
-      /* Interest hover */
-      .interest-item { transition: transform 0.25s ease; cursor: default; }
-      .interest-item:hover { transform: translateY(-6px); }
-      .interest-icon { display: inline-block; transition: transform 0.25s ease; }
-      .interest-item:hover .interest-icon { transform: scale(1.2); }
-
-      /* Contact icon bounce */
-      .contact-icon-box { transition: transform 0.2s ease; }
-      .contact-item:hover .contact-icon-box { transform: scale(1.12) rotate(-4deg); }
-
-      /* Experience entry left-border reveal */
-      .exp-entry {
-        border-left: 2px solid transparent;
-        padding-left: 10px;
-        margin-left: -12px;
-        transition: border-color 0.3s ease;
-      }
-      .exp-entry:hover { border-left-color: #FF0066; }
-
-      /* Cert link arrow slide */
-      .cert-link { transition: color 0.2s, letter-spacing 0.2s; }
-      .cert-link:hover { color: #FF0066; text-decoration: none; letter-spacing: 0.06em; }
-
       /* ── Responsive ── */
       @media (max-width: 680px) {
         .page-bg { padding: 0; align-items: stretch; }
-
-        .cv {
-          grid-template-columns: 1fr;
-          border-radius: 0;
-          box-shadow: none;
-          min-height: 100vh;
-        }
-
-        /* Photo: fixed height so portrait and landscape look identical */
+        .cv { grid-template-columns: 1fr; border-radius: 0; box-shadow: none; min-height: 100vh; }
         .photo-wrap { aspect-ratio: unset; height: 240px; }
-
-        /* Sidebar: horizontal wrap for sections on mobile */
         .sidebar { display: block; }
-
-        .role-badge {
-          font-size: 11px;
-          padding: 10px 16px;
-        }
-
-        .sidebar-section {
-          padding: 16px 18px;
-        }
-
-        /* Stack skill/digital tags in rows */
+        .role-badge { font-size: 11px; padding: 10px 16px; }
+        .sidebar-section { padding: 16px 18px; }
         .skill-tags, .digital-tags { gap: 7px; }
         .skill-tag, .digital-tag { font-size: 10px; padding: 4px 9px; }
-
-        /* Languages inline */
         .lang-item { font-size: 12px; margin-bottom: 7px; }
-
-        /* Contact items */
         .contact-item { margin-bottom: 14px; }
         .contact-icon-box { width: 30px; height: 30px; font-size: 14px; }
         .contact-label { font-size: 10px; }
         .contact-value { font-size: 11px; }
-
-        /* Content area */
         .content { padding: 24px 18px 36px; gap: 20px; }
-
         .content-name { font-size: 26px; }
-
         .exp-title { font-size: 14px; }
         .exp-date { font-size: 10px; }
         .exp-company { font-size: 12px; }
         .exp-points li { font-size: 12px; }
-
         .cert-entry { flex-direction: column; gap: 6px; }
         .cert-date { align-self: flex-start; }
         .cert-name { font-size: 14px; }
-
         .interests-row { gap: 18px; }
         .interest-icon { font-size: 30px; }
         .interest-label { font-size: 11px; }
-
         .profile-text { font-size: 13px; }
-
         .c-heading { font-size: 13px; }
         .sidebar-heading { font-size: 12px; }
-
         .edu-degree { font-size: 12px; }
         .edu-school { font-size: 11px; }
         .edu-years { font-size: 11px; }
@@ -626,11 +564,10 @@ const App = () => {
 
         <div className="role-badge">{CV.title}</div>
 
-        {/* Education */}
         <div className="sidebar-section">
           <p className="sidebar-heading">Education</p>
           <div className="s-accent" />
-          {CV.education.map((e, i) => (
+          {CV.education.map((e: Education, i: number) => (
             <div key={i} className="edu-entry">
               <p className="edu-degree">{e.degree}</p>
               <p className="edu-school">{e.school}</p>
@@ -639,38 +576,34 @@ const App = () => {
           ))}
         </div>
 
-        {/* Skills */}
         <div className="sidebar-section">
           <p className="sidebar-heading">Skills</p>
           <div className="s-accent" />
           <div className="skill-tags">
-            {CV.skills.map((s, i) => (
+            {CV.skills.map((s: string, i: number) => (
               <span key={i} className="skill-tag">{s}</span>
             ))}
           </div>
         </div>
 
-        {/* Languages */}
         <div className="sidebar-section">
           <p className="sidebar-heading">Languages</p>
           <div className="s-accent" />
-          {CV.languages.map((l, i) => (
+          {CV.languages.map((l: string, i: number) => (
             <p key={i} className="lang-item">{l}</p>
           ))}
         </div>
 
-        {/* Digital Skills */}
         <div className="sidebar-section">
           <p className="sidebar-heading">Digital Skills</p>
           <div className="s-accent" />
           <div className="digital-tags">
-            {CV.digitalSkills.map((s, i) => (
+            {CV.digitalSkills.map((s: string, i: number) => (
               <span key={i} className="digital-tag">{s}</span>
             ))}
           </div>
         </div>
 
-        {/* Contact */}
         <div className="sidebar-section">
           <p className="sidebar-heading">Contact</p>
           <div className="s-accent" />
@@ -714,7 +647,6 @@ const App = () => {
 
       {/* ── CONTENT ── */}
       <main className="content">
-        {/* Name + title */}
         <div className="content-header reveal">
           <h1 className="content-name">
             {CV.name.first} <strong>{CV.name.last}</strong>
@@ -722,18 +654,16 @@ const App = () => {
           <span className="content-badge">{CV.title}</span>
         </div>
 
-        {/* Profile */}
         <div className="c-section reveal">
           <h2 className="c-heading">Profile</h2>
           <div className="c-accent" />
           <p className="profile-text">{CV.summary}</p>
         </div>
 
-        {/* Work Experience */}
         <div className="c-section reveal">
           <h2 className="c-heading">Work Experience</h2>
           <div className="c-accent" />
-          {CV.experience.map((job, i) => (
+          {CV.experience.map((job: ExperienceEntry, i: number) => (
             <div key={i} className="exp-entry">
               <p className="exp-title">{job.title}</p>
               <div className="exp-meta">
@@ -741,17 +671,16 @@ const App = () => {
                 <span className="exp-company">{job.company}</span>
               </div>
               <ul className="exp-points">
-                {job.points.map((pt, j) => <li key={j}>{pt}</li>)}
+                {job.points.map((pt: string, j: number) => <li key={j}>{pt}</li>)}
               </ul>
             </div>
           ))}
         </div>
 
-        {/* Volunteering */}
         <div className="c-section reveal">
           <h2 className="c-heading">Volunteering</h2>
           <div className="c-accent" />
-          {CV.volunteering.map((v, i) => (
+          {CV.volunteering.map((v: ExperienceEntry, i: number) => (
             <div key={i} className="exp-entry">
               <p className="exp-title">{v.title}</p>
               <div className="exp-meta">
@@ -759,17 +688,16 @@ const App = () => {
                 <span className="exp-company">{v.company}</span>
               </div>
               <ul className="exp-points">
-                {v.points.map((pt, j) => <li key={j}>{pt}</li>)}
+                {v.points.map((pt: string, j: number) => <li key={j}>{pt}</li>)}
               </ul>
             </div>
           ))}
         </div>
 
-        {/* Certifications */}
         <div className="c-section reveal">
           <h2 className="c-heading">Certifications</h2>
           <div className="c-accent" />
-          {CV.certifications.map((cert, i) => (
+          {CV.certifications.map((cert: Certification, i: number) => (
             <div key={i} className="cert-entry">
               <div>
                 <p className="cert-name">{cert.name}</p>
@@ -781,12 +709,11 @@ const App = () => {
           ))}
         </div>
 
-        {/* Interests */}
         <div className="c-section reveal">
           <h2 className="c-heading">Interests</h2>
           <div className="c-accent" />
           <div className="interests-row">
-            {CV.interests.map((item, i) => (
+            {CV.interests.map((item: Interest, i: number) => (
               <div key={i} className="interest-item">
                 <span className="interest-icon">{item.icon}</span>
                 <span className="interest-label">{item.label}</span>
