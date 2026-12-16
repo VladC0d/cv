@@ -1,7 +1,7 @@
 {
   "name": "mycv",
   "version": "0.1.0",
-  "homepage": "https://vladc0d.github.io/myCVtype",
+  "homepage": "https://vladc0d.github.io/cv",
   "private": true,
   "dependencies": {
     "@tailwindcss/postcss": "^4.1.11",
