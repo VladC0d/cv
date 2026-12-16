@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import CV from './data';
 import { GithubIcon, LinkedinIcon } from './icons';
+import Lottie from './Lottie';
 import './App.css';
 
 const INTEREST_ICONS = { plane: Plane, music: Music, shirt: Shirt };
@@ -34,8 +35,8 @@ const printCV = () => window.print();
 const About = ({ go }) => (
   <>
     <div className="hero">
-      <div className="monogram monogram--lg" aria-hidden="true">{CV.initials}</div>
-      <div>
+      <Lottie name="hire-me" className="art art--hero" label="Animated robot holding a Hire me sign" />
+      <div className="hero-text">
         <h1 className="hero-name">
           {CV.name.first} <strong>{CV.name.last}</strong>
         </h1>
@@ -226,12 +227,12 @@ const Contact = () => {
 
 const SECTIONS = [
   { id: 'about', label: 'About', hint: 'Profile & summary', icon: User, Component: About },
-  { id: 'experience', label: 'Experience', hint: `${CV.experience.length} roles`, icon: Briefcase, Component: Experience },
+  { id: 'experience', label: 'Experience', hint: `${CV.experience.length} roles`, icon: Briefcase, Component: Experience, art: 'briefcase' },
   { id: 'education', label: 'Education', hint: 'Degree', icon: GraduationCap, Component: Education },
-  { id: 'skills', label: 'Skills', hint: 'Tech, soft skills & languages', icon: Code2, Component: Skills },
-  { id: 'certifications', label: 'Certifications', hint: 'Salesforce', icon: Award, Component: Certifications },
+  { id: 'skills', label: 'Skills', hint: 'Tech, soft skills & languages', icon: Code2, Component: Skills, art: 'skills' },
+  { id: 'certifications', label: 'Certifications', hint: 'Salesforce', icon: Award, Component: Certifications, art: 'certified' },
   { id: 'interests', label: 'Interests', hint: 'Outside work', icon: Heart, Component: Interests },
-  { id: 'contact', label: 'Contact', hint: 'Email, phone, links', icon: Mail, Component: Contact },
+  { id: 'contact', label: 'Contact', hint: 'Email, phone, links', icon: Mail, Component: Contact, art: 'id-card' },
 ];
 
 /* ───────────────────────── Hooks ───────────────────────── */
@@ -319,6 +320,7 @@ const Menu = ({ open, current, onPick, onClose }) => {
           ))}
         </ul>
         <div className="menu-foot" style={{ '--i': SECTIONS.length }}>
+          {open && <Lottie name="cv-document" className="art art--menu" />}
           <button type="button" className="btn btn--primary btn--block" onClick={() => { onClose(); setTimeout(printCV, 350); }}>
             <Download size={16} /> Download PDF
           </button>
@@ -385,6 +387,7 @@ const ScreenApp = () => {
             <span className="panel-count">{String(idx + 1).padStart(2, '0')} / {String(SECTIONS.length).padStart(2, '0')}</span>
           </div>
           <div className="panel-body">
+            {section.art && <Lottie name={section.art} className="art art--section" />}
             <Component go={go} />
           </div>
         </section>

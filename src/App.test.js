@@ -2,6 +2,8 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 
+jest.mock('./Lottie', () => () => null);
+
 beforeEach(() => {
   window.location.hash = '';
   window.scrollTo = jest.fn();

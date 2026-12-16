@@ -130,7 +130,6 @@ body {
   flex-shrink: 0;
   transition: transform 0.35s var(--ease);
 }
-.monogram--lg { width: 88px; height: 88px; border-radius: 22px; font-size: 32px; }
 
 .topbar-actions { display: flex; align-items: center; gap: 10px; }
 
@@ -288,7 +287,23 @@ body {
 }
 
 /* ═════════════ About ═════════════ */
-.hero { display: flex; align-items: center; gap: 22px; margin-bottom: 22px; }
+.hero { display: flex; align-items: center; gap: 26px; margin-bottom: 22px; }
+.hero-text { flex: 1; min-width: 0; }
+
+/* ═════════════ Lottie art ═════════════ */
+.art {
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #ffffff 0%, #e4f7fb 70%, #cfeff6 100%);
+  box-shadow: 0 0 0 6px rgba(34, 211, 238, 0.12), 0 18px 40px -18px rgba(34, 211, 238, 0.6);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease), box-shadow 0.3s;
+}
+.art:hover { transform: scale(1.04) rotate(-2deg); box-shadow: 0 0 0 8px rgba(34, 211, 238, 0.22), 0 22px 46px -18px rgba(34, 211, 238, 0.7); }
+.art svg { display: block; }
+.art--hero { width: 180px; height: 180px; padding: 6px; }
+.art--section { width: 150px; height: 150px; padding: 14px; margin: 0 auto 26px; }
+.art--menu { width: 96px; height: 96px; padding: 4px; margin: 0 auto; }
 .hero-name { font-size: clamp(28px, 6vw, 40px); font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; }
 .hero-name strong { font-weight: 800; }
 .hero-title {
@@ -503,7 +518,8 @@ body {
 /* ═════════════ Responsive ═════════════ */
 @media (max-width: 560px) {
   .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
-  .monogram--lg { width: 64px; height: 64px; font-size: 24px; border-radius: 18px; }
+  .art--hero { width: 150px; height: 150px; }
+  .art--section { width: 120px; height: 120px; margin-bottom: 20px; }
   .brand-role { display: none; }
   .actions .btn { flex: 1 1 auto; justify-content: center; }
   .job-head .chip { order: 3; }

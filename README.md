@@ -17,3 +17,7 @@ npm test         # run tests
 npm run build    # production build into build/
 npm run deploy   # build and publish to GitHub Pages (gh-pages branch)
 ```
+
+## Animations
+
+The section illustrations are free Lottie animations from [LottieFiles](https://lottiefiles.com/free-animations/cv) (Lottie Simple License), stored in `public/animations/` and played with `lottie-web` (`src/Lottie.js`).
