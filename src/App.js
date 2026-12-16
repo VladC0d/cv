@@ -1,601 +1,514 @@
-import React from 'react';
-import photoSrc from './photo.jpeg';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  Briefcase,
+  Check,
+  ChevronDown,
+  Code2,
+  Copy,
+  Download,
+  ExternalLink,
+  GraduationCap,
+  Heart,
+  Languages,
+  Mail,
+  MapPin,
+  Music,
+  Phone,
+  Plane,
+  Shirt,
+  User,
+} from 'lucide-react';
+import CV from './data';
+import { GithubIcon, LinkedinIcon } from './icons';
+import './App.css';
 
-const CV = {
-  name: { first: 'Vlad-Ioan', last: 'Codreanu' },
-  title: 'Entry Level Web Developer',
-  summary: `Hardworking and passionate with strong organizational skills. Ready to help team achieve company goals. Currently following a JavaScript course with fundamentals in CSS and HTML, interested in landing an entry-level web developer role. Also has basic knowledge of Matlab and C++.`,
-  contact: {
-    phone: '(+40) 735 722 314',
-    email: 'codreanu.vladd@gmail.com',
-    location: 'Iași, Romania',
-    linkedin: 'linkedin.com/in/codreanu-vlad-961126217',
-    github: 'github.com/VladC0d',
-  },
-  education: [
-    {
-      degree: 'Automatic Control & Computer Science',
-      school: 'Gheorghe Asachi Technical University',
-      years: '2019 – 2023',
-    },
-  ],
-  skills: [
-    { name: 'JavaScript', level: 60 },
-    { name: 'HTML', level: 75 },
-    { name: 'CSS', level: 70 },
-    { name: 'C++', level: 25 },
-    { name: 'Matlab', level: 25 },
-  ],
-  languages: ['Romanian — Native', 'English — C1'],
-  experience: [
-    {
-      title: 'Insurance Agent',
-      company: 'Generali',
-      years: 'Oct 2024 – Now',
-      points: [
-        'Educating clients about insurance options and benefits.',
-        'Analyzing customer needs to recommend suitable coverage.',
-        'Negotiating policy terms and building long-term client relationships.',
-      ],
-    },
-    {
-      title: 'Front End Internship (React)',
-      company: 'Pentalog',
-      years: 'Jun – Sep 2023',
-      points: [
-        'Participated in team meetings contributing ideas to discussions.',
-        'Made contributions including bug fixes and feature implementations.',
-        'Maintained up-to-date knowledge of React and front-end trends.',
-      ],
-    },
-    {
-      title: 'Volunteer — Afterhills Iași',
-      company: 'Event Volunteer',
-      years: 'Aug – Sep 2019',
-      points: [
-        'Helped with organization, planning and administrative support.',
-        'Greeted visitors and answered questions about the program.',
-      ],
-    },
-  ],
-  certifications: [
-    {
-      name: 'Salesforce Administrator',
-      issuer: 'OSF Digital — OSF Academy',
-      date: 'Jun 2026',
-      link: 'https://certificate.osf.digital/71177',
-    },
-  ],
-  interests: [
-    { icon: '✈️', label: 'Travel' },
-    { icon: '🎵', label: 'Music' },
-    { icon: '👗', label: 'Fashion' },
-  ],
+const INTEREST_ICONS = { plane: Plane, music: Music, shirt: Shirt };
+const fullName = `${CV.name.first} ${CV.name.last}`;
+const printCV = () => window.print();
+
+/* ───────────────────────── Sections (screen) ───────────────────────── */
+
+const About = ({ go }) => (
+  <>
+    <div className="hero">
+      <div className="monogram monogram--lg" aria-hidden="true">{CV.initials}</div>
+      <div>
+        <h1 className="hero-name">
+          {CV.name.first} <strong>{CV.name.last}</strong>
+        </h1>
+        <p className="hero-title">{CV.title}</p>
+        <p className="hero-sub">{CV.subtitle}</p>
+      </div>
+    </div>
+    <p className="lead">{CV.summary}</p>
+    <ul className="highlights">
+      {CV.highlights.map((h) => (
+        <li key={h.value} className="highlight">
+          <span className="highlight-value">{h.value}</span>
+          <span className="highlight-label">{h.label}</span>
+        </li>
+      ))}
+    </ul>
+    <div className="actions">
+      <button type="button" className="btn btn--primary" onClick={() => go('experience')}>
+        See my experience <ArrowRight size={16} className="btn-arrow" />
+      </button>
+      <button type="button" className="btn btn--ghost" onClick={() => go('contact')}>
+        <Mail size={16} /> Contact me
+      </button>
+      <button type="button" className="btn btn--ghost" onClick={printCV}>
+        <Download size={16} /> Download PDF
+      </button>
+    </div>
+  </>
+);
+
+const Experience = () => {
+  const [open, setOpen] = useState(0);
+  return (
+    <ol className="timeline">
+      {CV.experience.map((job, i) => {
+        const isOpen = open === i;
+        return (
+          <li key={job.title} className={`job${isOpen ? ' is-open' : ''}`}>
+            <button
+              type="button"
+              className="btn job-head"
+              aria-expanded={isOpen}
+              aria-controls={`job-${i}`}
+              onClick={() => setOpen(isOpen ? -1 : i)}
+            >
+              <span className="job-main">
+                <span className="job-title">{job.title}</span>
+                <span className="job-company">{job.company}</span>
+              </span>
+              <span className="chip chip--pink">{job.years}</span>
+              <ChevronDown size={18} className="job-chevron" />
+            </button>
+            <div id={`job-${i}`} className="job-body" role="region" aria-label={job.title}>
+              <ul className="bullets">
+                {job.points.map((pt) => <li key={pt}>{pt}</li>)}
+              </ul>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
 };
 
-const App = () => (
-  <div className="page-bg">
-    <style>{`
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+const Education = () => (
+  <div className="stack">
+    {CV.education.map((e) => (
+      <article key={e.degree} className="card">
+        <GraduationCap className="card-icon" size={28} />
+        <div>
+          <h3 className="card-title">{e.degree}</h3>
+          <p className="card-meta">{e.school}</p>
+          <span className="chip">{e.years}</span>
+        </div>
+      </article>
+    ))}
+  </div>
+);
 
-      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+const Skills = () => (
+  <>
+    <div className="skill-groups">
+      {CV.skills.map((g) => (
+        <div key={g.group} className="skill-group">
+          <h3 className="sub-heading">{g.group}</h3>
+          <ul className="chips">
+            {g.items.map((s) => <li key={s} className="chip chip--outline">{s}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <h3 className="sub-heading sub-heading--spaced">
+      <Languages size={16} /> Languages
+    </h3>
+    <ul className="langs">
+      {CV.languages.map((l) => (
+        <li key={l.name} className="lang">
+          <span className="lang-name">{l.name}</span>
+          <span className="lang-level">{l.level}</span>
+        </li>
+      ))}
+    </ul>
+  </>
+);
 
-      body {
-        font-family: 'Inter', sans-serif;
-        background: #0D0D0D;
-        -webkit-font-smoothing: antialiased;
-      }
+const Certifications = () => (
+  <div className="stack">
+    {CV.certifications.map((c) => (
+      <article key={c.name} className="card">
+        <Award className="card-icon" size={28} />
+        <div className="card-grow">
+          <h3 className="card-title">{c.name}</h3>
+          <p className="card-meta">{c.issuer}</p>
+          <span className="chip chip--pink">{c.date}</span>
+        </div>
+        <a className="btn btn--ghost btn--sm" href={c.link} target="_blank" rel="noopener noreferrer">
+          View certificate <ExternalLink size={14} className="btn-arrow" />
+        </a>
+      </article>
+    ))}
+  </div>
+);
 
-      .page-bg {
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-        padding: 40px 20px 60px;
-      }
+const Interests = () => (
+  <ul className="interests">
+    {CV.interests.map((it) => {
+      const Icon = INTEREST_ICONS[it.icon];
+      return (
+        <li key={it.label} className="interest">
+          <Icon size={30} strokeWidth={1.6} />
+          <span>{it.label}</span>
+        </li>
+      );
+    })}
+  </ul>
+);
 
-      /* ── CV shell ── */
-      .cv {
-        display: grid;
-        grid-template-columns: 260px 1fr;
-        max-width: 880px;
-        width: 100%;
-        border-radius: 14px;
-        overflow: hidden;
-        box-shadow: 0 24px 80px rgba(0,0,0,0.7);
-      }
+const Contact = () => {
+  const [copied, setCopied] = useState(false);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CV.contact.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${CV.contact.email}`;
+    }
+  };
+  const c = CV.contact;
+  const links = [
+    { icon: Mail, label: 'Email', value: c.email, href: `mailto:${c.email}` },
+    { icon: Phone, label: 'Phone', value: c.phone, href: c.phoneHref },
+    { icon: LinkedinIcon, label: 'LinkedIn', value: c.linkedin, href: `https://${c.linkedin}`, external: true },
+    { icon: GithubIcon, label: 'GitHub', value: c.github, href: `https://${c.github}`, external: true },
+  ];
+  return (
+    <>
+      <ul className="contact-list">
+        {links.map(({ icon: Icon, label, value, href, external }) => (
+          <li key={label}>
+            <a
+              className="btn contact-link"
+              href={href}
+              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              <span className="contact-icon"><Icon size={18} /></span>
+              <span className="contact-text">
+                <span className="contact-label">{label}</span>
+                <span className="contact-value">{value}</span>
+              </span>
+              <ArrowRight size={16} className="btn-arrow contact-go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="location"><MapPin size={16} /> {c.location}</p>
+      <div className="actions">
+        <button type="button" className="btn btn--primary" onClick={copyEmail} aria-live="polite">
+          {copied ? <><Check size={16} /> Copied!</> : <><Copy size={16} /> Copy email</>}
+        </button>
+        <button type="button" className="btn btn--ghost" onClick={printCV}>
+          <Download size={16} /> Download PDF
+        </button>
+      </div>
+    </>
+  );
+};
 
-      /* ══════════════════════════════
-         LEFT SIDEBAR
-      ══════════════════════════════ */
-      .sidebar {
-        background: #141414;
-        display: flex;
-        flex-direction: column;
-      }
+const SECTIONS = [
+  { id: 'about', label: 'About', hint: 'Profile & summary', icon: User, Component: About },
+  { id: 'experience', label: 'Experience', hint: `${CV.experience.length} roles`, icon: Briefcase, Component: Experience },
+  { id: 'education', label: 'Education', hint: 'Degree', icon: GraduationCap, Component: Education },
+  { id: 'skills', label: 'Skills', hint: 'Tech, soft skills & languages', icon: Code2, Component: Skills },
+  { id: 'certifications', label: 'Certifications', hint: 'Salesforce', icon: Award, Component: Certifications },
+  { id: 'interests', label: 'Interests', hint: 'Outside work', icon: Heart, Component: Interests },
+  { id: 'contact', label: 'Contact', hint: 'Email, phone, links', icon: Mail, Component: Contact },
+];
 
-      .photo-wrap {
-        width: 100%;
-        aspect-ratio: 1;
-        overflow: hidden;
-        flex-shrink: 0;
-      }
-      .photo-wrap img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 20%;
-        display: block;
-      }
+/* ───────────────────────── Hooks ───────────────────────── */
 
-      .role-badge {
-        background: #22d3ee;
-        color: #000;
-        text-align: center;
-        font-size: 10px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        padding: 9px 16px;
-      }
+const sectionFromHash = () => {
+  const id = window.location.hash.replace('#', '');
+  return SECTIONS.some((s) => s.id === id) ? id : 'about';
+};
 
-      .sidebar-section {
-        padding: 20px 22px;
-        border-bottom: 1px solid #222;
-      }
-      .sidebar-section:last-child { border-bottom: none; }
+function useHashSection() {
+  const [current, setCurrent] = useState(sectionFromHash);
+  useEffect(() => {
+    const onHash = () => setCurrent(sectionFromHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  const go = useCallback((id) => {
+    if (window.location.hash !== `#${id}`) window.location.hash = id;
+    setCurrent(id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+  return [current, go];
+}
 
-      .sidebar-heading {
-        font-size: 11px;
-        font-weight: 700;
-        color: #fff;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-bottom: 8px;
-      }
+// Material-style ripple on every .btn, delegated from the document.
+function useRipple() {
+  useEffect(() => {
+    const onDown = (e) => {
+      const el = e.target.closest('.btn');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const size = Math.max(r.width, r.height) * 2;
+      const span = document.createElement('span');
+      span.className = 'ripple';
+      span.style.width = span.style.height = `${size}px`;
+      span.style.left = `${e.clientX - r.left - size / 2}px`;
+      span.style.top = `${e.clientY - r.top - size / 2}px`;
+      el.appendChild(span);
+      span.addEventListener('animationend', () => span.remove());
+    };
+    document.addEventListener('pointerdown', onDown);
+    return () => document.removeEventListener('pointerdown', onDown);
+  }, []);
+}
 
-      .s-accent {
-        width: 26px;
-        height: 3px;
-        background: #22d3ee;
-        border-radius: 2px;
-        margin-bottom: 14px;
-      }
+/* ───────────────────────── Shell ───────────────────────── */
 
-      /* Education */
-      .edu-entry { margin-bottom: 14px; }
-      .edu-entry:last-child { margin-bottom: 0; }
-      .edu-degree {
-        font-size: 11px;
-        font-weight: 700;
-        color: #fff;
-        text-transform: uppercase;
-        line-height: 1.4;
-        margin-bottom: 3px;
-      }
-      .edu-school {
-        font-size: 10px;
-        color: #8E8E93;
-        margin-bottom: 2px;
-      }
-      .edu-years { font-size: 10px; color: #666; }
+const Menu = ({ open, current, onPick, onClose }) => {
+  const firstRef = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    firstRef.current?.focus();
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [open, onClose]);
 
-      /* Skills bars */
-      .skill-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 9px;
-      }
-      .skill-row:last-child { margin-bottom: 0; }
-      .skill-name {
-        font-size: 11px;
-        color: #EBEBF5;
-        width: 80px;
-        flex-shrink: 0;
-      }
-      .skill-bar {
-        flex: 1;
-        height: 3px;
-        background: #2C2C2E;
-        border-radius: 2px;
-        overflow: hidden;
-      }
-      .skill-fill {
-        height: 100%;
-        background: #22d3ee;
-        border-radius: 2px;
-      }
+  return (
+    <div className={`menu${open ? ' is-open' : ''}`} aria-hidden={!open} inert={!open}>
+      <div className="menu-backdrop" onClick={onClose} />
+      <nav id="site-menu" className="menu-panel" aria-label="Sections">
+        <p className="menu-caption">Sections</p>
+        <ul className="menu-list">
+          {SECTIONS.map(({ id, label, hint, icon: Icon }, i) => (
+            <li key={id} style={{ '--i': i }}>
+              <button
+                ref={i === 0 ? firstRef : undefined}
+                type="button"
+                className={`btn menu-item${current === id ? ' is-active' : ''}`}
+                aria-current={current === id ? 'page' : undefined}
+                onClick={() => onPick(id)}
+              >
+                <span className="menu-icon"><Icon size={18} /></span>
+                <span className="menu-text">
+                  <span className="menu-label">{label}</span>
+                  <span className="menu-hint">{hint}</span>
+                </span>
+                <span className="menu-num">{String(i + 1).padStart(2, '0')}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div className="menu-foot" style={{ '--i': SECTIONS.length }}>
+          <button type="button" className="btn btn--primary btn--block" onClick={() => { onClose(); setTimeout(printCV, 350); }}>
+            <Download size={16} /> Download PDF
+          </button>
+          <div className="menu-socials">
+            <a className="btn btn--icon" href={`mailto:${CV.contact.email}`} aria-label="Email"><Mail size={18} /></a>
+            <a className="btn btn--icon" href={`https://${CV.contact.linkedin}`} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedinIcon size={18} /></a>
+            <a className="btn btn--icon" href={`https://${CV.contact.github}`} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GithubIcon size={18} /></a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  );
+};
 
-      /* Languages */
-      .lang-item {
-        font-size: 11px;
-        color: #EBEBF5;
-        margin-bottom: 6px;
-        padding-left: 10px;
-        position: relative;
-      }
-      .lang-item::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
-        background: #FF0066;
-      }
-      .lang-item:last-child { margin-bottom: 0; }
+const ScreenApp = () => {
+  const [current, go] = useHashSection();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const burgerRef = useRef(null);
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    burgerRef.current?.focus();
+  }, []);
+  useRipple();
 
-      /* Contact */
-      .contact-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        margin-bottom: 12px;
-      }
-      .contact-item:last-child { margin-bottom: 0; }
-      .contact-icon-box {
-        width: 26px;
-        height: 26px;
-        background: #22d3ee;
-        border-radius: 6px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 12px;
-        flex-shrink: 0;
-      }
-      .contact-info { display: flex; flex-direction: column; }
-      .contact-label {
-        font-size: 9px;
-        font-weight: 600;
-        color: #8E8E93;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin-bottom: 1px;
-      }
-      .contact-value {
-        font-size: 10px;
-        color: #EBEBF5;
-        word-break: break-all;
-        line-height: 1.4;
-        text-decoration: none;
-      }
-      a.contact-value:hover { color: #22d3ee; }
+  const idx = SECTIONS.findIndex((s) => s.id === current);
+  const section = SECTIONS[idx];
+  const prev = SECTIONS[idx - 1];
+  const next = SECTIONS[idx + 1];
+  const { Component, icon: SectionIcon } = section;
 
-      /* ══════════════════════════════
-         RIGHT CONTENT
-      ══════════════════════════════ */
-      .content {
-        background: #fff;
-        padding: 32px 34px 36px;
-        display: flex;
-        flex-direction: column;
-        gap: 22px;
-      }
+  return (
+    <div className="screen">
+      <header className="topbar">
+        <button type="button" className="btn brand" onClick={() => { go('about'); setMenuOpen(false); }} aria-label="Go to About">
+          <span className="monogram">{CV.initials}</span>
+          <span className="brand-text">
+            <span className="brand-name">{fullName}</span>
+            <span className="brand-role">{CV.title}</span>
+          </span>
+        </button>
+        <div className="topbar-actions">
+          <button type="button" className="btn btn--ghost btn--sm hide-xs" onClick={printCV}>
+            <Download size={16} /> PDF
+          </button>
+          <button
+            ref={burgerRef}
+            type="button"
+            className={`btn burger${menuOpen ? ' is-open' : ''}`}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+          >
+            <span /><span /><span />
+          </button>
+        </div>
+      </header>
 
-      .content-header { }
-      .content-name {
-        font-size: 30px;
-        font-weight: 300;
-        color: #111;
-        line-height: 1.1;
-        margin-bottom: 8px;
-      }
-      .content-name strong { font-weight: 800; }
-      .content-badge {
-        display: inline-block;
-        background: #22d3ee;
-        color: #000;
-        font-size: 9px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        padding: 4px 10px;
-      }
+      <main className="stage" inert={menuOpen}>
+        <section key={current} className="panel" aria-labelledby="panel-title">
+          <div className="panel-head">
+            <span className="panel-icon"><SectionIcon size={20} /></span>
+            <h2 id="panel-title" className="panel-title">{section.label}</h2>
+            <span className="panel-count">{String(idx + 1).padStart(2, '0')} / {String(SECTIONS.length).padStart(2, '0')}</span>
+          </div>
+          <div className="panel-body">
+            <Component go={go} />
+          </div>
+        </section>
 
-      /* Sections */
-      .c-section { }
-      .c-heading {
-        font-size: 12px;
-        font-weight: 700;
-        color: #111;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-bottom: 6px;
-      }
-      .c-accent {
-        width: 26px;
-        height: 3px;
-        background: #22d3ee;
-        border-radius: 2px;
-        margin-bottom: 12px;
-      }
+        <nav className="pager" aria-label="Previous and next section">
+          {prev ? (
+            <button type="button" className="btn pager-btn" onClick={() => go(prev.id)}>
+              <ArrowLeft size={16} className="btn-arrow btn-arrow--back" />
+              <span><small>Previous</small>{prev.label}</span>
+            </button>
+          ) : <span />}
+          {next ? (
+            <button type="button" className="btn pager-btn pager-btn--next" onClick={() => go(next.id)}>
+              <span><small>Next</small>{next.label}</span>
+              <ArrowRight size={16} className="btn-arrow" />
+            </button>
+          ) : <span />}
+        </nav>
+      </main>
 
-      /* Profile */
-      .profile-text {
-        font-size: 12px;
-        color: #555;
-        line-height: 1.75;
-      }
+      <Menu
+        open={menuOpen}
+        current={current}
+        onClose={closeMenu}
+        onPick={(id) => { go(id); setMenuOpen(false); }}
+      />
+    </div>
+  );
+};
 
-      /* Experience */
-      .exp-entry { margin-bottom: 14px; }
-      .exp-entry:last-child { margin-bottom: 0; }
-      .exp-title {
-        font-size: 13px;
-        font-weight: 700;
-        color: #111;
-        margin-bottom: 4px;
-      }
-      .exp-meta {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 6px;
-      }
-      .exp-date {
-        background: #FF0066;
-        color: #fff;
-        font-size: 9px;
-        font-weight: 700;
-        padding: 2px 7px;
-        border-radius: 3px;
-        letter-spacing: 0.04em;
-      }
-      .exp-company {
-        font-size: 11px;
-        color: #888;
-      }
-      .exp-points {
-        list-style: none;
-        display: flex;
-        flex-direction: column;
-        gap: 3px;
-      }
-      .exp-points li {
-        font-size: 11px;
-        color: #555;
-        padding-left: 12px;
-        position: relative;
-        line-height: 1.55;
-      }
-      .exp-points li::before {
-        content: '•';
-        position: absolute;
-        left: 0;
-        color: #FF0066;
-      }
+/* ───────────────────────── Print / PDF version ───────────────────────── */
 
-      /* Certifications */
-      .cert-entry {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 12px;
-      }
-      .cert-name {
-        font-size: 13px;
-        font-weight: 700;
-        color: #111;
-        margin-bottom: 2px;
-      }
-      .cert-issuer {
-        font-size: 11px;
-        color: #888;
-        margin-bottom: 4px;
-      }
-      .cert-link {
-        font-size: 10px;
-        color: #22d3ee;
-        text-decoration: none;
-        font-weight: 600;
-      }
-      .cert-link:hover { text-decoration: underline; }
-      .cert-date {
-        background: #FF0066;
-        color: #fff;
-        font-size: 9px;
-        font-weight: 700;
-        padding: 3px 8px;
-        border-radius: 3px;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
+const PrintCV = () => {
+  const c = CV.contact;
+  return (
+    <div className="print-cv" aria-hidden="true">
+      <aside className="p-side">
+        <div className="p-mono">{CV.initials}</div>
+        <div className="p-role">{CV.title}</div>
 
-      /* Interests */
-      .interests-row {
-        display: flex;
-        gap: 24px;
-        flex-wrap: wrap;
-      }
-      .interest-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 5px;
-      }
-      .interest-icon {
-        font-size: 26px;
-        line-height: 1;
-      }
-      .interest-label {
-        font-size: 10px;
-        color: #666;
-        font-weight: 500;
-      }
-
-      /* ── Responsive ── */
-      @media (max-width: 640px) {
-        .cv { grid-template-columns: 1fr; }
-        .photo-wrap { aspect-ratio: 4/3; }
-        .page-bg { padding: 16px 12px 40px; }
-        .content { padding: 24px 20px; }
-      }
-
-      /* ── Print ── */
-      @media print {
-        .page-bg { background: #fff; padding: 0; }
-        .cv { box-shadow: none; border-radius: 0; }
-      }
-    `}</style>
-
-    <div className="cv">
-      {/* ── SIDEBAR ── */}
-      <aside className="sidebar">
-        <div className="photo-wrap">
-          <img src={photoSrc} alt={`${CV.name.first} ${CV.name.last}`} />
+        <div className="p-block">
+          <p className="p-side-h">Contact</p>
+          <p className="p-contact"><Mail size={11} /> {c.email}</p>
+          <p className="p-contact"><Phone size={11} /> {c.phone}</p>
+          <p className="p-contact"><MapPin size={11} /> {c.location}</p>
+          <p className="p-contact"><LinkedinIcon size={11} /> {c.linkedin}</p>
+          <p className="p-contact"><GithubIcon size={11} /> {c.github}</p>
         </div>
 
-        <div className="role-badge">{CV.title}</div>
-
-        {/* Education */}
-        <div className="sidebar-section">
-          <p className="sidebar-heading">Education</p>
-          <div className="s-accent" />
-          {CV.education.map((e, i) => (
-            <div key={i} className="edu-entry">
-              <p className="edu-degree">{e.degree}</p>
-              <p className="edu-school">{e.school}</p>
-              <p className="edu-years">{e.years}</p>
+        <div className="p-block">
+          <p className="p-side-h">Education</p>
+          {CV.education.map((e) => (
+            <div key={e.degree}>
+              <p className="p-edu-deg">{e.degree}</p>
+              <p className="p-muted">{e.school}</p>
+              <p className="p-muted">{e.years}</p>
             </div>
           ))}
         </div>
 
-        {/* Skills */}
-        <div className="sidebar-section">
-          <p className="sidebar-heading">Skills</p>
-          <div className="s-accent" />
-          {CV.skills.map((s, i) => (
-            <div key={i} className="skill-row">
-              <span className="skill-name">{s.name}</span>
-              <div className="skill-bar">
-                <div className="skill-fill" style={{ width: `${s.level}%` }} />
-              </div>
+        <div className="p-block">
+          <p className="p-side-h">Skills</p>
+          {CV.skills.map((g) => (
+            <div key={g.group} className="p-skill-group">
+              <p className="p-skill-label">{g.group}</p>
+              <p className="p-skill-items">{g.items.join(' · ')}</p>
             </div>
           ))}
         </div>
 
-        {/* Languages */}
-        <div className="sidebar-section">
-          <p className="sidebar-heading">Languages</p>
-          <div className="s-accent" />
-          {CV.languages.map((l, i) => (
-            <p key={i} className="lang-item">{l}</p>
+        <div className="p-block">
+          <p className="p-side-h">Languages</p>
+          {CV.languages.map((l) => (
+            <p key={l.name} className="p-lang"><span>{l.name}</span> <span className="p-muted">{l.level}</span></p>
           ))}
         </div>
 
-        {/* Contact */}
-        <div className="sidebar-section">
-          <p className="sidebar-heading">Contact</p>
-          <div className="s-accent" />
-          <div className="contact-item">
-            <div className="contact-icon-box">📞</div>
-            <div className="contact-info">
-              <span className="contact-label">Phone</span>
-              <span className="contact-value">{CV.contact.phone}</span>
-            </div>
-          </div>
-          <div className="contact-item">
-            <div className="contact-icon-box">📧</div>
-            <div className="contact-info">
-              <span className="contact-label">Email</span>
-              <a href={`mailto:${CV.contact.email}`} className="contact-value">{CV.contact.email}</a>
-            </div>
-          </div>
-          <div className="contact-item">
-            <div className="contact-icon-box">📍</div>
-            <div className="contact-info">
-              <span className="contact-label">Location</span>
-              <span className="contact-value">{CV.contact.location}</span>
-            </div>
-          </div>
-          <div className="contact-item">
-            <div className="contact-icon-box">💼</div>
-            <div className="contact-info">
-              <span className="contact-label">LinkedIn</span>
-              <a href={`https://${CV.contact.linkedin}`} target="_blank" rel="noopener noreferrer" className="contact-value">{CV.contact.linkedin}</a>
-            </div>
-          </div>
-          <div className="contact-item">
-            <div className="contact-icon-box">🐙</div>
-            <div className="contact-info">
-              <span className="contact-label">GitHub</span>
-              <a href={`https://${CV.contact.github}`} target="_blank" rel="noopener noreferrer" className="contact-value">{CV.contact.github}</a>
-            </div>
-          </div>
+        <div className="p-block">
+          <p className="p-side-h">Interests</p>
+          <p className="p-skill-items">{CV.interests.map((i) => i.label).join(' · ')}</p>
         </div>
       </aside>
 
-      {/* ── CONTENT ── */}
-      <main className="content">
-        {/* Name + title */}
-        <div className="content-header">
-          <h1 className="content-name">
-            {CV.name.first} <strong>{CV.name.last}</strong>
-          </h1>
-          <span className="content-badge">{CV.title}</span>
-        </div>
+      <div className="p-main">
+        <h1 className="p-name">{CV.name.first} <strong>{CV.name.last}</strong></h1>
+        <p className="p-sub">{CV.subtitle}</p>
 
-        {/* Profile */}
-        <div className="c-section">
-          <h2 className="c-heading">Profile</h2>
-          <div className="c-accent" />
-          <p className="profile-text">{CV.summary}</p>
-        </div>
+        <h2 className="p-h">Profile</h2>
+        <p className="p-text">{CV.summary}</p>
 
-        {/* Work Experience */}
-        <div className="c-section">
-          <h2 className="c-heading">Work Experience</h2>
-          <div className="c-accent" />
-          {CV.experience.map((job, i) => (
-            <div key={i} className="exp-entry">
-              <p className="exp-title">{job.title}</p>
-              <div className="exp-meta">
-                <span className="exp-date">{job.years}</span>
-                <span className="exp-company">{job.company}</span>
-              </div>
-              <ul className="exp-points">
-                {job.points.map((pt, j) => <li key={j}>{pt}</li>)}
-              </ul>
+        <h2 className="p-h">Work Experience</h2>
+        {CV.experience.map((job) => (
+          <div key={job.title} className="p-job">
+            <div className="p-job-head">
+              <p className="p-job-title">{job.title} <span className="p-muted">— {job.company}</span></p>
+              <span className="p-date">{job.years}</span>
             </div>
-          ))}
-        </div>
-
-        {/* Certifications */}
-        <div className="c-section">
-          <h2 className="c-heading">Certifications</h2>
-          <div className="c-accent" />
-          {CV.certifications.map((cert, i) => (
-            <div key={i} className="cert-entry">
-              <div>
-                <p className="cert-name">{cert.name}</p>
-                <p className="cert-issuer">{cert.issuer}</p>
-                <a href={cert.link} target="_blank" rel="noopener noreferrer" className="cert-link">View certificate →</a>
-              </div>
-              <span className="cert-date">{cert.date}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Interests */}
-        <div className="c-section">
-          <h2 className="c-heading">Interests</h2>
-          <div className="c-accent" />
-          <div className="interests-row">
-            {CV.interests.map((item, i) => (
-              <div key={i} className="interest-item">
-                <span className="interest-icon">{item.icon}</span>
-                <span className="interest-label">{item.label}</span>
-              </div>
-            ))}
+            <ul className="p-bullets">
+              {job.points.map((pt) => <li key={pt}>{pt}</li>)}
+            </ul>
           </div>
-        </div>
-      </main>
+        ))}
+
+        <h2 className="p-h">Certifications</h2>
+        {CV.certifications.map((cert) => (
+          <div key={cert.name} className="p-job-head">
+            <p className="p-job-title">
+              {cert.name} <span className="p-muted">— {cert.issuer}</span>
+              <br />
+              <a className="p-link" href={cert.link}>{cert.link.replace('https://', '')}</a>
+            </p>
+            <span className="p-date">{cert.date}</span>
+          </div>
+        ))}
+      </div>
     </div>
-  </div>
+  );
+};
+
+const App = () => (
+  <>
+    <ScreenApp />
+    <PrintCV />
+  </>
 );
 
 export default App;
