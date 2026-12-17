@@ -18,11 +18,6 @@ export const scrollToId = (id) => {
   window.history.replaceState(null, '', id === 'top' ? window.location.pathname : `#${id}`);
 };
 
-const smoothstep = (a, b, x) => {
-  const t = gsap.utils.clamp(0, 1, (x - a) / (b - a));
-  return t * t * (3 - 2 * t);
-};
-
 /* ───────────────────────── 1. Hero ───────────────────────── */
 function hero({ parallax }) {
   const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
@@ -66,55 +61,7 @@ function story() {
   });
 }
 
-/* ───────────────────────── 3. Anatomy (exploded view) ───────────────────────── */
-function anatomy() {
-  const stage = document.querySelector('.anatomy-stage');
-  const model = document.querySelector('.anatomy-model');
-  const phase = document.querySelector('.anatomy-phase');
-  const bar = document.querySelector('.anatomy-progress i');
-  if (!stage) return undefined;
-
-  gsap.fromTo('.anatomy-intro > *', { opacity: 0, y: 30 }, {
-    opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out',
-    scrollTrigger: { trigger: '.anatomy', start: 'top 70%' },
-  });
-
-  const setRY = gsap.quickSetter(model, 'rotationY', 'deg');
-  const setRX = gsap.quickSetter(model, 'rotationX', 'deg');
-  const state = { p: 0 };
-  let last = '';
-  const render = () => {
-    const { p } = state;
-    const e = smoothstep(0.08, 0.36, p) * (1 - smoothstep(0.7, 0.94, p));
-    stage.style.setProperty('--e', e.toFixed(4));
-    stage.classList.toggle('show-hotspots', e > 0.72);
-    setRY(30 - 60 * p);
-    setRX(-9 + Math.sin(p * Math.PI) * 3);
-    bar.style.transform = `scaleX(${p})`;
-    const label = p < 0.08 ? 'Assembled' : p < 0.36 ? 'Exploding' : p < 0.7 ? 'Explore' : p < 0.94 ? 'Reassembling' : 'Assembled';
-    if (label !== last) { phase.textContent = label; last = label; }
-  };
-  render();
-
-  gsap.to(state, {
-    p: 1, ease: 'none', onUpdate: render,
-    scrollTrigger: {
-      trigger: '.anatomy-pin', start: 'top top', end: () => `+=${window.innerHeight * 3.4}`,
-      pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true,
-    },
-  });
-
-  return () => {
-    stage.style.removeProperty('--e');
-    stage.classList.remove('show-hotspots');
-    phase.textContent = 'Assembled';
-    bar.style.transform = '';
-  };
-}
-
-/* ───────────────────────── 4. Journey (pinned scenes) ───────────────────────── */
-const PIN_AT = [0.12, 0.3, 0.48];
-
+/* ───────────────────────── 3. Journey (pinned scenes) ───────────────────────── */
 function journeyPinned() {
   const root = document.querySelector('.journey');
   const scenes = gsap.utils.toArray('.scene');
@@ -134,7 +81,6 @@ function journeyPinned() {
     const img = scene.querySelector('.scene-img');
     const copy = scene.querySelectorAll('.scene-kind, .scene-title, .scene-org-line, .scene-summary, .tags, .text-link');
     const items = scene.querySelectorAll('.scene-details li');
-    const pins = scene.querySelectorAll('.pin');
 
     if (i === 0) {
       tl.fromTo(img, { scale: 1.08 }, { scale: 1, duration: 1, ease: 'none' }, 0);
@@ -146,9 +92,6 @@ function journeyPinned() {
         .to(prev.querySelector('.scene-copy'), { opacity: 0, y: -24, duration: 0.25 }, i)
         .fromTo(copy, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.03, ease: 'power2.out' }, i + 0.12);
     }
-    pins.forEach((pin, k) => {
-      tl.fromTo(pin, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.08, ease: 'back.out(2)' }, i + PIN_AT[k]);
-    });
     items.forEach((li, k) => {
       tl.fromTo(li, { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.1, ease: 'power2.out' }, i + 0.12 + k * 0.1);
     });
@@ -165,11 +108,10 @@ function journeyStacked() {
     gsap.fromTo(scene.querySelector('.scene-img'), { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: st });
     gsap.fromTo(scene.querySelectorAll('.scene-copy > *:not(.scene-details)'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: 0.06, ease: 'expo.out', scrollTrigger: st });
     gsap.fromTo(scene.querySelectorAll('.scene-details li'), { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: st });
-    gsap.fromTo(scene.querySelectorAll('.pin'), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.18, ease: 'back.out(2)', scrollTrigger: st });
   });
 }
 
-/* ───────────────────────── 5. Numbers ───────────────────────── */
+/* ───────────────────────── 4. Numbers ───────────────────────── */
 function numbers() {
   gsap.fromTo('.numbers-head > *', { opacity: 0, y: 30 }, {
     opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out',
@@ -179,9 +121,15 @@ function numbers() {
     scaleX: 1, ease: 'none',
     scrollTrigger: { trigger: '.draw-line', start: 'top 92%', end: 'top 45%', scrub: true },
   });
-  gsap.fromTo('.stat, .skill-card', { opacity: 0, y: 40 }, {
+  gsap.fromTo('.stat', { opacity: 0, y: 40 }, {
     opacity: 1, y: 0, duration: 1.2, stagger: 0.06, ease: 'expo.out',
     scrollTrigger: { trigger: '.stats', start: 'top 85%' },
+  });
+  gsap.utils.toArray('.row').forEach((row) => {
+    gsap.fromTo(row, { opacity: 0, y: 24 }, {
+      opacity: 1, y: 0, duration: 1, ease: 'expo.out',
+      scrollTrigger: { trigger: row, start: 'top 92%' },
+    });
   });
   gsap.utils.toArray('.stat-num').forEach((el) => {
     const value = Number(el.dataset.value);
@@ -192,7 +140,7 @@ function numbers() {
   });
 }
 
-/* ───────────────────────── 6. Strengths (pinned schematic) ───────────────────────── */
+/* ───────────────────────── 5. Strengths (pinned schematic) ───────────────────────── */
 function strengths({ pin }) {
   const cards = gsap.utils.toArray('.strength');
   const root = document.querySelector('.strengths');
@@ -235,7 +183,7 @@ function strengths({ pin }) {
   };
 }
 
-/* ───────────────────────── 7. Highlights ───────────────────────── */
+/* ───────────────────────── 6. Highlights ───────────────────────── */
 function highlights() {
   gsap.fromTo('.hl-head > *', { opacity: 0, y: 50 }, {
     opacity: 1, y: 0, duration: 1.3, stagger: 0.12, ease: 'expo.out',
@@ -247,7 +195,7 @@ function highlights() {
   });
 }
 
-/* ───────────────────────── 8. Contact ───────────────────────── */
+/* ───────────────────────── 7. Contact ───────────────────────── */
 function contact() {
   const st = { trigger: '.contact', start: 'top 70%' };
   gsap.fromTo('.contact-line', { yPercent: 110 }, { yPercent: 0, duration: 1.4, stagger: 0.1, ease: 'expo.out', scrollTrigger: st });
@@ -283,7 +231,6 @@ export function setupMotion(scope) {
       const cleanups = [
         hero({ parallax: fine && desktop }),
         story(),
-        anatomy(),
         desktop && tall ? journeyPinned() : journeyStacked(),
         numbers(),
         strengths({ pin: desktop && tall }),

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Copy, Download, Expand, Mail, Phone, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Copy, Download, Expand, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import CV from '../data';
 import { GithubIcon, LinkedinIcon } from '../icons';
 import { printCV } from '../motion';
@@ -33,9 +33,9 @@ const CodeArt = () => (
 const DegreeArt = () => (
   <div className="art art--degree">
     <small>Gheorghe Asachi Technical University of Iași</small>
-    <b>Bachelor of Science</b>
-    <span>Automatic Control &amp; Computer Science</span>
-    <span className="art-years">2019 — 2023</span>
+    <b>Engineer</b>
+    <span>Information and Communication Technologies</span>
+    <span className="art-years">2021 — 2025</span>
   </div>
 );
 const ClientArt = () => (
@@ -48,9 +48,9 @@ const ClientArt = () => (
 
 const SLIDES = [
   { id: 'cert', tab: 'Certification', caption: 'Salesforce Administrator — OSF Academy, 2026', Art: CertArt },
-  { id: 'code', tab: 'Internship', caption: 'React components at Pentalog, 2023 (illustrative snippet)', Art: CodeArt },
-  { id: 'degree', tab: 'Degree', caption: 'B.Sc. Automatic Control & Computer Science, 2019 – 2023', Art: DegreeArt },
-  { id: 'clients', tab: 'Clients', caption: 'Listen first, explain clearly — client work at Generali', Art: ClientArt },
+  { id: 'code', tab: 'Internship', caption: 'Front-end internship (React) at Pentalog, 2023 — illustrative snippet', Art: CodeArt },
+  { id: 'degree', tab: 'Degree', caption: 'Engineer, Information and Communication Technologies — TU Iași, 2021 – 2025', Art: DegreeArt },
+  { id: 'clients', tab: 'Clients', caption: 'Clear communication with clients — Generali and Bolt / Uber (illustration)', Art: ClientArt },
 ];
 
 const Lightbox = ({ index, onClose, onStep }) => {
@@ -186,7 +186,7 @@ export const Contact = () => {
           <span className="mask"><span className="contact-line"><strong>the next role?</strong></span></span>
         </h2>
         <p className="contact-lead contact-fade">
-          Junior front-end or Salesforce position, based in {c.location}. Send me an email or give me a call, I would be glad to talk.
+          Based in {c.location}. Send me an email, call, or write on WhatsApp — I would be glad to talk.
         </p>
         <div className="contact-buttons contact-fade">
           <a className="btn btn--solid" href={`mailto:${c.email}`}><Mail size={17} /> {c.email}</a>
@@ -196,6 +196,7 @@ export const Contact = () => {
         </div>
         <ul className="contact-links contact-fade">
           <li><a className="btn btn--ghost" href={c.phoneHref}><Phone size={17} /> {c.phone}</a></li>
+          <li><a className="btn btn--ghost" href={c.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> WhatsApp</a></li>
           <li><a className="btn btn--ghost" href={`https://${c.linkedin}`} target="_blank" rel="noopener noreferrer"><LinkedinIcon size={17} /> LinkedIn</a></li>
           <li><a className="btn btn--ghost" href={`https://${c.github}`} target="_blank" rel="noopener noreferrer"><GithubIcon size={17} /> GitHub</a></li>
           <li><button type="button" className="btn btn--ghost" onClick={printCV}><Download size={17} /> CV as PDF</button></li>

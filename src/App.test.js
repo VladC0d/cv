@@ -7,7 +7,7 @@ test('renders a single landing page without a hamburger menu', () => {
   render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: /Vlad-Ioan/ })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: /open menu/i })).not.toBeInTheDocument();
-  ['Anatomy of this CV', 'Journey', 'Skills & numbers', 'Highlights'].forEach((t) =>
+  ['Journey', 'Skills & numbers', 'Highlights'].forEach((t) =>
     expect(screen.getAllByText(t).length).toBeGreaterThan(0));
 });
 
@@ -19,10 +19,15 @@ test('every journey entry shows its detailed description', () => {
   });
 });
 
-test('anatomy hotspots show the selected part', async () => {
+test('the anatomy section is gone', () => {
   render(<App />);
-  await userEvent.click(screen.getByRole('button', { name: 'Education' }));
-  expect(screen.getByText(/Gheorghe Asachi Technical University of Iași \(2019/)).toBeInTheDocument();
+  expect(screen.queryByText('Anatomy of this CV')).not.toBeInTheDocument();
+});
+
+test('content follows the Europass CV', () => {
+  render(<App />);
+  ['Bolt / Uber', 'Electric Castle Festival', 'Engineer, Information and Communication Technologies'].forEach((t) =>
+    expect(screen.getAllByText(new RegExp(t)).length).toBeGreaterThan(0));
 });
 
 test('highlights tabs switch and the lightbox opens and closes', async () => {

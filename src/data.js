@@ -1,22 +1,23 @@
-// All CV content lives here. The landing page and the one-page PDF are both built from it.
-// `points` are the short bullets used in the PDF; `summary` and `details` are the longer
-// texts shown on the website.
+// All CV content lives here, taken from the Europass CV. The landing page and the
+// one-page PDF are both built from it. `points` are the short bullets used in the PDF;
+// `summary` and `details` are the longer texts shown on the website.
 
 const CV = {
   name: { first: 'Vlad-Ioan', last: 'Codreanu' },
   initials: 'VC',
-  title: 'Junior Web Developer',
-  subtitle: 'React · JavaScript · Salesforce Administrator',
-  status: 'Open to entry-level roles',
+  title: 'ICT Engineer',
+  subtitle: 'Front-end (React) · Customer service · Salesforce Administrator',
+  status: 'Open to new opportunities',
   heroLead:
-    'Front-end developer with a Computer Science degree, React experience and a Salesforce Administrator certification, plus two years of working face to face with clients.',
+    'Engineer in Information and Communication Technologies, with a React front-end internship at Pentalog and two years of customer-facing work at Generali and Bolt/Uber.',
   statement:
-    'I build interfaces in React, I speak Salesforce, and I know how to talk to the people who use what we build. Two years with clients at Generali taught me to listen first, explain clearly and follow through. I am reliable, I finish what I start, and I want a team where I can ship useful things and keep learning.',
+    'I am a responsible and motivated person with a strong focus on efficiency and collaboration. I adapt easily to new environments, communicate clearly, and take ownership of my responsibilities to achieve consistent results.',
   summary:
-    'Junior web developer with a degree in Automatic Control & Computer Science and hands-on React experience from a front-end internship at Pentalog. Certified Salesforce Administrator. My current client-facing role at Generali has sharpened how I listen to needs, explain options clearly and negotiate. Looking for an entry-level role in web development or the Salesforce ecosystem.',
+    'Responsible and motivated, with a strong focus on efficiency and collaboration. I adapt easily to new environments, communicate clearly, and take ownership of my responsibilities to achieve consistent results.',
   contact: {
     phone: '+40 735 722 314',
     phoneHref: 'tel:+40735722314',
+    whatsapp: 'https://wa.me/40735722314',
     email: 'codreanu.vladd@gmail.com',
     location: 'Iași, Romania',
     linkedin: 'linkedin.com/in/codreanu-vlad-961126217',
@@ -27,86 +28,106 @@ const CV = {
   journey: [
     {
       kind: 'Volunteering',
-      title: 'Event Volunteer',
-      org: 'Afterhills Festival, Iași',
-      years: 'Aug – Sep 2019',
+      title: 'Helper with organization and planning',
+      org: 'Afterhills Festival',
+      place: 'Iași',
+      years: '23 Aug – 1 Sep 2019',
       year: '2019',
-      summary:
-        'Volunteer at Afterhills, the music and arts festival in Iași. My first experience of working in an organizing team, under real deadlines and with a lot of people around.',
+      summary: 'Volunteer at Afterhills, helping the program team with organization and planning.',
       details: [
-        'Helped the organizers with planning, logistics and administrative tasks before and during the festival.',
-        'Welcomed visitors, answered questions about the program and pointed people in the right direction.',
-        'Stayed calm and helpful in a busy, fast-moving environment with large crowds.',
-        'Worked in shifts alongside other volunteers, where showing up on time mattered to the whole team.',
+        'Greeted visitors and answered questions about the program, requirements and opportunities.',
+        'Used strong interpersonal communication skills to convey information to others.',
+        'Helped program leaders with administrative support duties.',
+        'Maintained clean facilities to better serve program needs.',
       ],
-      pins: ['Organization', 'Visitors', 'Teamwork'],
-      tags: ['Organization', 'Communication', 'Reliability'],
-      points: [
-        'Supported event organization, planning and administrative tasks.',
-        'Welcomed visitors and answered questions about the program.',
-      ],
+      tags: ['Organization', 'Communication', 'Administrative support'],
+      points: ['Greeted visitors, answered questions and helped program leaders with administrative support.'],
     },
     {
       kind: 'Education',
-      title: 'B.Sc. Automatic Control & Computer Science',
+      title: 'Engineer, Information and Communication Technologies',
       org: 'Gheorghe Asachi Technical University of Iași',
-      years: '2019 – 2023',
-      year: '2019–23',
-      summary:
-        'Four-year engineering degree at the Faculty of Automatic Control and Computer Engineering, combining software with control systems and a solid base in mathematics.',
-      details: [
-        'Programming in C and C++: algorithms, data structures and object-oriented design.',
-        'Control systems, signals and modelling in Matlab.',
-        'Computer architecture, operating systems, databases and computer networks.',
-        'An engineering way of working: break a problem down, test it, then improve it.',
-      ],
-      pins: ['C++', 'Matlab', 'Systems'],
-      tags: ['C++', 'Matlab', 'Algorithms', 'Engineering'],
+      place: 'Iași',
+      years: 'Oct 2021 – Jul 2025',
+      year: '2021–25',
+      summary: 'Engineering studies in Information and Communication Technologies at the Gheorghe Asachi Technical University of Iași.',
+      details: [],
+      tags: ['Information and Communication Technologies'],
+      link: 'https://ac.tuiasi.ro',
+      linkLabel: 'ac.tuiasi.ro',
     },
     {
       kind: 'Internship',
-      title: 'Front-End Developer Intern (React)',
+      title: 'Front-end Internship (React)',
       org: 'Pentalog',
-      years: 'Jun – Sep 2023',
+      place: 'Iași',
+      years: '19 Jun – 15 Sep 2023',
       year: '2023',
-      summary:
-        'Summer internship at Pentalog, an international software services company. I worked inside a development team on a React application.',
+      summary: 'Front-end internship in React, working on real projects inside Pentalog’s team in Iași.',
       details: [
-        'Built new interface features as React components and fixed reported bugs.',
-        'Turned designs into responsive, reusable parts with JavaScript, HTML and CSS.',
-        'Took part in team meetings and planning, and brought ideas to technical discussions.',
-        'Learned how a professional team works day to day: tasks, feedback and deadlines.',
-        'Kept up with React and modern front-end practices beyond the assigned work.',
+        'Actively participated in team meetings, contributing ideas and insights to discussions, and collaborated with cross-functional teams to improve project understanding and keep a positive, inclusive work environment.',
+        'Made substantive contributions to real projects, including bug fixes and feature implementations, applying theoretical knowledge to real-world scenarios.',
+        'Kept up to date with React and front-end development trends by attending webinars and exploring emerging technologies.',
       ],
-      pins: ['Features', 'Bug fixes', 'Team'],
-      tags: ['React', 'JavaScript', 'HTML', 'CSS', 'Teamwork'],
+      tags: ['React', 'Front-end', 'Teamwork', 'Bug fixes', 'Features'],
       points: [
-        'Implemented features and fixed bugs in a React application.',
-        'Took part in team meetings and contributed ideas to technical discussions.',
-        'Kept up with React and modern front-end practices.',
+        'Contributed bug fixes and feature implementations to real React projects.',
+        'Took part in team meetings and collaborated with cross-functional teams.',
+        'Kept up with React and front-end trends through webinars and new technologies.',
       ],
+    },
+    {
+      kind: 'Volunteering',
+      title: 'Event Operations & Guest Experience',
+      org: 'Electric Castle Festival',
+      years: '19 – 23 Jul 2023',
+      year: '2023',
+      summary: 'Volunteer at Electric Castle, the primary point of contact for international festival-goers.',
+      details: [
+        'Acted as the primary point of contact for international festival-goers, giving real-time information on scheduling, transportation and amenities.',
+        'Used multilingual communication to assist guests from various countries and resolve complaints and lost-and-found queries.',
+        'Kept a positive brand image for the festival under demanding conditions, contributing to a high guest satisfaction rating.',
+      ],
+      tags: ['Guest experience', 'Multilingual communication', 'Problem solving'],
+      points: ['Point of contact for international guests: schedules, transport, complaints and lost-and-found.'],
     },
     {
       kind: 'Work',
       title: 'Insurance Agent',
       org: 'Generali',
-      years: 'Oct 2024 – Present',
-      year: '2024',
-      summary:
-        'Client-facing role at Generali, one of Europe’s largest insurance groups. I guide private clients from the first conversation to an active policy and remain their contact afterwards.',
+      place: 'Iași',
+      years: 'Oct 2024 – Jul 2026',
+      year: '2024–26',
+      summary: 'Insurance agent at Generali in Iași, advising private clients from the first conversation to the policy.',
       details: [
-        'Run one-to-one meetings to understand each client’s situation, priorities and budget before recommending anything.',
-        'Explain coverage options, limits and exclusions in plain language, so clients know exactly what they sign.',
-        'Prepare offers, negotiate terms and handle the paperwork through to an active policy.',
-        'Follow up after signing: answer questions, review coverage when life changes and build long-term relationships.',
-        'Organize my own schedule and client pipeline and work independently.',
+        'Educated clients about different insurance options and benefits.',
+        'Analyzed customer needs to recommend suitable coverage.',
+        'Negotiated policy terms and premiums with insurance providers.',
+        'Built long-term relationships to ensure client satisfaction.',
       ],
-      pins: ['Listen', 'Explain', 'Follow up'],
-      tags: ['Client communication', 'Needs analysis', 'Negotiation', 'Self-organization'],
+      tags: ['Client education', 'Needs analysis', 'Negotiation', 'Relationships'],
       points: [
-        'Advise clients on insurance products, explaining coverage options and benefits in plain language.',
-        'Assess each client’s needs and recommend suitable coverage.',
-        'Negotiate policy terms and build long-term client relationships.',
+        'Educated clients about insurance options and analyzed their needs to recommend coverage.',
+        'Negotiated policy terms and premiums; built long-term client relationships.',
+      ],
+    },
+    {
+      kind: 'Work',
+      title: 'Driver',
+      org: 'Bolt / Uber',
+      place: 'Iași',
+      years: 'Nov 2025 – Present',
+      year: '2025–',
+      summary: 'Ride-hailing driver for Bolt and Uber in Iași, focused on safe, comfortable trips and good service.',
+      details: [
+        'Delivered high-quality customer service to a diverse range of clients, staying professional, clear and friendly at all times.',
+        'Managed client needs in real time by adapting routes, schedules and communication to ensure safe, efficient and comfortable trips.',
+        'Maintained consistently high customer ratings by building trust, handling feedback calmly and resolving issues quickly and respectfully.',
+      ],
+      tags: ['Customer service', 'Adaptability', 'Reliability'],
+      points: [
+        'Delivered professional, friendly service to a diverse range of clients.',
+        'Adapted routes, schedules and communication in real time; kept consistently high ratings.',
       ],
     },
     {
@@ -115,52 +136,52 @@ const CV = {
       org: 'OSF Digital — OSF Academy',
       years: 'Jun 2026',
       year: '2026',
+      summary: 'Salesforce Administrator program completed at OSF Academy, the training academy of OSF Digital.',
+      details: [],
+      tags: ['Salesforce', 'CRM'],
       link: 'https://certificate.osf.digital/71177',
-      summary:
-        'Salesforce Administrator program at OSF Academy, the training academy of Salesforce partner OSF Digital. It connects my client experience with the platform companies use to manage it.',
-      details: [
-        'Org setup and data model: standard and custom objects, fields and relationships.',
-        'Users and security: profiles, permission sets, roles and sharing rules.',
-        'Automation with Flow, validation rules and approval processes.',
-        'Reports and dashboards that turn CRM data into decisions.',
-      ],
-      pins: ['Data model', 'Security', 'Automation'],
-      tags: ['Salesforce', 'CRM', 'Flow', 'Reports'],
+      linkLabel: 'View certificate',
     },
   ],
 
   skills: [
-    { group: 'Front-end', items: ['JavaScript', 'React', 'HTML', 'CSS'] },
-    { group: 'CRM', items: ['Salesforce Administration'] },
-    { group: 'Other', items: ['C++', 'Matlab'] },
-    { group: 'Soft skills', items: ['Communication', 'Needs analysis', 'Negotiation', 'Teamwork'] },
+    { group: 'Office & tools', items: ['Microsoft Office', 'SAGA C (accounting software)', 'Social media'] },
+    { group: 'Systems', items: ['Installing and operating Windows XP, 7, 8 and 10', 'MS Office setup'] },
+    { group: 'From experience', items: ['React (internship)', 'Customer service', 'Negotiation', 'Teamwork'] },
+    { group: 'Driving licence', items: ['Category B'] },
   ],
   languages: [
-    { name: 'Romanian', level: 'Native' },
-    { name: 'English', level: 'C1 · Advanced' },
+    { name: 'Romanian', level: 'Mother tongue', short: 'Native' },
+    { name: 'English', level: 'Listening C1 · Reading C1 · Writing B1 · Speaking B2', short: 'C1 / B2 / B1' },
+    { name: 'Spanish', level: 'Listening A2 · Reading A1 · Writing A1 · Speaking A1', short: 'A2 / A1' },
   ],
-  interests: ['Travel', 'Music', 'Fashion'],
+  interests: [
+    { name: 'People', text: 'I enjoy working with people and collaborating in teams. I value responsibility, clear communication and mutual respect.' },
+    { name: 'Language learning', text: 'A way to challenge myself and understand different cultures; it improves my communication and keeps me engaged.' },
+    { name: 'Gym & fitness', text: 'I train regularly to stay disciplined and focused, manage stress and keep a healthy routine.' },
+    { name: 'Photography', text: 'It makes me slow down and notice details: capturing moments, perspectives and small stories.' },
+  ],
 
   strengths: [
-    { title: 'Front-end craft', text: 'React, JavaScript, HTML and CSS. I turn a design into components that are clean, responsive and reusable.' },
-    { title: 'CRM know-how', text: 'Certified Salesforce Administrator: data model, security, Flow automation, reports and dashboards.' },
-    { title: 'Client empathy', text: 'Two years translating what people need into clear options. I know the user is a real person.' },
-    { title: 'Engineering mindset', text: 'A Computer Science degree taught me to break problems down, test assumptions and improve step by step.' },
-    { title: 'Reliability', text: 'I show up, I communicate early when something is blocked, and I finish what I start.' },
+    { title: 'Customer service', text: 'Professional, clear and friendly with every client, with consistently high ratings as a Bolt and Uber driver.' },
+    { title: 'Clear communication', text: 'At Generali I explained insurance options in a way clients understood, and built long-term relationships.' },
+    { title: 'Front-end foundation', text: 'A React internship at Pentalog with real bug fixes and features, on top of an ICT engineering degree.' },
+    { title: 'Adaptability', text: 'I adapt quickly: new environments, real-time changes on the road and international guests at Electric Castle.' },
+    { title: 'Ownership', text: 'Responsible and motivated: I take ownership of my work and aim for consistent results.' },
   ],
 };
 
-// "Since Oct 2024" in whole years, so the number stays true over time.
-const months = (new Date().getFullYear() - 2024) * 12 + new Date().getMonth() - 9;
+// Customer-facing since Oct 2024 (Generali, then Bolt/Uber), in whole years.
+const now = new Date();
+const months = (now.getFullYear() - 2024) * 12 + now.getMonth() - 9;
 CV.clientYears = Math.max(1, Math.floor(months / 12));
 
 CV.numbers = [
-  { value: 4, label: 'years of engineering study' },
-  { value: CV.clientYears, label: CV.clientYears === 1 ? 'year working with clients' : 'years working with clients' },
+  { value: 4, label: 'years of engineering studies' },
+  { value: CV.clientYears, label: CV.clientYears === 1 ? 'year in customer-facing work' : 'years in customer-facing work' },
   { value: 3, label: 'professional roles' },
-  { value: 7, label: 'technical skills' },
-  { value: 2, label: 'languages' },
-  { value: 1, label: 'Salesforce certification' },
+  { value: 2, label: 'festivals volunteered' },
+  { value: 3, label: 'languages' },
 ];
 
 export default CV;

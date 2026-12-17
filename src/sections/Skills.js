@@ -18,28 +18,30 @@ export const Numbers = () => (
         ))}
       </ul>
 
-      <div className="skill-cards">
+      <dl className="rows">
         {CV.skills.map((g) => (
-          <div key={g.group} className="skill-card">
-            <h3>{g.group}</h3>
-            <ul className="tags">
-              {g.items.map((s) => <li key={s}>{s}</li>)}
-            </ul>
+          <div key={g.group} className="row">
+            <dt>{g.group}</dt>
+            <dd>{g.items.join(' · ')}</dd>
           </div>
         ))}
-        <div className="skill-card">
-          <h3>Languages</h3>
-          <ul className="lang-list">
-            {CV.languages.map((l) => <li key={l.name}><b>{l.name}</b><span>{l.level}</span></li>)}
-          </ul>
-        </div>
-        <div className="skill-card">
-          <h3>Outside work</h3>
-          <ul className="tags">
-            {CV.interests.map((s) => <li key={s}>{s}</li>)}
-          </ul>
-        </div>
-      </div>
+        {CV.languages.map((l) => (
+          <div key={l.name} className="row">
+            <dt>{l.name}</dt>
+            <dd>{l.level}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <h3 className="rows-title">Outside work</h3>
+      <dl className="rows">
+        {CV.interests.map((it) => (
+          <div key={it.name} className="row">
+            <dt>{it.name}</dt>
+            <dd>{it.text}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 );

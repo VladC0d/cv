@@ -5,7 +5,6 @@ import { printCV, scrollToId } from '../motion';
 
 const LINKS = [
   ['story', 'Story'],
-  ['anatomy', 'Anatomy'],
   ['journey', 'Journey'],
   ['skills', 'Skills'],
   ['contact', 'Contact'],
@@ -62,11 +61,12 @@ export const CvSheet = () => (
         <span className="sheet-h">Profile</span>
         <span className="sheet-line w90" /><span className="sheet-line w75" /><span className="sheet-line w60" />
         <span className="sheet-h">Experience</span>
-        <span className="sheet-row"><em>Generali</em><small>2024 –</small></span>
+        <span className="sheet-row"><em>Bolt / Uber</em><small>2025 –</small></span>
+        <span className="sheet-row"><em>Generali</em><small>2024 – 26</small></span>
         <span className="sheet-row"><em>Pentalog · React</em><small>2023</small></span>
         <span className="sheet-h">Skills</span>
         <span className="sheet-chips">
-          {['React', 'JavaScript', 'Salesforce', 'CSS'].map((s) => <span key={s}>{s}</span>)}
+          {['React', 'Customer service', 'MS Office', 'Salesforce'].map((s) => <span key={s}>{s}</span>)}
         </span>
       </div>
       <span className="sheet-gloss" />
@@ -142,9 +142,9 @@ export const Story = () => {
         </p>
         <ul className="story-meta">
           <li><small>Based in</small>{CV.contact.location}</li>
-          <li><small>Looking for</small>Junior front-end or Salesforce role</li>
-          <li><small>Languages</small>{CV.languages.map((l) => `${l.name} (${l.level.split(' ')[0]})`).join(', ')}</li>
-          <li><small>Status</small><span><span className="status-dot" /> Available</span></li>
+          <li><small>Education</small>ICT Engineer, TU Iași</li>
+          <li><small>Languages</small>Romanian, English, Spanish</li>
+          <li><small>Driving licence</small><span><span className="status-dot" /> Category B</span></li>
         </ul>
       </div>
     </section>

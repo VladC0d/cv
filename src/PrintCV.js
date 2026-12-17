@@ -3,7 +3,8 @@ import CV from './data';
 import { GithubIcon, LinkedinIcon } from './icons';
 
 // One-page A4 layout, shown only when printing / saving as PDF.
-const jobs = CV.journey.filter((j) => j.points).reverse();
+const jobs = CV.journey.filter((j) => j.kind === 'Work' || j.kind === 'Internship').reverse();
+const volunteering = CV.journey.filter((j) => j.kind === 'Volunteering').reverse();
 const education = CV.journey.filter((j) => j.kind === 'Education');
 const certs = CV.journey.filter((j) => j.kind === 'Certification');
 
@@ -48,13 +49,13 @@ const PrintCV = () => {
         <div className="p-block">
           <p className="p-side-h">Languages</p>
           {CV.languages.map((l) => (
-            <p key={l.name} className="p-lang"><span>{l.name}</span> <span className="p-muted">{l.level}</span></p>
+            <p key={l.name} className="p-lang"><span>{l.name}</span> <span className="p-muted">{l.short}</span></p>
           ))}
         </div>
 
         <div className="p-block">
           <p className="p-side-h">Interests</p>
-          <p className="p-skill-items">{CV.interests.join(' · ')}</p>
+          <p className="p-skill-items">{CV.interests.map((i) => i.name).join(' · ')}</p>
         </div>
       </aside>
 
@@ -69,11 +70,24 @@ const PrintCV = () => {
         {jobs.map((job) => (
           <div key={job.title} className="p-job">
             <div className="p-job-head">
-              <p className="p-job-title">{job.title} <span className="p-muted">— {job.org}</span></p>
+              <p className="p-job-title">{job.title} <span className="p-muted">— {job.org}{job.place ? `, ${job.place}` : ''}</span></p>
               <span className="p-date">{job.years}</span>
             </div>
             <ul className="p-bullets">
               {job.points.map((pt) => <li key={pt}>{pt}</li>)}
+            </ul>
+          </div>
+        ))}
+
+        <h2 className="p-h">Volunteering</h2>
+        {volunteering.map((v) => (
+          <div key={v.title} className="p-job">
+            <div className="p-job-head">
+              <p className="p-job-title">{v.title} <span className="p-muted">— {v.org}</span></p>
+              <span className="p-date">{v.years}</span>
+            </div>
+            <ul className="p-bullets">
+              {v.points.map((pt) => <li key={pt}>{pt}</li>)}
             </ul>
           </div>
         ))}
