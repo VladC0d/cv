@@ -6,6 +6,9 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 export const printCV = () => window.print();
 
+// The Europass CV, served from public/ and downloaded instead of printed.
+export const CV_PDF = { href: `${process.env.PUBLIC_URL}/Vlad-Codreanu-CV.pdf`, download: 'Vlad-Codreanu-CV.pdf' };
+
 export const scrollToId = (id) => {
   const el = document.getElementById(id);
   if (!el) return;

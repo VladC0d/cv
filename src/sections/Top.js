@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, Download, Mail, MapPin } from 'lucide-react';
 import CV from '../data';
-import { printCV, scrollToId } from '../motion';
+import { CV_PDF, scrollToId } from '../motion';
 
 const LINKS = [
   ['story', 'Story'],
@@ -36,9 +36,9 @@ export const Nav = () => {
         ))}
       </nav>
       <div className="nav-actions">
-        <button type="button" className="btn btn--ghost btn--sm" onClick={printCV}>
+        <a className="btn btn--ghost btn--sm" href={CV_PDF.href} download={CV_PDF.download}>
           <Download size={15} /> PDF
-        </button>
+        </a>
         <a href="#contact" className="btn btn--solid btn--sm" onClick={jump('contact')}>Contact</a>
       </div>
     </header>
@@ -68,9 +68,9 @@ export const Hero = () => (
           <a href="#contact" className="btn btn--solid hero-fade" onClick={jump('contact')}>
             <Mail size={17} /> Get in touch
           </a>
-          <button type="button" className="btn btn--ghost hero-fade" onClick={printCV}>
+          <a className="btn btn--ghost hero-fade" href={CV_PDF.href} download={CV_PDF.download}>
             <Download size={17} /> Download CV (PDF)
-          </button>
+          </a>
         </div>
         <p className="hero-where hero-fade"><MapPin size={15} /> {CV.contact.location}</p>
       </div>

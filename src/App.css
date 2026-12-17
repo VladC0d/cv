@@ -66,9 +66,6 @@ body {
 .btn--solid:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; box-shadow: 0 10px 30px -10px rgba(47, 111, 237, 0.8); }
 .btn--ghost:hover { border-color: var(--blue); color: var(--blue); }
 .btn--sm { min-height: 38px; padding: 8px 16px; font-size: 14px; }
-.btn--static { cursor: default; }
-.btn--static:active { transform: none; }
-.btn--static:hover { border-color: var(--line); color: var(--text); }
 .btn--icon { width: 46px; padding: 0; background: rgba(15, 20, 29, 0.8); }
 .btn--icon:hover { border-color: var(--blue); color: var(--blue); }
 .text-link {

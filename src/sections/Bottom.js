@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, Copy, Download, Mail, MessageCircle } from 'lucide-react';
 import CV from '../data';
 import { GithubIcon } from '../icons';
-import { printCV } from '../motion';
+import { CV_PDF } from '../motion';
 
 /* ───────── Contact ───────── */
 
@@ -33,9 +33,9 @@ export const Contact = () => {
           </button>
         </div>
         <ul className="contact-links contact-fade">
-          <li><span className="btn btn--ghost btn--static"><MessageCircle size={17} /> WhatsApp: {c.whatsapp}</span></li>
+          <li><a className="btn btn--ghost" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> WhatsApp: {c.whatsapp}</a></li>
           <li><a className="btn btn--ghost" href={`https://${c.github}`} target="_blank" rel="noopener noreferrer"><GithubIcon size={17} /> GitHub</a></li>
-          <li><button type="button" className="btn btn--ghost" onClick={printCV}><Download size={17} /> CV as PDF</button></li>
+          <li><a className="btn btn--ghost" href={CV_PDF.href} download={CV_PDF.download}><Download size={17} /> CV as PDF</a></li>
         </ul>
       </div>
       <footer className="footer wrap">

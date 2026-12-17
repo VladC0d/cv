@@ -35,7 +35,7 @@ test('contact shows email, WhatsApp username and GitHub only', () => {
   expect(screen.queryByText('the next role?')).not.toBeInTheDocument();
   expect(screen.queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
   expect(screen.queryByRole('link', { name: /735/ })).not.toBeInTheDocument();
-  expect(screen.getByText(/WhatsApp: chhod/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /WhatsApp: chhod/ })).toHaveAttribute('href', 'https://wa.me/chhod');
   expect(screen.getByRole('link', { name: /GitHub/ })).toBeInTheDocument();
 });
 
@@ -74,4 +74,14 @@ test('what I bring section and react internship label are gone', () => {
 test('hero has no 3D sheet', () => {
   const { container } = render(<App />);
   expect(container.querySelector('.sheet')).toBeNull();
+});
+
+test('PDF buttons download the Europass CV instead of printing', () => {
+  render(<App />);
+  const links = screen.getAllByRole('link', { name: /PDF/ });
+  expect(links.length).toBe(3);
+  links.forEach((a) => {
+    expect(a).toHaveAttribute('href', expect.stringMatching(/Vlad-Codreanu-CV\.pdf$/));
+    expect(a).toHaveAttribute('download', 'Vlad-Codreanu-CV.pdf');
+  });
 });
