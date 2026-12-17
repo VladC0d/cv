@@ -12,6 +12,7 @@
   --blue-deep: #2f6fed;
   --green: #34d399;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gutter: clamp(18px, 4vw, 40px);
 }
 
@@ -59,7 +60,7 @@ body {
   font: inherit; font-size: 15px; font-weight: 600; text-decoration: none;
   color: var(--text); background: transparent;
   border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
-  transition: color 0.3s, background-color 0.3s, border-color 0.3s, opacity 0.3s, box-shadow 0.4s, transform 0.4s var(--ease);
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s, opacity 0.3s, box-shadow 0.4s, transform 160ms var(--ease-out);
 }
 .btn:active { transform: scale(0.97); }
 .btn--solid { background: #fff; color: #07090d; border-color: #fff; }
@@ -68,12 +69,12 @@ body {
 .btn--sm { min-height: 38px; padding: 8px 16px; font-size: 14px; }
 /* copy-email icon button: the copy icon morphs into a checkmark */
 .copy-btn { position: relative; overflow: hidden; }
-.copy-ic { position: absolute; left: 50%; top: 50%; margin: -9px 0 0 -9px; transition: opacity 0.25s, transform 0.4s var(--ease); }
-.copy-ic--check { margin: -10px 0 0 -10px; opacity: 0; transform: scale(0.4) rotate(-30deg); color: var(--green); }
-.copy-ic--check path, .copy-ic--check polyline { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.35s 0.1s var(--ease); }
+.copy-ic { position: absolute; left: 50%; top: 50%; margin: -9px 0 0 -9px; transition: opacity 200ms ease, filter 200ms ease, transform 200ms var(--ease-out); }
+.copy-ic--check { margin: -10px 0 0 -10px; opacity: 0; filter: blur(2px); transform: scale(0.5) rotate(-30deg); color: var(--green); }
+.copy-ic--check path, .copy-ic--check polyline { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 260ms 80ms var(--ease-out); }
 .copy-btn.is-copied, .copy-btn.is-copied:hover { border-color: var(--green); color: var(--text); }
-.copy-btn.is-copied .copy-ic--copy { opacity: 0; transform: scale(0.4) rotate(30deg); }
-.copy-btn.is-copied .copy-ic--check { opacity: 1; transform: none; }
+.copy-btn.is-copied .copy-ic--copy { opacity: 0; filter: blur(2px); transform: scale(0.5) rotate(30deg); }
+.copy-btn.is-copied .copy-ic--check { opacity: 1; filter: none; transform: none; }
 .copy-btn.is-copied .copy-ic--check path, .copy-btn.is-copied .copy-ic--check polyline { stroke-dashoffset: 0; }
 .story-h { margin: 0 0 18px; }
 .copy-failed { margin-top: 12px; font-size: 14px; color: var(--text-2); }
@@ -291,7 +292,7 @@ body {
   font-size: 14px; font-weight: 600; color: var(--text-2); text-decoration: none; transition: color 0.2s;
 }
 .cp-back svg { transition: transform 0.25s var(--ease); }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .cp-back:hover { color: var(--text); }
   .cp-back:hover svg { transform: translateX(-3px); }
 }
@@ -300,31 +301,42 @@ body {
   padding: 26px; border-radius: 24px;
   background: linear-gradient(180deg, #121722, #0b0e15);
   border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.9);
-  animation: cp-in 0.45s var(--ease) both;
 }
-@keyframes cp-in { from { opacity: 0; transform: translateY(14px); } }
+/* entrance: one short cascade down the card, once per visit */
+.cp-back, .contact-card, .cp-head, .cp-status, .cp-lead, .cp-email, .cp-list {
+  animation: cp-rise 320ms var(--ease-out) both;
+}
+.contact-card { animation-delay: 30ms; }
+.cp-head { animation-delay: 70ms; }
+.cp-status { animation-delay: 115ms; }
+.cp-lead { animation-delay: 140ms; }
+.cp-email { animation-delay: 185ms; }
+.cp-list { animation-delay: 225ms; }
+@keyframes cp-rise { from { opacity: 0; transform: translateY(8px); } }
 .cp-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; }
 .cp-avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; border: 1px solid var(--line); }
 .cp-name { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
 .cp-role { margin-top: 2px; font-size: 13px; color: var(--muted); }
 .cp-status { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 13px; font-weight: 600; color: var(--text-2); }
 .cp-lead { margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: var(--text-2); }
-.cp-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: rgba(106, 167, 255, 0.12); color: var(--blue); }
+.cp-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: rgba(106, 167, 255, 0.12); color: var(--blue); transition: transform 160ms var(--ease-out); }
 .cp-text { display: flex; flex-direction: column; min-width: 0; font-size: 15px; font-weight: 600; color: var(--text); }
 .cp-text small { font-size: 12px; font-weight: 500; color: var(--muted); }
 .cp-text > span { overflow-wrap: anywhere; }
-.cp-email { display: flex; align-items: center; gap: 6px; margin-top: 18px; padding: 6px; border-radius: 16px; border: 1px solid rgba(106, 167, 255, 0.35); background: rgba(47, 111, 237, 0.08); }
+.cp-email { display: flex; align-items: center; gap: 6px; margin-top: 18px; padding: 6px; border-radius: 16px; border: 1px solid rgba(106, 167, 255, 0.35); background: rgba(47, 111, 237, 0.08); transition: border-color 200ms ease; }
+.cp-email.is-copied { border-color: rgba(52, 211, 153, 0.6); }
 .cp-email-link { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 6px 8px; border-radius: 11px; text-decoration: none; color: var(--text); transition: background-color 0.2s; }
 .cp-email .copy-btn { width: 44px; min-height: 44px; height: 44px; border-radius: 12px; background: transparent; }
 .cp-list { margin-top: 10px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
 .cp-list li + li { border-top: 1px solid var(--line); }
 .cp-row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; text-decoration: none; color: var(--text); transition: background-color 0.2s; }
 .cp-go { flex: none; margin-left: auto; color: var(--muted); transition: color 0.2s, transform 0.25s var(--ease); }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .cp-email-link:hover, .cp-row:hover { background: rgba(255, 255, 255, 0.04); }
   .cp-row:hover .cp-go { color: var(--blue); transform: translate(2px, -2px); }
 }
 .cp-row:active, .cp-email-link:active { background: rgba(255, 255, 255, 0.06); }
+.cp-row:active .cp-ic, .cp-email-link:active .cp-ic { transform: scale(0.94); }
 
 /* ═════════════ Responsive ═════════════ */
 /* touch screens: every control at least 44 x 44 */
@@ -373,6 +385,7 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  .cp-back, .contact-card, .cp-head, .cp-status, .cp-lead, .cp-email, .cp-list { animation-delay: 0s !important; }
 }
 
 /* ═════════════ Print / PDF ═════════════ */

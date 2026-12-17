@@ -44,7 +44,7 @@ export const ContactPage = () => {
         <p className="cp-status"><span className="status-dot" /> {CV.status}</p>
         <p className="cp-lead">Have a role in mind? Email me or send a message on WhatsApp, and I'd be happy to talk about how I can help your team.</p>
 
-        <div className="cp-email">
+        <div className={`cp-email${copied ? ' is-copied' : ''}`}>
           <a className="cp-email-link" href={`mailto:${c.email}`}>
             <span className="cp-ic"><Mail size={18} aria-hidden="true" /></span>
             <span className="cp-text"><small>Email</small><span id="contact-email">{c.email}</span></span>
