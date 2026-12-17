@@ -60,7 +60,7 @@ export const Numbers = () => (
             <li key={n.label}><b>{n.prefix}<span className="stat-num" data-value={n.value}>{n.value}</span></b><span>{n.label}</span></li>
           ))}
         </ul>
-        <SmartStack items={CARDS} label="Skills" className="ss--skills" />
+        <SmartStack items={CARDS} label="Skills" className="ss--skills" tabs />
       </div>
     </div>
   </section>

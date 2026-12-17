@@ -6,7 +6,7 @@ import { GithubIcon } from './icons';
 const jobs = CV.journey.filter((j) => j.kind === 'Work' || j.kind === 'Internship').reverse();
 const volunteering = CV.journey.filter((j) => j.kind === 'Volunteering').reverse();
 const education = CV.journey.filter((j) => j.kind === 'Education');
-const certs = CV.journey.filter((j) => j.kind === 'Certification');
+const certs = CV.journey.filter((j) => j.kind === 'Training');
 
 const PrintCV = () => {
   const c = CV.contact;
@@ -91,7 +91,7 @@ const PrintCV = () => {
           </div>
         ))}
 
-        <h2 className="p-h">Certifications</h2>
+        <h2 className="p-h">Training</h2>
         {certs.map((cert) => (
           <div key={cert.title} className="p-job-head">
             <p className="p-job-title">

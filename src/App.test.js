@@ -54,13 +54,35 @@ test('name is shown as Vlad Codreanu and the highlights gallery is gone', () => 
 
 test('skills stack moves card by card and loops like a smart stack', async () => {
   render(<App />);
-  const deck = screen.getByRole('region', { name: /Skills, card 1 of 8/ });
-  const stack = deck.closest('.smart-stack');
+  const stack = document.querySelector('.ss--skills');
+  const pos = () => stack.querySelector('.ss-pos').textContent;
+  expect(pos()).toBe('1 / 8');
   await userEvent.click(within(stack).getByRole('button', { name: 'Next card' }));
-  expect(deck).toHaveAccessibleName(/card 2 of 8/);
-  deck.focus();
+  expect(pos()).toBe('2 / 8');
+  within(stack).getByRole('region').focus();
   await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
-  expect(deck).toHaveAccessibleName(/card 8 of 8/);
+  expect(pos()).toBe('8 / 8');
+});
+
+test('skills stack has labelled tabs; back cards stay findable', async () => {
+  render(<App />);
+  const stack = document.querySelector('.ss--skills');
+  const tabs = within(within(stack).getByRole('list', { name: 'Skills cards' })).getAllByRole('button');
+  expect(tabs.map((t) => t.textContent)).toContain('CRM & Salesforce');
+  // every card but the front one is hidden until found by find-in-page
+  expect(stack.querySelectorAll('.ss-content[hidden="until-found"]').length).toBe(7);
+  await userEvent.click(within(stack).getByRole('button', { name: 'CRM & Salesforce' }));
+  expect(stack.querySelector('.ss-pos').textContent).toBe('2 / 8');
+  expect(stack.querySelectorAll('.ss-content')[1]).not.toHaveAttribute('hidden');
+});
+
+test('journey stack stops at both ends', async () => {
+  render(<App />);
+  const stack = document.querySelector('.ss--journey');
+  expect(within(stack).getByRole('button', { name: 'Previous card' })).toBeDisabled();
+  await userEvent.click(within(screen.getByRole('list', { name: 'Years' })).getByRole('button', { name: '2019' }));
+  expect(stack.querySelector('.ss-pos').textContent).toBe('7 / 7');
+  expect(within(stack).getByRole('button', { name: 'Next card' })).toBeDisabled();
 });
 
 test('journey is a stack with each year listed once', async () => {
@@ -69,7 +91,7 @@ test('journey is a stack with each year listed once', async () => {
   const years = within(rail).getAllByRole('button').map((b) => b.textContent);
   expect(years).toEqual([...new Set(years)]);
   await userEvent.click(within(rail).getByRole('button', { name: '2023' }));
-  expect(screen.getByRole('region', { name: /Journey, card 4 of 7/ })).toBeInTheDocument();
+  expect(document.querySelector('.ss--journey .ss-pos').textContent).toBe('4 / 7');
 });
 
 test('old strengths section and react internship label are gone', () => {
@@ -83,7 +105,7 @@ test('hero has no 3D sheet', () => {
   expect(container.querySelector('.sheet')).toBeNull();
 });
 
-test('PDF buttons download the Europass CV instead of printing', async () => {
+test('Download CV buttons serve the PDF built from the site', async () => {
   render(<App />);
   await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
   const links = screen.getAllByRole('link', { name: /Download CV/ });
@@ -113,7 +135,7 @@ test('statement from the CV, no public certificate link, new contact line', () =
   expect(screen.queryByText(/Based in Iași, Romania\. Send me/)).not.toBeInTheDocument();
   expect(screen.getByText(/Have a role in mind\?/)).toBeInTheDocument();
   expect(document.querySelector('.story-photo img')).not.toBeNull();
-  expect(document.querySelector('.story-text').textContent).toMatch(/ICT engineer and front-end developer/);
+  expect(document.querySelector('.story-text').textContent).toMatch(/ICT engineer and a tech generalist/);
 });
 
 test('skills stack is trimmed and starts with the target role', () => {
@@ -128,7 +150,7 @@ test('numbers line above the stack shows studies, customer service years and sat
   render(<App />);
   const card = document.querySelector('.num-line');
   expect(card.closest('.ss-deck')).toBeNull();
-  expect(card).toHaveTextContent('+4years of studies');
+  expect(card).toHaveTextContent('4year engineering degree');
   expect(card).toHaveTextContent(/\+\d+years? in customer service work/);
   expect(card).toHaveTextContent('+75satisfied customers');
   ['festivals', 'languages', 'professional roles'].forEach((t) => expect(card).not.toHaveTextContent(t));

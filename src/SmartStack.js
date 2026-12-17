@@ -24,19 +24,26 @@ const pose = (p, n) => {
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-export default function SmartStack({ items, label, className = '', onChange, apiRef }) {
+export default function SmartStack({ items, label, className = '', onChange, apiRef, loop = true, tabs = false }) {
   const n = items.length;
   const deckRef = useRef(null);
   const cardRefs = useRef([]);
   const innerRefs = useRef([]);
+  const contentRefs = useRef([]);
+  const tabRefs = useRef([]);
   const indexRef = useRef(0);
   const tlRef = useRef(null);
   const [index, setIndex] = useState(0);
   const [heights, setHeights] = useState([]);
 
-  // the deck takes the height of the card in front (animated in CSS), so short cards are not half empty
+  // The deck takes the height of the card in front (animated in CSS), so short cards are not half empty.
+  // Cards behind the front one hide their content with hidden="until-found" (see below); a hidden card
+  // measures smaller, so it keeps the last height it had while visible.
   useLayoutEffect(() => {
-    const measure = () => setHeights(innerRefs.current.map((el) => (el ? el.offsetHeight : 0)));
+    const measure = () => setHeights((prev) => innerRefs.current.map((el, i) => {
+      const h = el ? el.offsetHeight : 0;
+      return contentRefs.current[i]?.hasAttribute('hidden') ? (prev[i] || h) : h;
+    }));
     measure();
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
     innerRefs.current.forEach((el) => el && ro?.observe(el));
@@ -53,8 +60,17 @@ export default function SmartStack({ items, label, className = '', onChange, api
     cardRefs.current.forEach((c, i) => c && gsap.set(c, pose(i, n)));
   }, [n]);
 
+  // Back cards: content hidden but still found by the browser's find-in-page (Ctrl+F).
+  // A match fires "beforematch", which brings that card to the front.
+  const hideContent = (i) => contentRefs.current[i]?.setAttribute('hidden', 'until-found');
+  const showContent = (i) => contentRefs.current[i]?.removeAttribute('hidden');
+  useLayoutEffect(() => {
+    contentRefs.current.forEach((el, i) => { if (i !== indexRef.current) hideContent(i); });
+  }, [n]);
+
   const goTo = useCallback((target, dir) => {
     const from = indexRef.current;
+    if (!loop && (target < 0 || target >= n)) return;
     const to = ((target % n) + n) % n;
     if (to === from) return;
     const d = dir ?? (to > from ? 1 : -1);
@@ -68,7 +84,8 @@ export default function SmartStack({ items, label, className = '', onChange, api
     onChange?.(to);
 
     tlRef.current?.progress(1); // finish any change still running, then start the new one
-    const tl = gsap.timeline();
+    showContent(to);
+    const tl = gsap.timeline({ onComplete: () => { if (indexRef.current !== from) hideContent(from); } });
     tlRef.current = tl;
     cards.forEach((c, i) => {
       if (i === from || i === to) return;
@@ -94,10 +111,20 @@ export default function SmartStack({ items, label, className = '', onChange, api
         .to(neu, { x: 0, scale: 1, opacity: 1, duration: 0.26 * k, ease: 'power3.out' }, 0)
         .set(neu, { zIndex: n });
     }
-  }, [n, onChange]);
+  }, [n, onChange, loop]);
 
   const next = useCallback(() => goTo(indexRef.current + 1, 1), [goTo]);
   const prev = useCallback(() => goTo(indexRef.current - 1, -1), [goTo]);
+
+  useEffect(() => {
+    const els = contentRefs.current;
+    const handlers = els.map((el, i) => {
+      const h = () => goTo(i);
+      el?.addEventListener('beforematch', h);
+      return h;
+    });
+    return () => els.forEach((el, i) => el?.removeEventListener('beforematch', handlers[i]));
+  }, [goTo, n]);
 
   useEffect(() => {
     if (apiRef) apiRef.current = { goTo, next, prev };
@@ -125,8 +152,9 @@ export default function SmartStack({ items, label, className = '', onChange, api
     const g = drag.current;
     drag.current = null;
     if (!g || !g.active) return;
-    if (g.dx < -50) next();
-    else if (g.dx > 50) prev();
+    const i = indexRef.current;
+    if (g.dx < -50 && (loop || i < n - 1)) next();
+    else if (g.dx > 50 && (loop || i > 0)) prev();
     else gsap.to(cardRefs.current[indexRef.current], { x: 0, duration: 0.25, ease: 'power3.out' });
   };
 
@@ -170,8 +198,60 @@ export default function SmartStack({ items, label, className = '', onChange, api
     if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
   };
 
+  // labelled tabs (one tab stop; arrow keys move between them)
+  const onTabKey = (e, i) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (!step) return;
+    e.preventDefault();
+    const j = (i + step + n) % n;
+    goTo(j);
+    tabRefs.current[j]?.focus();
+  };
+
+  // keep the active tab visible inside the scrolling tab row
+  useEffect(() => {
+    if (!tabs) return;
+    const t = tabRefs.current[index];
+    const row = t?.closest('.ss-tabs-wrap');
+    if (!t || !row?.scrollTo) return;
+    const tr = t.getBoundingClientRect();
+    const rr = row.getBoundingClientRect();
+    row.scrollTo({ left: row.scrollLeft + (tr.left - rr.left) - (rr.width - tr.width) / 2, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  }, [index, tabs]);
+
+  const atStart = !loop && index === 0;
+  const atEnd = !loop && index === n - 1;
+
   return (
     <div className={`smart-stack ${className}`} onFocusCapture={onFocusCapture}>
+      <div className="ss-side">
+        <button type="button" className="ss-arrow" onClick={prev} disabled={atStart} aria-label="Previous card"><ChevronLeft size={16} /></button>
+        <span className="ss-pos" aria-hidden="true">{index + 1} / {n}</span>
+        <button type="button" className="ss-arrow" onClick={next} disabled={atEnd} aria-label="Next card"><ChevronRight size={16} /></button>
+      </div>
+      {tabs && (
+        <div className="ss-tabs-wrap">
+          <ol className="ss-tabs" aria-label={`${label} cards`}>
+            {items.map((it, i) => (
+              <li key={it.id}>
+                <button
+                  ref={(el) => { tabRefs.current[i] = el; }}
+                  type="button"
+                  className={`ss-tab${i === index ? ' is-on' : ''}`}
+                  aria-current={i === index ? 'true' : undefined}
+                  tabIndex={i === index ? 0 : -1}
+                  onClick={() => goTo(i)}
+                  onKeyDown={(e) => onTabKey(e, i)}
+                >
+                  {it.label ?? `Card ${i + 1}`}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {/* reserves the tallest card's height so the page below (and the scroll position) never jumps */}
+      <div className="ss-slot" style={{ minHeight: heights.length ? Math.max(...heights) : undefined }}>
       <div
         ref={deckRef}
         className="ss-deck"
@@ -179,7 +259,7 @@ export default function SmartStack({ items, label, className = '', onChange, api
         tabIndex={0}
         role="region"
         aria-roledescription="stack"
-        aria-label={`${label}, card ${index + 1} of ${n}. Swipe left or right, or use the arrow keys.`}
+        aria-label={`${label}. Swipe left or right, or use the arrow keys.`}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -190,35 +270,18 @@ export default function SmartStack({ items, label, className = '', onChange, api
           <article
             key={item.id}
             ref={(el) => { cardRefs.current[i] = el; }}
-            className={`ss-card${item.className ? ` ${item.className}` : ''}`}
-            aria-hidden={i !== index}
-            inert={i !== index}
+            className={`ss-card${i === index ? ' is-front' : ''}${item.className ? ` ${item.className}` : ''}`}
           >
             <div className="ss-inner" ref={(el) => { innerRefs.current[i] = el; }}>
-              {item.content}
+              <div className="ss-content" ref={(el) => { contentRefs.current[i] = el; }}>
+                {item.content}
+              </div>
             </div>
           </article>
         ))}
       </div>
-      <p className="sr-only" aria-live="polite">{`${label}: card ${index + 1} of ${n}${current?.label ? `, ${current.label}` : ''}`}</p>
-      <div className="ss-side">
-        <button type="button" className="ss-arrow" onClick={prev} aria-label="Previous card"><ChevronLeft size={16} /></button>
-        <ol className="ss-dots" aria-label={`${label} cards`}>
-          {items.map((it, i) => (
-            <li key={it.id}>
-              <button
-                type="button"
-                className={`ss-dot${i === index ? ' is-on' : ''}`}
-                aria-label={`${it.label ?? `Card ${i + 1}`}${i === index ? ' (showing)' : ''}`}
-                aria-current={i === index ? 'true' : undefined}
-                onClick={() => goTo(i)}
-              />
-            </li>
-          ))}
-        </ol>
-        <span className="ss-pos" aria-hidden="true">{index + 1} / {n}</span>
-        <button type="button" className="ss-arrow" onClick={next} aria-label="Next card"><ChevronRight size={16} /></button>
       </div>
+      <p className="sr-only" aria-live="polite">{`${label}: card ${index + 1} of ${n}${current?.label ? `, ${current.label}` : ''}`}</p>
     </div>
   );
 }

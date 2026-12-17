@@ -68,7 +68,7 @@ const Journey = () => {
               </li>
             ))}
           </ol>
-          <SmartStack items={CARDS} label="Journey" className="ss--journey" apiRef={api} onChange={setIndex} />
+          <SmartStack items={CARDS} label="Journey" className="ss--journey" apiRef={api} onChange={setIndex} loop={false} />
         </div>
       </div>
     </section>

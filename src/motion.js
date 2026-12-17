@@ -33,6 +33,7 @@ function hero({ scrollOut }) {
   const out = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
   gsap.fromTo('.hero-copy', { yPercent: 0 }, { yPercent: -30, ease: 'none', scrollTrigger: out });
   gsap.fromTo('.hero-copy', { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { ...out, end: '60% top' } });
+  gsap.fromTo('.scroll-cue', { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { ...out, end: '25% top' } });
 }
 
 /* ───────────────────────── 2. Story ───────────────────────── */

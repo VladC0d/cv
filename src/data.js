@@ -5,15 +5,14 @@
 const CV = {
   name: { first: 'Vlad', last: 'Codreanu' },
   initials: 'VC',
-  title: 'ICT Engineer',
-  subtitle: 'Front-end (React) · Customer service · Salesforce Administrator',
+  title: 'Tech Generalist',
   status: 'Open to new opportunities',
   heroLead:
-    'Engineer in Information and Communication Technologies, with a React front-end internship at Pentalog and two years of customer-facing work at Generali and Bolt/Uber.',
+    'ICT engineer from Iași with a React internship at Pentalog, Salesforce Administrator training at OSF Academy, a self-hosted NAS I built and run, and over two years of client-facing work at Generali and Bolt/Uber.',
   // Who to hire him as, in one line (hero).
   role: 'Tech Generalist · Salesforce Administrator',
   statement: [
-    "I'm an ICT engineer and front-end developer with a React internship at Pentalog, where I contributed bug fixes and features to real projects alongside a cross-functional team. I'm also a certified Salesforce Administrator (OSF Academy). Over two years with clients at Generali and Bolt/Uber taught me to listen first, explain clearly and take ownership of the result.",
+    "I'm an ICT engineer and a tech generalist. At Pentalog I contributed bug fixes and features to real React projects alongside a cross-functional team, and I completed the Salesforce Administrator program at OSF Academy. At home I built and run my own NAS on an Android phone. Over two years with clients at Generali and Bolt/Uber taught me to listen first, explain clearly and take ownership of the result.",
   ],
   summary:
     'Responsible and motivated, with a strong focus on efficiency and collaboration. I adapt easily to new environments, communicate clearly, and take ownership of my responsibilities to achieve consistent results.',
@@ -133,7 +132,7 @@ const CV = {
       ],
     },
     {
-      kind: 'Certification',
+      kind: 'Training',
       title: 'Salesforce Administrator',
       org: 'OSF Digital — OSF Academy',
       years: 'Jun 2026',
@@ -218,7 +217,7 @@ const months = (now.getFullYear() - 2024) * 12 + now.getMonth() - 9;
 CV.clientYears = Math.max(1, Math.floor(months / 12));
 
 CV.numbers = [
-  { prefix: '+', value: 4, label: 'years of studies' },
+  { value: 4, label: 'year engineering degree' },
   { prefix: '+', value: CV.clientYears, label: CV.clientYears === 1 ? 'year in customer service work' : 'years in customer service work' },
   { prefix: '+', value: 75, label: 'satisfied customers' },
 ];
