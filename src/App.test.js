@@ -7,7 +7,7 @@ test('renders a single landing page without a hamburger menu', () => {
   render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: /Vlad/ })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: /open menu/i })).not.toBeInTheDocument();
-  ['Journey', 'Toolkit,'].forEach((t) =>
+  ['Journey', 'Toolkit'].forEach((t) =>
     expect(screen.getAllByText(t).length).toBeGreaterThan(0));
 });
 
