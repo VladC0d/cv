@@ -28,9 +28,12 @@ export const Contact = () => {
         </p>
         <div className="contact-buttons contact-fade">
           <a className="btn btn--solid" href={`mailto:${c.email}`}><Mail size={17} /> {c.email}</a>
-          <button type="button" className="btn btn--ghost" onClick={copy} aria-live="polite">
-            {copied ? <><Check size={17} /> Copied</> : <><Copy size={17} /> Copy email</>}
+          <button type="button" className="btn btn--ghost" onClick={copy}>
+            <Copy size={17} /> Copy email
           </button>
+          <span className={`copy-toast${copied ? ' is-on' : ''}`} role="status" aria-live="polite">
+            {copied ? <><Check size={15} /> Email copied</> : null}
+          </span>
         </div>
         <ul className="contact-links contact-fade">
           <li><a className="btn btn--ghost" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> WhatsApp: {c.whatsapp}</a></li>

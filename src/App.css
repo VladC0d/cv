@@ -1,7 +1,7 @@
 /* ═════════════ Tokens ═════════════ */
 :root {
-  --bg: #07090d;
-  --bg-2: #0b0f16;
+  --bg: #000000;
+  --bg-2: #07090d;
   --surface: #0f141d;
   --surface-2: #151b27;
   --line: rgba(255, 255, 255, 0.09);
@@ -10,7 +10,7 @@
   --muted: #8892a4;
   --blue: #6aa7ff;
   --blue-deep: #2f6fed;
-  --amber: #ffb547;
+  --green: #34d399;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --gutter: clamp(18px, 4vw, 40px);
 }
@@ -41,14 +41,14 @@ body {
 .mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
 .mask > span { display: block; }
 
-/* status dot (pulsing amber) */
+/* status dot (pulsing green) */
 .status-dot {
   position: relative; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--amber); flex-shrink: 0;
+  background: var(--green); flex-shrink: 0;
 }
 .status-dot::after {
   content: ''; position: absolute; inset: -4px; border-radius: 50%;
-  border: 2px solid var(--amber); opacity: 0; animation: dot-pulse 2s ease-out infinite;
+  border: 2px solid var(--green); opacity: 0; animation: dot-pulse 2s ease-out infinite;
 }
 @keyframes dot-pulse { 0% { transform: scale(0.5); opacity: 0.8; } 100% { transform: scale(1.8); opacity: 0; } }
 
@@ -66,6 +66,13 @@ body {
 .btn--solid:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; box-shadow: 0 10px 30px -10px rgba(47, 111, 237, 0.8); }
 .btn--ghost:hover { border-color: var(--blue); color: var(--blue); }
 .btn--sm { min-height: 38px; padding: 8px 16px; font-size: 14px; }
+/* touch screens: no hover colours, so a tapped button keeps its normal look */
+@media (hover: none) {
+  .btn--ghost:hover { border-color: var(--line); color: var(--text); }
+  .btn--solid:hover { background: #fff; border-color: #fff; color: #07090d; box-shadow: none; }
+}
+.copy-toast { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--green); opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s; }
+.copy-toast.is-on { opacity: 1; transform: none; }
 .btn--icon { width: 46px; padding: 0; background: rgba(15, 20, 29, 0.8); }
 .btn--icon:hover { border-color: var(--blue); color: var(--blue); }
 .text-link {
@@ -92,7 +99,7 @@ body {
   transition: background-color 0.5s, border-color 0.5s, backdrop-filter 0.5s, -webkit-backdrop-filter 0.5s;
 }
 .nav.is-scrolled {
-  background: rgba(8, 11, 16, 0.72);
+  background: rgba(0, 0, 0, 0.72);
   border-color: var(--line);
   backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
@@ -160,7 +167,7 @@ body {
 .story-bg::after {
   content: ''; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(7, 9, 13, 0.82) 0%, rgba(7, 9, 13, 0.55) 45%, rgba(7, 9, 13, 0.15) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0.15) 100%),
     linear-gradient(180deg, var(--bg) 0%, transparent 14%, transparent 86%, var(--bg) 100%);
 }
 .story-inner { position: relative; }
@@ -194,12 +201,6 @@ body {
 .scene-details li { position: relative; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
 .scene-details li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 2px; background: var(--blue); transform: rotate(45deg); }
 .entry .tags { margin-top: 14px; }
-.entry-more { margin-top: 14px; }
-.entry-more summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--blue); list-style: none; }
-.entry-more summary::-webkit-details-marker { display: none; }
-.entry-more summary::after { content: '+'; font-weight: 400; }
-.entry-more[open] summary::after { content: '−'; }
-.entry-more .scene-details { margin-bottom: 4px; }
 
 /* ═════════════ 4. Numbers & skills ═════════════ */
 .numbers { padding: 10vh 0 10vh; }
@@ -208,14 +209,14 @@ body {
 .numbers-hint { margin-top: 16px; font-size: 15px; color: var(--muted); max-width: 32ch; }
 
 /* ═════════════ Smart stack (iPhone-style) ═════════════ */
-.smart-stack { display: flex; align-items: center; gap: 14px; width: 100%; }
+.smart-stack { display: flex; flex-direction: column; gap: 14px; width: 100%; }
 .ss--skills { max-width: 560px; }
-.ss-deck { position: relative; flex: 1; min-height: 300px; padding-bottom: 28px; overflow: hidden; border-radius: 28px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; box-sizing: content-box; }
+.ss-deck { position: relative; min-height: 300px; padding-right: 28px; overflow: hidden; border-radius: 28px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; box-sizing: content-box; }
 .ss-deck:active { cursor: grabbing; }
 .ss-deck:focus-visible { outline: 2px solid #6aa7ff; outline-offset: 6px; border-radius: 28px; }
 .ss-card {
-  position: absolute; top: 0; left: 0; right: 0; height: 100%;
-  border-radius: 28px; overflow: hidden; transform-origin: 50% 100%;
+  position: absolute; top: 0; left: 0; right: 28px; height: 100%;
+  border-radius: 28px; overflow: hidden; transform-origin: 100% 50%;
   background: linear-gradient(160deg, #1b2333, #121823); border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
   will-change: transform, opacity;
@@ -225,8 +226,8 @@ body {
 .ss-body { display: flex; flex-direction: column; }
 .ss--journey .ss-inner { padding: 28px 30px 30px; }
 .ss-card a, .ss-card button { cursor: pointer; }
-.ss-side { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: 28px; }
-.ss-dots { display: flex; flex-direction: column; gap: 6px; }
+.ss-side { display: flex; align-items: center; justify-content: center; gap: 12px; padding-right: 28px; }
+.ss-dots { display: flex; gap: 6px; }
 .ss-dots li { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); transition: background-color 0.3s, transform 0.3s; }
 .ss-dots li.is-on { background: #fff; transform: scale(1.25); }
 .ss-arrow { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text-2); cursor: pointer; transition: color 0.3s, border-color 0.3s; }
@@ -250,7 +251,7 @@ body {
 .contact-glow { position: absolute; left: 50%; top: 10%; width: 1100px; height: 800px; margin-left: -550px; background: radial-gradient(ellipse, rgba(47, 111, 237, 0.35), transparent 62%); pointer-events: none; }
 .contact-inner { position: relative; }
 .contact-lead { margin-top: 4px; font-size: clamp(20px, 2.2vw, 28px); font-weight: 500; color: var(--text); line-height: 1.6; color: var(--text-2); max-width: 52ch; }
-.contact-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.contact-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .footer { position: relative; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18vh; padding-top: 28px; padding-bottom: 32px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
@@ -271,7 +272,7 @@ body {
   .nav-name { display: none; }
   .hero-ctas .btn, .contact-buttons .btn { flex: 1 1 auto; }
   .ss-inner, .ss--journey .ss-inner { padding: 20px 20px 22px; }
-  .story-bg::after { background: linear-gradient(180deg, var(--bg) 0%, rgba(7, 9, 13, 0.62) 16%, rgba(7, 9, 13, 0.62) 84%, var(--bg) 100%); }
+  .story-bg::after { background: linear-gradient(180deg, var(--bg) 0%, rgba(0, 0, 0, 0.62) 16%, rgba(0, 0, 0, 0.62) 84%, var(--bg) 100%); }
   .sc-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .sc-numbers .stat-num { font-size: 32px; }
 }

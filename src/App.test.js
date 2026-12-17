@@ -52,7 +52,7 @@ test('skills stack moves card by card and loops like a smart stack', async () =>
   await userEvent.click(within(stack).getByRole('button', { name: 'Next card' }));
   expect(deck).toHaveAccessibleName(/card 2 of 5/);
   deck.focus();
-  await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+  await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
   expect(deck).toHaveAccessibleName(/card 5 of 5/);
 });
 
@@ -84,4 +84,14 @@ test('PDF buttons download the Europass CV instead of printing', () => {
     expect(a).toHaveAttribute('href', expect.stringMatching(/Vlad-Codreanu-CV\.pdf$/));
     expect(a).toHaveAttribute('download', 'Vlad-Codreanu-CV.pdf');
   });
+});
+
+test('copy email button keeps its label after being pressed', async () => {
+  Object.assign(navigator, { clipboard: { writeText: jest.fn().mockResolvedValue() } });
+  render(<App />);
+  const btn = screen.getByRole('button', { name: 'Copy email' });
+  await userEvent.click(btn);
+  expect(navigator.clipboard.writeText).toHaveBeenCalledWith('codreanu.vladd@gmail.com');
+  expect(btn).toHaveTextContent('Copy email');
+  expect(await screen.findByText('Email copied')).toBeInTheDocument();
 });

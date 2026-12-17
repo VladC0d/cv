@@ -74,7 +74,7 @@ export const Numbers = () => (
       <div className="numbers-head">
         <p className="eyebrow">Skills &amp; numbers</p>
         <h2 className="h2 h2--sm">What is under <span className="soft">the hood.</span></h2>
-        <p className="numbers-hint">Swipe up on the stack: the front card tucks under the rest.</p>
+        <p className="numbers-hint">Swipe left on the stack: the front card tucks under the rest.</p>
       </div>
       <SmartStack items={CARDS} label="Skills and numbers" className="ss--skills" />
     </div>

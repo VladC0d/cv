@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import CV from '../data';
 import SmartStack from '../SmartStack';
@@ -11,22 +11,7 @@ export const YEARS = CV.journey.reduce((groups, entry, i) => {
   return groups;
 }, []);
 
-// On narrow screens the bullet points fold behind a "Details" toggle, so a card stays
-// short enough to leave room for scrolling the page around the stack.
-const WIDE = '(min-width: 700px)';
-const useWide = () => {
-  const [wide, setWide] = useState(() => window.matchMedia?.(WIDE).matches ?? true);
-  useEffect(() => {
-    const mq = window.matchMedia?.(WIDE);
-    if (!mq) return undefined;
-    const on = () => setWide(mq.matches);
-    mq.addEventListener?.('change', on);
-    return () => mq.removeEventListener?.('change', on);
-  }, []);
-  return wide;
-};
-
-const cards = (wide) => CV.journey.map((s) => ({
+const CARDS = CV.journey.map((s) => ({
   id: s.title,
   content: (
     <div className="entry">
@@ -34,18 +19,11 @@ const cards = (wide) => CV.journey.map((s) => ({
       <h3 className="scene-title">{s.title}</h3>
       <p className="scene-org-line">{s.org}{s.place ? ` · ${s.place}` : ''}</p>
       <p className="scene-summary">{s.summary}</p>
-      {s.details.length > 0 && (wide ? (
+      {s.details.length > 0 && (
         <ul className="scene-details">
           {s.details.map((d) => <li key={d}>{d}</li>)}
         </ul>
-      ) : (
-        <details className="entry-more">
-          <summary>Details</summary>
-          <ul className="scene-details">
-            {s.details.map((d) => <li key={d}>{d}</li>)}
-          </ul>
-        </details>
-      ))}
+      )}
       <ul className="tags">
         {s.tags.map((t) => <li key={t}>{t}</li>)}
       </ul>
@@ -61,7 +39,6 @@ const cards = (wide) => CV.journey.map((s) => ({
 const Journey = () => {
   const api = useRef(null);
   const [index, setIndex] = useState(0);
-  const wide = useWide();
   const activeYear = YEARS.findIndex((g) => g.indexes.includes(index));
 
   return (
@@ -87,7 +64,7 @@ const Journey = () => {
               </li>
             ))}
           </ol>
-          <SmartStack items={cards(wide)} label="Journey" className="ss--journey" apiRef={api} onChange={setIndex} />
+          <SmartStack items={CARDS} label="Journey" className="ss--journey" apiRef={api} onChange={setIndex} />
         </div>
       </div>
     </section>
