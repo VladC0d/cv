@@ -4,8 +4,9 @@ import CV from '../data';
 import { CV_PDF, scrollToId } from '../motion';
 
 const LINKS = [
-  ['story', 'Story'],
+  ['story', 'About'],
   ['journey', 'Journey'],
+  ['projects', 'Projects'],
   ['skills', 'Skills'],
 ];
 
@@ -16,11 +17,25 @@ const jump = (id) => (e) => {
 
 export const Nav = ({ onContact }) => {
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState(null);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // highlight the section in the middle of the screen
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top', ...LINKS.map(([id]) => id)].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -31,12 +46,12 @@ export const Nav = ({ onContact }) => {
       </a>
       <nav className="nav-links" aria-label="Page sections">
         {LINKS.map(([id, label]) => (
-          <a key={id} href={`#${id}`} onClick={jump(id)}>{label}</a>
+          <a key={id} href={`#${id}`} onClick={jump(id)} aria-current={active === id ? 'location' : undefined}>{label}</a>
         ))}
       </nav>
       <div className="nav-actions">
-        <a className="btn btn--ghost btn--sm" href={CV_PDF.href} download={CV_PDF.download}>
-          <Download size={15} /> PDF
+        <a className="btn btn--ghost btn--sm" href={CV_PDF.href} download={CV_PDF.download} aria-label="Download CV">
+          <Download size={15} aria-hidden="true" /> CV
         </a>
         <button type="button" className="btn btn--solid btn--sm" onClick={onContact} aria-haspopup="dialog">Contact</button>
       </div>
@@ -61,21 +76,21 @@ export const Hero = ({ onContact }) => (
           <span className="mask"><span className="hero-line">{CV.name.first}</span></span>
           <span className="mask"><span className="hero-line"><strong>{CV.name.last}</strong></span></span>
         </h1>
-        <p className="hero-role hero-fade">{CV.title} · {CV.subtitle}</p>
+        <p className="hero-role hero-fade">{CV.role}</p>
         <p className="hero-lead hero-fade">{CV.heroLead}</p>
         <div className="hero-ctas">
           <button type="button" className="btn btn--solid hero-fade" onClick={onContact} aria-haspopup="dialog">
-            <Mail size={17} /> Get in touch
+            <Mail size={17} aria-hidden="true" /> Contact me
           </button>
           <a className="btn btn--ghost hero-fade" href={CV_PDF.href} download={CV_PDF.download}>
-            <Download size={17} /> Download CV (PDF)
+            <Download size={17} aria-hidden="true" /> Download CV
           </a>
         </div>
         <p className="hero-where hero-fade"><MapPin size={15} /> {CV.contact.location}</p>
       </div>
     </div>
 
-    <a href="#story" className="scroll-cue" onClick={jump('story')} aria-label="Scroll to the story">
+    <a href="#story" className="scroll-cue" onClick={jump('story')} aria-label="Scroll to About">
       <span className="scroll-cue-text">Scroll</span>
       <span className="scroll-cue-line"><i /></span>
       <ArrowDown size={14} className="scroll-cue-arrow" />
@@ -86,7 +101,7 @@ export const Hero = ({ onContact }) => (
 export const Story = () => (
   <section className="story" id="story">
     <div className="wrap">
-      <p className="eyebrow">The short version</p>
+      <h2 className="eyebrow story-h">About</h2>
       <div className="story-grid">
         <div className="story-text">
           {CV.statement.map((para) => (
@@ -102,8 +117,8 @@ export const Story = () => (
       <ul className="story-meta">
         <li><small>Based in</small>{CV.contact.location}</li>
         <li><small>Education</small>ICT Engineer, TU Iași</li>
-        <li><small>Languages</small>Romanian, English, Spanish</li>
-        <li><small>Driving licence</small><span><span className="status-dot" /> Category B</span></li>
+        <li><small>Languages</small>Romanian (native), English (C1/B2), Spanish (basic)</li>
+        <li><small>Driving licence</small>Category B</li>
       </ul>
     </div>
   </section>

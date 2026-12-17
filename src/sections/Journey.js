@@ -4,15 +4,19 @@ import CV from '../data';
 import SmartStack from '../SmartStack';
 
 // Each year appears once in the rail; entries that share a year are consecutive cards.
-export const YEARS = CV.journey.reduce((groups, entry, i) => {
+// Newest first, as recruiters read a CV.
+const ENTRIES = [...CV.journey].reverse();
+
+export const YEARS = ENTRIES.reduce((groups, entry, i) => {
   const last = groups[groups.length - 1];
   if (last && last.year === entry.year) last.indexes.push(i);
   else groups.push({ year: entry.year, indexes: [i] });
   return groups;
 }, []);
 
-const CARDS = CV.journey.map((s) => ({
+const CARDS = ENTRIES.map((s) => ({
   id: s.title,
+  label: `${s.title}, ${s.org}`,
   content: (
     <div className="entry">
       <p className="scene-kind"><span>{s.kind}</span> {s.years}</p>
@@ -29,7 +33,7 @@ const CARDS = CV.journey.map((s) => ({
       </ul>
       {s.link && (
         <a className="text-link" href={s.link} target="_blank" rel="noopener noreferrer">
-          {s.linkLabel} <ExternalLink size={14} />
+          {s.linkLabel} <ExternalLink size={14} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
         </a>
       )}
     </div>
@@ -46,7 +50,7 @@ const Journey = () => {
       <div className="wrap">
         <div className="journey-head">
           <p className="eyebrow">Journey</p>
-          <h2 className="h2 h2--sm">From 2019 <span className="soft">to today.</span></h2>
+          <h2 className="h2 h2--sm">Today, <span className="soft">back to 2019.</span></h2>
         </div>
         <div className="journey-body">
           <ol className="year-rail" aria-label="Years">

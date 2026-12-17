@@ -42,7 +42,7 @@ test('contact panel opens from the Contact and Get in touch buttons', async () =
   expect(within(dialog).getByRole('link', { name: /GitHub/ })).toBeInTheDocument();
   await userEvent.keyboard('{Escape}');
   expect(dialog.closest('.contact-modal')).not.toHaveClass('is-open');
-  await userEvent.click(screen.getByRole('button', { name: /Get in touch/ }));
+  await userEvent.click(screen.getByRole('button', { name: /Contact me/ }));
   expect(dialog.closest('.contact-modal')).toHaveClass('is-open');
 });
 
@@ -69,7 +69,7 @@ test('journey is a stack with each year listed once', async () => {
   const years = within(rail).getAllByRole('button').map((b) => b.textContent);
   expect(years).toEqual([...new Set(years)]);
   await userEvent.click(within(rail).getByRole('button', { name: '2023' }));
-  expect(screen.getByRole('region', { name: /Journey, card 3 of 7/ })).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: /Journey, card 4 of 7/ })).toBeInTheDocument();
 });
 
 test('old strengths section and react internship label are gone', () => {
@@ -86,7 +86,7 @@ test('hero has no 3D sheet', () => {
 test('PDF buttons download the Europass CV instead of printing', async () => {
   render(<App />);
   await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
-  const links = screen.getAllByRole('link', { name: /PDF/ });
+  const links = screen.getAllByRole('link', { name: /Download CV/ });
   expect(links.length).toBe(3);
   links.forEach((a) => {
     expect(a).toHaveAttribute('href', expect.stringMatching(/Vlad-Codreanu-CV\.pdf$/));
@@ -113,7 +113,7 @@ test('statement from the CV, no public certificate link, new contact line', () =
   expect(screen.queryByText(/Based in Iași, Romania\. Send me/)).not.toBeInTheDocument();
   expect(screen.getByText(/Have a role in mind\?/)).toBeInTheDocument();
   expect(document.querySelector('.story-photo img')).not.toBeNull();
-  expect(document.querySelector('.story-text').textContent).toMatch(/customer-focused ICT Engineer/);
+  expect(document.querySelector('.story-text').textContent).toMatch(/ICT engineer and front-end developer/);
 });
 
 test('skills stack lists the expanded skill groups', () => {
@@ -132,4 +132,23 @@ test('numbers line above the stack shows studies, customer service years and sat
   expect(card).toHaveTextContent(/\+\d+years? in customer service work/);
   expect(card).toHaveTextContent('+75satisfied customers');
   ['festivals', 'languages', 'professional roles'].forEach((t) => expect(card).not.toHaveTextContent(t));
+});
+
+test('page behind the contact panel is inert while it is open', async () => {
+  const { container } = render(<App />);
+  const screenEl = container.querySelector('.screen');
+  expect(screenEl.inert).toBeFalsy();
+  await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
+  expect(screenEl).toHaveAttribute('inert');
+  await userEvent.keyboard('{Escape}');
+  expect(screenEl).not.toHaveAttribute('inert');
+});
+
+test('projects section and newest-first journey', () => {
+  render(<App />);
+  expect(screen.getByRole('heading', { name: 'Things I built.' })).toBeInTheDocument();
+  expect(screen.getByText('This CV site')).toBeInTheDocument();
+  const years = within(screen.getByRole('list', { name: 'Years' })).getAllByRole('button').map((b) => b.textContent);
+  expect(years[0]).toBe('2026');
+  expect(years[years.length - 1]).toBe('2019');
 });

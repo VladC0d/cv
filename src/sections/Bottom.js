@@ -8,6 +8,7 @@ import { CV_PDF } from '../motion';
 
 export const ContactDialog = ({ open, onClose }) => {
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const closeRef = useRef(null);
   const c = CV.contact;
 
@@ -29,10 +30,15 @@ export const ContactDialog = ({ open, onClose }) => {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(c.email);
+      setCopyFailed(false);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${c.email}`;
+      // clipboard blocked: say so and select the address so it can be copied by hand
+      setCopyFailed(true);
+      const node = document.getElementById('contact-email');
+      const range = document.createRange();
+      if (node) { range.selectNodeContents(node); window.getSelection()?.removeAllRanges(); window.getSelection()?.addRange(range); }
     }
   };
 
@@ -44,11 +50,12 @@ export const ContactDialog = ({ open, onClose }) => {
           <X size={18} />
         </button>
         <p className="eyebrow"><span className="status-dot" /> {CV.status}</p>
-        <h2 id="contact-title" className="contact-lead">
+        <h2 id="contact-title" className="sr-only">Contact {CV.name.first} {CV.name.last}</h2>
+        <p className="contact-lead">
           Have a role in mind? Email me or send a message on WhatsApp — I'd be happy to talk about how I can help your team.
-        </h2>
+        </p>
         <div className="contact-buttons">
-          <a className="btn btn--solid" href={`mailto:${c.email}`}><Mail size={17} /> {c.email}</a>
+          <a className="btn btn--solid" href={`mailto:${c.email}`}><Mail size={17} aria-hidden="true" /> <span id="contact-email">{c.email}</span></a>
           <button
             type="button"
             className={`btn btn--ghost btn--icon copy-btn${copied ? ' is-copied' : ''}`}
@@ -61,10 +68,13 @@ export const ContactDialog = ({ open, onClose }) => {
           </button>
           <span className="sr-only" role="status" aria-live="polite">{copied ? 'Email copied' : ''}</span>
         </div>
+        {copyFailed && (
+          <p className="copy-failed" role="alert">Couldn't copy automatically. The address is selected, so you can copy it yourself.</p>
+        )}
         <ul className="contact-links">
-          <li><a className="btn btn--ghost" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> WhatsApp: {c.whatsapp}</a></li>
-          <li><a className="btn btn--ghost" href={`https://${c.github}`} target="_blank" rel="noopener noreferrer"><GithubIcon size={17} /> GitHub</a></li>
-          <li><a className="btn btn--ghost" href={CV_PDF.href} download={CV_PDF.download}><Download size={17} /> CV as PDF</a></li>
+          <li><a className="btn btn--ghost" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> WhatsApp: {c.whatsapp}<span className="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a className="btn btn--ghost" href={`https://${c.github}`} target="_blank" rel="noopener noreferrer"><GithubIcon size={17} /> GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a className="btn btn--ghost" href={CV_PDF.href} download={CV_PDF.download}><Download size={17} aria-hidden="true" /> Download CV</a></li>
         </ul>
       </div>
     </div>

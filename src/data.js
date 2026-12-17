@@ -10,9 +10,10 @@ const CV = {
   status: 'Open to new opportunities',
   heroLead:
     'Engineer in Information and Communication Technologies, with a React front-end internship at Pentalog and two years of customer-facing work at Generali and Bolt/Uber.',
+  // Who to hire him as, in one line (hero).
+  role: 'Junior Front-end Developer (React) · Salesforce Administrator',
   statement: [
-    "I'm a customer-focused ICT Engineer with a front-end foundation in React and more than two years of client-facing experience. At Generali I educated clients about their insurance options, analyzed their needs to recommend suitable coverage, negotiated policy terms and premiums, and built long-term relationships. As a Bolt and Uber driver I maintain consistently high customer ratings by building trust, handling feedback calmly and resolving issues quickly and respectfully.",
-    "I bring an engineering mindset to working with people: I listen first, adapt in real time and take ownership of the result. During my front-end internship at Pentalog I contributed bug fixes and feature implementations to real React projects and collaborated with cross-functional teams. I'm also a certified Salesforce Administrator (OSF Academy). At Electric Castle I was the primary point of contact for international guests, handling schedules, transport and complaints in several languages under demanding conditions.",
+    "I'm an ICT engineer and front-end developer with a React internship at Pentalog, where I contributed bug fixes and features to real projects alongside a cross-functional team. I'm also a certified Salesforce Administrator (OSF Academy). Over two years with clients at Generali and Bolt/Uber taught me to listen first, explain clearly and take ownership of the result.",
   ],
   summary:
     'Responsible and motivated, with a strong focus on efficiency and collaboration. I adapt easily to new environments, communicate clearly, and take ownership of my responsibilities to achieve consistent results.',
@@ -38,9 +39,8 @@ const CV = {
       summary: 'Volunteer at Afterhills, helping the program team with organization and planning.',
       details: [
         'Greeted visitors and answered questions about the program, requirements and opportunities.',
-        'Used strong interpersonal communication skills to convey information to others.',
+        'Explained program information clearly to visitors.',
         'Helped program leaders with administrative support duties.',
-        'Maintained clean facilities to better serve program needs.',
       ],
       tags: ['Organization', 'Communication', 'Administrative support'],
       points: ['Greeted visitors, answered questions and helped program leaders with administrative support.'],
@@ -52,9 +52,9 @@ const CV = {
       place: 'Iași',
       years: 'Oct 2021 – Jul 2025',
       year: '2021–2025',
-      summary: 'Engineering studies in Information and Communication Technologies at the Gheorghe Asachi Technical University of Iași.',
+      summary: 'Four-year engineering degree in Iași, from October 2021 to July 2025.',
       details: [],
-      tags: ['Information and Communication Technologies'],
+      tags: ['Engineering', 'ICT'],
       link: 'https://ac.tuiasi.ro',
       linkLabel: 'ac.tuiasi.ro',
     },
@@ -141,6 +141,22 @@ const CV = {
       summary: 'Salesforce Administrator program completed at OSF Academy, the training academy of OSF Digital.',
       details: [],
       tags: ['Salesforce', 'CRM'],
+    },
+  ],
+
+  projects: [
+    {
+      title: 'This CV site',
+      text: 'A one-page CV built with React and GSAP: scroll animations, swipeable iPhone-style card stacks, a contact panel and a print layout.',
+      tech: ['React', 'GSAP', 'CSS', 'GitHub Pages'],
+      link: 'https://github.com/VladC0d/cv',
+      linkLabel: 'Source on GitHub',
+    },
+    {
+      title: 'Personal NAS on Android',
+      text: 'Turned a rooted Galaxy A6 into an always-on file server for an external hard drive: read-only protection for the archive, a custom web interface with photo grid and music player, and private remote access over Tailscale.',
+      tech: ['Termux', 'Shell scripting', 'Dufs', 'Tailscale', 'AdGuard Home'],
+      note: 'Home project',
     },
   ],
 

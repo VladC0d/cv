@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 /*
@@ -31,11 +32,11 @@ export default function SmartStack({ items, label, className = '', onChange, api
   const indexRef = useRef(0);
   const tlRef = useRef(null);
   const [index, setIndex] = useState(0);
-  const [height, setHeight] = useState(0);
+  const [heights, setHeights] = useState([]);
 
-  // the deck is as tall as its tallest card
+  // the deck takes the height of the card in front (animated in CSS), so short cards are not half empty
   useLayoutEffect(() => {
-    const measure = () => setHeight(Math.max(0, ...innerRefs.current.map((el) => (el ? el.offsetHeight : 0))));
+    const measure = () => setHeights(innerRefs.current.map((el) => (el ? el.offsetHeight : 0)));
     measure();
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
     innerRefs.current.forEach((el) => el && ro?.observe(el));
@@ -151,17 +152,30 @@ export default function SmartStack({ items, label, className = '', onChange, api
     return () => el.removeEventListener('wheel', onWheel);
   }, [next, prev]);
 
+  // keyboard focus on a control near the bottom edge: bring it into view (ScrollSmoother does not)
+  const onFocusCapture = (e) => {
+    const el = e.target;
+    if (!el.matches?.(':focus-visible')) return;
+    const r = el.getBoundingClientRect();
+    if (r.top >= 80 && r.bottom <= window.innerHeight - 16) return;
+    const smoother = ScrollSmoother.get();
+    if (smoother) smoother.scrollTo(el, true, 'center center');
+    else el.scrollIntoView?.({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
+  };
+
+  const current = items[index];
+
   const onKeyDown = (e) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
   };
 
   return (
-    <div className={`smart-stack ${className}`}>
+    <div className={`smart-stack ${className}`} onFocusCapture={onFocusCapture}>
       <div
         ref={deckRef}
         className="ss-deck"
-        style={{ height: height || undefined }}
+        style={{ height: heights[index] || undefined }}
         tabIndex={0}
         role="region"
         aria-roledescription="stack"
@@ -186,11 +200,23 @@ export default function SmartStack({ items, label, className = '', onChange, api
           </article>
         ))}
       </div>
+      <p className="sr-only" aria-live="polite">{`${label}: card ${index + 1} of ${n}${current?.label ? `, ${current.label}` : ''}`}</p>
       <div className="ss-side">
         <button type="button" className="ss-arrow" onClick={prev} aria-label="Previous card"><ChevronLeft size={16} /></button>
-        <ol className="ss-dots" aria-hidden="true">
-          {items.map((it, i) => <li key={it.id} className={i === index ? 'is-on' : ''} />)}
+        <ol className="ss-dots" aria-label={`${label} cards`}>
+          {items.map((it, i) => (
+            <li key={it.id}>
+              <button
+                type="button"
+                className={`ss-dot${i === index ? ' is-on' : ''}`}
+                aria-label={`${it.label ?? `Card ${i + 1}`}${i === index ? ' (showing)' : ''}`}
+                aria-current={i === index ? 'true' : undefined}
+                onClick={() => goTo(i)}
+              />
+            </li>
+          ))}
         </ol>
+        <span className="ss-pos" aria-hidden="true">{index + 1} / {n}</span>
         <button type="button" className="ss-arrow" onClick={next} aria-label="Next card"><ChevronRight size={16} /></button>
       </div>
     </div>

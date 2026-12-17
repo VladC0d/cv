@@ -14,6 +14,7 @@ const Card = ({ icon: Icon, title, children }) => (
 const CARDS = [
   ...CV.skills.map((g) => ({
     id: g.group,
+    label: g.group,
     content: (
       <Card icon={ICONS[g.icon]} title={g.group}>
         <ul className="sc-chips">
@@ -24,6 +25,7 @@ const CARDS = [
   })),
   {
     id: 'languages',
+    label: 'Languages',
     content: (
       <Card icon={Languages} title="Languages">
         <ul className="sc-rows">
@@ -34,10 +36,11 @@ const CARDS = [
   },
   {
     id: 'interests',
+    label: 'Outside work',
     content: (
       <Card icon={Heart} title="Outside work">
-        <ul className="sc-tiles">
-          {CV.interests.map((i) => <li key={i.name}>{i.name}</li>)}
+        <ul className="sc-rows">
+          {CV.interests.map((i) => <li key={i.name}><b>{i.name}</b><span>{i.text}</span></li>)}
         </ul>
       </Card>
     ),
