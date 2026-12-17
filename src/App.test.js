@@ -129,7 +129,7 @@ test('numbers line above the stack shows studies, customer service years and sat
   const card = document.querySelector('.num-line');
   expect(card.closest('.ss-deck')).toBeNull();
   expect(card).toHaveTextContent('+4years of studies');
-  expect(card).toHaveTextContent('years in customer service work');
+  expect(card).toHaveTextContent(/\+\d+years? in customer service work/);
   expect(card).toHaveTextContent('+75satisfied customers');
   ['festivals', 'languages', 'professional roles'].forEach((t) => expect(card).not.toHaveTextContent(t));
 });

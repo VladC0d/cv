@@ -224,7 +224,7 @@ CV.clientYears = Math.max(1, Math.floor(months / 12));
 
 CV.numbers = [
   { prefix: '+', value: 4, label: 'years of studies' },
-  { value: CV.clientYears, label: CV.clientYears === 1 ? 'year in customer service work' : 'years in customer service work' },
+  { prefix: '+', value: CV.clientYears, label: CV.clientYears === 1 ? 'year in customer service work' : 'years in customer service work' },
   { prefix: '+', value: 75, label: 'satisfied customers' },
 ];
 
