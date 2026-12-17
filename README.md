@@ -7,7 +7,7 @@ Personal CV site built with React (Create React App). Live at https://vladc0d.gi
 
 ## Editing the content
 
-All text lives in [`src/data.js`](src/data.js). The photo is `public/photo.jpg` (currently a placeholder: replace the file with your own, same name). The landing page and the PDF are both generated from it. Animations are in [`src/motion.js`](src/motion.js), sections in `src/sections/`.
+All text lives in [`src/data.js`](src/data.js). The landing page and the PDF are both generated from it. The photo is `public/photo.jpg` (currently a placeholder: replace the file with your own, same name). Animations are in [`src/motion.js`](src/motion.js), sections in `src/sections/`.
 
 ## Scripts
 
