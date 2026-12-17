@@ -54,13 +54,13 @@ test('name is shown as Vlad Codreanu and the highlights gallery is gone', () => 
 
 test('skills stack moves card by card and loops like a smart stack', async () => {
   render(<App />);
-  const deck = screen.getByRole('region', { name: /Skills and numbers, card 1 of 14/ });
+  const deck = screen.getByRole('region', { name: /Skills and numbers, card 1 of 15/ });
   const stack = deck.closest('.smart-stack');
   await userEvent.click(within(stack).getByRole('button', { name: 'Next card' }));
-  expect(deck).toHaveAccessibleName(/card 2 of 14/);
+  expect(deck).toHaveAccessibleName(/card 2 of 15/);
   deck.focus();
   await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
-  expect(deck).toHaveAccessibleName(/card 14 of 14/);
+  expect(deck).toHaveAccessibleName(/card 15 of 15/);
 });
 
 test('journey is a stack with each year listed once', async () => {
@@ -119,7 +119,7 @@ test('statement from the CV, no public certificate link, new contact line', () =
 test('skills stack lists the expanded skill groups', () => {
   render(<App />);
   const stack = within(document.querySelector('.ss--skills'));
-  ['Front-end', 'CRM & Salesforce', 'Office & productivity', 'IT & systems', 'Home lab & NAS', 'Networking & remote access', 'Android & device tools', 'Customer & sales', 'Communication & teamwork', 'Digital & social', 'On the road']
+  ['Front-end', 'AI tools', 'CRM & Salesforce', 'Office & productivity', 'IT & systems', 'Home lab & NAS', 'Networking & remote access', 'Android & device tools', 'Customer & sales', 'Communication & teamwork', 'Digital & social', 'On the road']
     .forEach((g) => expect(stack.getByText(g)).toBeInTheDocument());
-  ['Excel', 'Windows XP, 7, 8, 10 & 11', 'Git & GitHub', 'Tailscale VPN', 'Dufs file server', 'ADB (USB & Wi-Fi)'].forEach((s) => expect(stack.getByText(s)).toBeInTheDocument());
+  ['Excel', 'Windows XP, 7, 8, 10 & 11', 'Git & GitHub', 'Tailscale VPN', 'Dufs file server', 'ADB (USB & Wi-Fi)', 'Claude Code', 'Ollama (local models)'].forEach((s) => expect(stack.getByText(s)).toBeInTheDocument());
 });
