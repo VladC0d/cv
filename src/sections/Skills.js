@@ -18,7 +18,7 @@ const CARDS = [
       <Card icon={Hash} title="In numbers">
         <ul className="sc-numbers">
           {CV.numbers.map((n) => (
-            <li key={n.label}><b className="stat-num" data-value={n.value}>{n.value}</b><span>{n.label}</span></li>
+            <li key={n.label}><b>{n.prefix}<span className="stat-num" data-value={n.value}>{n.value}</span></b><span>{n.label}</span></li>
           ))}
         </ul>
       </Card>

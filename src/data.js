@@ -223,11 +223,9 @@ const months = (now.getFullYear() - 2024) * 12 + now.getMonth() - 9;
 CV.clientYears = Math.max(1, Math.floor(months / 12));
 
 CV.numbers = [
-  { value: 4, label: 'years of engineering studies' },
-  { value: CV.clientYears, label: CV.clientYears === 1 ? 'year in customer-facing work' : 'years in customer-facing work' },
-  { value: 3, label: 'professional roles' },
-  { value: 2, label: 'festivals volunteered' },
-  { value: 3, label: 'languages' },
+  { prefix: '+', value: 4, label: 'years of studies' },
+  { value: CV.clientYears, label: CV.clientYears === 1 ? 'year in customer service work' : 'years in customer service work' },
+  { prefix: '+', value: 75, label: 'satisfied customers' },
 ];
 
 export default CV;

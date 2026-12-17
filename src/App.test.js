@@ -123,3 +123,12 @@ test('skills stack lists the expanded skill groups', () => {
     .forEach((g) => expect(stack.getByText(g)).toBeInTheDocument());
   ['Excel', 'Windows XP, 7, 8, 10 & 11', 'Git & GitHub', 'Tailscale VPN', 'Dufs file server', 'ADB (USB & Wi-Fi)', 'Claude Code', 'Ollama (local models)'].forEach((s) => expect(stack.getByText(s)).toBeInTheDocument());
 });
+
+test('numbers card shows studies, customer service years and satisfied customers only', () => {
+  render(<App />);
+  const card = document.querySelector('.sc-numbers');
+  expect(card).toHaveTextContent('+4years of studies');
+  expect(card).toHaveTextContent('years in customer service work');
+  expect(card).toHaveTextContent('+75satisfied customers');
+  ['festivals', 'languages', 'professional roles'].forEach((t) => expect(card).not.toHaveTextContent(t));
+});
