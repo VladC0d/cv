@@ -86,17 +86,18 @@ function journeyPinned() {
 
   let t = 0;
   scenes.forEach((scene, i) => {
-    const img = scene.querySelector('.scene-img');
+    const line = scene.querySelector('.scene-line');
+    const year = scene.querySelector('.scene-year');
     const entries = scene.querySelectorAll('.entry');
 
     if (i === 0) {
-      tl.fromTo(img, { scale: 1.08 }, { scale: 1, duration: counts[0], ease: 'none' }, 0);
+      tl.fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: 'power2.out' }, 0);
     } else {
       const prev = scenes[i - 1];
       tl.fromTo(scene, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.35 }, t)
-        .fromTo(img, { scale: 1.25 }, { scale: 1, duration: 0.35 }, t)
-        .to(prev.querySelector('.scene-img'), { scale: 0.92, duration: 0.35 }, t)
-        .to(prev.querySelector('.scene-copy'), { opacity: 0, y: -24, duration: 0.25 }, t)
+        .to(prev, { opacity: 0, y: -24, duration: 0.25 }, t)
+        .fromTo(line, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: 'power2.out' }, t + 0.1)
+        .fromTo(year, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25, ease: 'power2.out' }, t + 0.15)
         .fromTo(parts(entries[0]), { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.03, ease: 'power2.out' }, t + 0.12);
     }
     revealItems(entries[0], t);
@@ -120,7 +121,9 @@ function journeyPinned() {
 
 function journeyStacked() {
   gsap.utils.toArray('.scene').forEach((scene) => {
-    gsap.fromTo(scene.querySelector('.scene-img'), { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: scene, start: 'top 75%' } });
+    const st = { trigger: scene, start: 'top 80%' };
+    gsap.fromTo(scene.querySelector('.scene-line'), { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'expo.out', scrollTrigger: st });
+    gsap.fromTo(scene.querySelector('.scene-year'), { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 1, ease: 'expo.out', scrollTrigger: st });
   });
   gsap.utils.toArray('.entry').forEach((entry) => {
     const st = { trigger: entry, start: 'top 80%' };

@@ -210,15 +210,10 @@ body {
 .journey-progress i { display: block; width: 64px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .journey-progress b { display: block; height: 100%; background: var(--blue); transform-origin: 0 50%; }
 .scenes { position: relative; display: flex; flex-direction: column; gap: 96px; }
-.scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; background: var(--bg); }
-.scene-img {
-  position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden;
-  border: 1px solid var(--line); background: var(--surface);
-  display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: clamp(20px, 3vw, 32px);
-}
-.scene-index { position: absolute; top: clamp(20px, 3vw, 32px); left: clamp(20px, 3vw, 32px); font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-.scene-year { font-size: clamp(56px, 7vw, 112px); font-weight: 200; letter-spacing: -0.05em; line-height: 0.9; color: var(--text); }
-.scene-org { font-size: 15px; font-weight: 500; color: var(--muted); padding-top: 12px; border-top: 1px solid var(--line); }
+.scene { display: grid; grid-template-columns: minmax(150px, 0.22fr) minmax(0, 780px); gap: clamp(24px, 4vw, 56px); align-items: start; background: var(--bg); }
+.scene-mark { display: flex; align-items: center; gap: 14px; padding-top: 4px; }
+.scene-line { display: block; width: 40px; height: 1px; background: var(--blue); transform-origin: 0 50%; flex-shrink: 0; }
+.scene-year { font-size: 17px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scene-kind { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); font-weight: 600; }
 .scene-kind span { color: var(--blue); padding: 4px 10px; border-radius: 999px; background: rgba(106, 167, 255, 0.12); }
 .scene-title { margin-top: 14px; font-size: clamp(26px, 2.8vw, 40px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; }
@@ -235,11 +230,9 @@ body {
 .journey.is-pinned .journey-pin { height: 100vh; display: flex; flex-direction: column; padding-top: 104px; }
 .journey.is-pinned .journey-head { margin-bottom: 28px; }
 .journey.is-pinned .scenes { flex: 1; display: block; max-width: 1240px; margin: 0 auto; width: 100%; padding: 0 var(--gutter); }
-.journey.is-pinned .scene { position: absolute; top: 0; bottom: 36px; left: var(--gutter); right: var(--gutter); }
-.journey.is-pinned .scene-media { height: 100%; }
-.journey.is-pinned .scene-img { aspect-ratio: auto; height: 100%; }
-.journey.is-pinned .scene-copy { position: relative; align-self: stretch; }
-.journey.is-pinned .entry { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 0; border: 0; }
+.journey.is-pinned .scene { position: absolute; top: 0; bottom: 36px; left: var(--gutter); right: var(--gutter); align-content: center; }
+.journey.is-pinned .scene-copy { display: grid; }
+.journey.is-pinned .entry { grid-area: 1 / 1; margin: 0; padding: 0; border: 0; }
 .journey.is-pinned .scene-summary { font-size: 16px; }
 .journey.is-pinned .scene-details { margin: 14px 0 16px; gap: 7px; }
 .journey.is-pinned .scene-details li { font-size: 14.5px; }
@@ -373,7 +366,7 @@ body {
   .hero-stage { height: 380px; order: -1; margin-bottom: -24px; }
   .hero-tilt { scale: 0.74; }
   .story-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .scene { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .scene { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .journey-progress { display: none; }
   .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
   .stat:nth-child(3n + 1) { padding-left: 0; border-left: 0; }
@@ -389,7 +382,6 @@ body {
   .stat:nth-child(n) { padding-left: 16px; border-left: 1px solid var(--line); }
   .stat:nth-child(2n + 1) { padding-left: 0; border-left: 0; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0; }
-  .scene-img { aspect-ratio: 16 / 8; }
   .art { min-height: 260px; }
   .art--cert b, .art--degree b { font-size: 22px; }
   .art--code pre { font-size: 11.5px; }

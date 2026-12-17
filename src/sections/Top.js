@@ -61,8 +61,8 @@ export const CvSheet = () => (
         <span className="sheet-h">Profile</span>
         <span className="sheet-line w90" /><span className="sheet-line w75" /><span className="sheet-line w60" />
         <span className="sheet-h">Experience</span>
-        <span className="sheet-row"><em>Bolt / Uber</em><small>2025 –</small></span>
-        <span className="sheet-row"><em>Generali</em><small>2024 – 26</small></span>
+        <span className="sheet-row"><em>Bolt / Uber</em><small>2025 – now</small></span>
+        <span className="sheet-row"><em>Generali</em><small>2024 – 2026</small></span>
         <span className="sheet-row"><em>Pentalog · React</em><small>2023</small></span>
         <span className="sheet-h">Skills</span>
         <span className="sheet-chips">

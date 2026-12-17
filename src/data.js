@@ -49,7 +49,7 @@ const CV = {
       org: 'Gheorghe Asachi Technical University of Iași',
       place: 'Iași',
       years: 'Oct 2021 – Jul 2025',
-      year: '2021–25',
+      year: '2021–2025',
       summary: 'Engineering studies in Information and Communication Technologies at the Gheorghe Asachi Technical University of Iași.',
       details: [],
       tags: ['Information and Communication Technologies'],
@@ -97,7 +97,7 @@ const CV = {
       org: 'Generali',
       place: 'Iași',
       years: 'Oct 2024 – Jul 2026',
-      year: '2024–26',
+      year: '2024–2026',
       summary: 'Insurance agent at Generali in Iași, advising private clients from the first conversation to the policy.',
       details: [
         'Educated clients about different insurance options and benefits.',
@@ -117,7 +117,7 @@ const CV = {
       org: 'Bolt / Uber',
       place: 'Iași',
       years: 'Nov 2025 – Present',
-      year: '2025–',
+      year: '2025–Present',
       summary: 'Ride-hailing driver for Bolt and Uber in Iași, focused on safe, comfortable trips and good service.',
       details: [
         'Delivered high-quality customer service to a diverse range of clients, staying professional, clear and friendly at all times.',

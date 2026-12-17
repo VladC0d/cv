@@ -1,7 +1,7 @@
 import { ExternalLink } from 'lucide-react';
 import CV from '../data';
 
-// One card per year: entries that share a year label are grouped under the same card.
+// One year marker per year: entries that share a year label are grouped under it.
 export const YEARS = CV.journey.reduce((groups, entry) => {
   const last = groups[groups.length - 1];
   if (last && last.year === entry.year) last.entries.push(entry);
@@ -47,15 +47,12 @@ const Journey = () => (
       </div>
 
       <div className="wrap scenes">
-        {YEARS.map((g, i) => (
+        {YEARS.map((g) => (
           <article key={g.year} className="scene">
-            <div className="scene-media">
-              <div className="scene-img">
-                <span className="scene-index">{String(i + 1).padStart(2, '0')} / {String(YEARS.length).padStart(2, '0')}</span>
-                <span className="scene-year">{g.year}</span>
-                <span className="scene-org">{g.entries.map((e) => e.org).join(' · ')}</span>
-              </div>
-            </div>
+            <p className="scene-mark">
+              <span className="scene-line" aria-hidden="true" />
+              <span className="scene-year">{g.year}</span>
+            </p>
             <div className="scene-copy">
               {g.entries.map((s) => <Entry key={s.title} s={s} />)}
             </div>
