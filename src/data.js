@@ -11,7 +11,7 @@ const CV = {
   heroLead:
     'Engineer in Information and Communication Technologies, with a React front-end internship at Pentalog and two years of customer-facing work at Generali and Bolt/Uber.',
   // Who to hire him as, in one line (hero).
-  role: 'Junior Front-end Developer (React) · Salesforce Administrator',
+  role: 'Tech Generalist · Salesforce Administrator',
   statement: [
     "I'm an ICT engineer and front-end developer with a React internship at Pentalog, where I contributed bug fixes and features to real projects alongside a cross-functional team. I'm also a certified Salesforce Administrator (OSF Academy). Over two years with clients at Generali and Bolt/Uber taught me to listen first, explain clearly and take ownership of the result.",
   ],
