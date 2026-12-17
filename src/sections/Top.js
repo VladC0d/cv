@@ -84,27 +84,28 @@ export const Hero = () => (
   </section>
 );
 
-export const Story = () => {
-  const words = CV.statement.split(' ');
-  return (
-    <section className="story" id="story">
-      <div className="story-bg" aria-hidden="true">
-        <img src={`${process.env.PUBLIC_URL}/photo.jpg`} alt="" />
-      </div>
-      <div className="wrap story-inner">
-        <p className="eyebrow">The short version</p>
-        <p className="story-text">
-          {words.map((w, i) => (
-            <span key={i} className="word">{w} </span>
+export const Story = () => (
+  <section className="story" id="story">
+    <div className="wrap">
+      <p className="eyebrow">The short version</p>
+      <div className="story-grid">
+        <div className="story-text">
+          {CV.statement.map((para) => (
+            <p key={para.slice(0, 24)}>
+              {para.split(' ').map((w, i) => <span key={i} className="word">{w} </span>)}
+            </p>
           ))}
-        </p>
-        <ul className="story-meta">
-          <li><small>Based in</small>{CV.contact.location}</li>
-          <li><small>Education</small>ICT Engineer, TU Iași</li>
-          <li><small>Languages</small>Romanian, English, Spanish</li>
-          <li><small>Driving licence</small><span><span className="status-dot" /> Category B</span></li>
-        </ul>
+        </div>
+        <figure className="story-photo">
+          <img src={`${process.env.PUBLIC_URL}/photo.jpg`} alt={`${CV.name.first} ${CV.name.last}`} loading="lazy" />
+        </figure>
       </div>
-    </section>
-  );
-};
+      <ul className="story-meta">
+        <li><small>Based in</small>{CV.contact.location}</li>
+        <li><small>Education</small>ICT Engineer, TU Iași</li>
+        <li><small>Languages</small>Romanian, English, Spanish</li>
+        <li><small>Driving licence</small><span><span className="status-dot" /> Category B</span></li>
+      </ul>
+    </div>
+  </section>
+);

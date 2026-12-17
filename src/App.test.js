@@ -96,3 +96,13 @@ test('copy email is an icon button that turns into a checkmark', async () => {
   await waitFor(() => expect(btn).toHaveAccessibleName('Email copied'));
   expect(btn).toHaveClass('is-copied');
 });
+
+test('statement from the CV, no public certificate link, new contact line', () => {
+  render(<App />);
+  expect(screen.queryByText(/View certificate/)).not.toBeInTheDocument();
+  expect(document.querySelector('a[href*="certificate.osf.digital"]')).toBeNull();
+  expect(screen.queryByText(/Based in Iași, Romania\. Send me/)).not.toBeInTheDocument();
+  expect(screen.getByText(/Have a role in mind\?/)).toBeInTheDocument();
+  expect(document.querySelector('.story-photo img')).not.toBeNull();
+  expect(document.querySelector('.story-text').textContent).toMatch(/customer-focused ICT Engineer/);
+});

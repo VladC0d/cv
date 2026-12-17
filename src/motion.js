@@ -39,9 +39,9 @@ function story() {
     opacity: 1, stagger: 0.08, ease: 'none',
     scrollTrigger: { trigger: '.story-text', start: 'top 80%', end: 'bottom 45%', scrub: true },
   });
-  gsap.fromTo('.story-bg img', { yPercent: -8, scale: 1.12 }, {
-    yPercent: 8, scale: 1.12, ease: 'none',
-    scrollTrigger: { trigger: '.story', start: 'top bottom', end: 'bottom top', scrub: true },
+  gsap.fromTo('.story-photo', { clipPath: 'inset(12% 10% round 20px)', scale: 1.06 }, {
+    clipPath: 'inset(0% 0% round 20px)', scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '.story-photo', start: 'top 95%', end: 'top 45%', scrub: true },
   });
   gsap.fromTo('.story-meta li', { opacity: 0, y: 30 }, {
     opacity: 1, y: 0, duration: 1.2, stagger: 0.12, ease: 'expo.out',

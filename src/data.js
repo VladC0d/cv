@@ -10,8 +10,10 @@ const CV = {
   status: 'Open to new opportunities',
   heroLead:
     'Engineer in Information and Communication Technologies, with a React front-end internship at Pentalog and two years of customer-facing work at Generali and Bolt/Uber.',
-  statement:
-    'I am a responsible and motivated person with a strong focus on efficiency and collaboration. I adapt easily to new environments, communicate clearly, and take ownership of my responsibilities to achieve consistent results.',
+  statement: [
+    "I'm a customer-focused ICT Engineer with a front-end foundation in React and more than two years of client-facing experience. At Generali I educated clients about their insurance options, analyzed their needs to recommend suitable coverage, negotiated policy terms and premiums, and built long-term relationships. As a Bolt and Uber driver I maintain consistently high customer ratings by building trust, handling feedback calmly and resolving issues quickly and respectfully.",
+    "I bring an engineering mindset to working with people: I listen first, adapt in real time and take ownership of the result. During my front-end internship at Pentalog I contributed bug fixes and feature implementations to real React projects and collaborated with cross-functional teams. I'm also a certified Salesforce Administrator (OSF Academy). At Electric Castle I was the primary point of contact for international guests, handling schedules, transport and complaints in several languages under demanding conditions.",
+  ],
   summary:
     'Responsible and motivated, with a strong focus on efficiency and collaboration. I adapt easily to new environments, communicate clearly, and take ownership of my responsibilities to achieve consistent results.',
   contact: {
@@ -139,8 +141,6 @@ const CV = {
       summary: 'Salesforce Administrator program completed at OSF Academy, the training academy of OSF Digital.',
       details: [],
       tags: ['Salesforce', 'CRM'],
-      link: 'https://certificate.osf.digital/71177',
-      linkLabel: 'View certificate',
     },
   ],
 

@@ -96,8 +96,6 @@ const PrintCV = () => {
           <div key={cert.title} className="p-job-head">
             <p className="p-job-title">
               {cert.title} <span className="p-muted">— {cert.org}</span>
-              <br />
-              <a className="p-link" href={cert.link}>{cert.link.replace('https://', '')}</a>
             </p>
             <span className="p-date">{cert.years}</span>
           </div>

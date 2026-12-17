@@ -24,7 +24,7 @@ export const Contact = () => {
       <div className="wrap contact-inner">
         <p className="eyebrow contact-fade"><span className="status-dot" /> {CV.status}</p>
         <p className="contact-lead contact-fade">
-          Based in {c.location}. Send me an email or write on WhatsApp — I would be glad to talk.
+          Have a role in mind? Email me or send a message on WhatsApp — I'd be happy to talk about how I can help your team.
         </p>
         <div className="contact-buttons contact-fade">
           <a className="btn btn--solid" href={`mailto:${c.email}`}><Mail size={17} /> {c.email}</a>
