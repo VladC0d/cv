@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 import CV from './data';
@@ -86,12 +86,13 @@ test('PDF buttons download the Europass CV instead of printing', () => {
   });
 });
 
-test('copy email button keeps its label after being pressed', async () => {
+test('copy email is an icon button that turns into a checkmark', async () => {
   Object.assign(navigator, { clipboard: { writeText: jest.fn().mockResolvedValue() } });
   render(<App />);
   const btn = screen.getByRole('button', { name: 'Copy email' });
+  expect(btn).not.toHaveTextContent('Copy email');
   await userEvent.click(btn);
   expect(navigator.clipboard.writeText).toHaveBeenCalledWith('codreanu.vladd@gmail.com');
-  expect(btn).toHaveTextContent('Copy email');
-  expect(await screen.findByText('Email copied')).toBeInTheDocument();
+  await waitFor(() => expect(btn).toHaveAccessibleName('Email copied'));
+  expect(btn).toHaveClass('is-copied');
 });

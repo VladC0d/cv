@@ -13,7 +13,7 @@ export const Contact = () => {
     try {
       await navigator.clipboard.writeText(c.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = `mailto:${c.email}`;
     }
@@ -28,12 +28,17 @@ export const Contact = () => {
         </p>
         <div className="contact-buttons contact-fade">
           <a className="btn btn--solid" href={`mailto:${c.email}`}><Mail size={17} /> {c.email}</a>
-          <button type="button" className="btn btn--ghost" onClick={copy}>
-            <Copy size={17} /> Copy email
+          <button
+            type="button"
+            className={`btn btn--ghost btn--icon copy-btn${copied ? ' is-copied' : ''}`}
+            onClick={copy}
+            aria-label={copied ? 'Email copied' : 'Copy email'}
+            title={copied ? 'Email copied' : 'Copy email'}
+          >
+            <Copy size={18} className="copy-ic copy-ic--copy" aria-hidden="true" />
+            <Check size={20} strokeWidth={2.5} className="copy-ic copy-ic--check" aria-hidden="true" />
           </button>
-          <span className={`copy-toast${copied ? ' is-on' : ''}`} role="status" aria-live="polite">
-            {copied ? <><Check size={15} /> Email copied</> : null}
-          </span>
+          <span className="sr-only" role="status" aria-live="polite">{copied ? 'Email copied' : ''}</span>
         </div>
         <ul className="contact-links contact-fade">
           <li><a className="btn btn--ghost" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> WhatsApp: {c.whatsapp}</a></li>

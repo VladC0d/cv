@@ -66,15 +66,25 @@ body {
 .btn--solid:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; box-shadow: 0 10px 30px -10px rgba(47, 111, 237, 0.8); }
 .btn--ghost:hover { border-color: var(--blue); color: var(--blue); }
 .btn--sm { min-height: 38px; padding: 8px 16px; font-size: 14px; }
+/* copy-email icon button: the copy icon morphs into a checkmark */
+.copy-btn { position: relative; overflow: hidden; }
+.copy-ic { position: absolute; left: 50%; top: 50%; margin: -9px 0 0 -9px; transition: opacity 0.25s, transform 0.4s var(--ease); }
+.copy-ic--check { margin: -10px 0 0 -10px; opacity: 0; transform: scale(0.4) rotate(-30deg); color: var(--green); }
+.copy-ic--check path, .copy-ic--check polyline { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.35s 0.1s var(--ease); }
+.copy-btn.is-copied, .copy-btn.is-copied:hover { border-color: var(--green); color: var(--text); }
+.contact-buttons .btn.copy-btn { flex: none; }
+.copy-btn.is-copied .copy-ic--copy { opacity: 0; transform: scale(0.4) rotate(30deg); }
+.copy-btn.is-copied .copy-ic--check { opacity: 1; transform: none; }
+.copy-btn.is-copied .copy-ic--check path, .copy-btn.is-copied .copy-ic--check polyline { stroke-dashoffset: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.btn--icon { width: 46px; padding: 0; background: rgba(15, 20, 29, 0.8); }
+.btn--icon:hover { border-color: var(--blue); color: var(--blue); }
 /* touch screens: no hover colours, so a tapped button keeps its normal look */
 @media (hover: none) {
   .btn--ghost:hover { border-color: var(--line); color: var(--text); }
   .btn--solid:hover { background: #fff; border-color: #fff; color: #07090d; box-shadow: none; }
+  .btn--icon:hover { border-color: var(--line); color: var(--text); }
 }
-.copy-toast { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--green); opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s; }
-.copy-toast.is-on { opacity: 1; transform: none; }
-.btn--icon { width: 46px; padding: 0; background: rgba(15, 20, 29, 0.8); }
-.btn--icon:hover { border-color: var(--blue); color: var(--blue); }
 .text-link {
   display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
   color: var(--blue); font-weight: 600; font-size: 15px; text-decoration: none;
