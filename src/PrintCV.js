@@ -37,7 +37,7 @@ const PrintCV = () => {
 
         <div className="p-block">
           <p className="p-side-h">Skills</p>
-          {CV.skills.map((g) => (
+          {CV.skillsPrint.map((g) => (
             <div key={g.group} className="p-skill-group">
               <p className="p-skill-label">{g.group}</p>
               <p className="p-skill-items">{g.items.join(' · ')}</p>

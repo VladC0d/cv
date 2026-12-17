@@ -1,8 +1,8 @@
-import { Briefcase, Hash, Heart, Languages, Monitor } from 'lucide-react';
+import { Car, Cloud, Code2, FileText, Handshake, Hash, Heart, Languages, Monitor, Share2, Users } from 'lucide-react';
 import CV from '../data';
 import SmartStack from '../SmartStack';
 
-const group = (name) => CV.skills.find((g) => g.group === name)?.items ?? [];
+const ICONS = { code: Code2, cloud: Cloud, file: FileText, monitor: Monitor, handshake: Handshake, users: Users, share: Share2, car: Car };
 
 const Card = ({ icon: Icon, title, children }) => (
   <>
@@ -24,28 +24,16 @@ const CARDS = [
       </Card>
     ),
   },
-  {
-    id: 'tools',
+  ...CV.skills.map((g) => ({
+    id: g.group,
     content: (
-      <Card icon={Monitor} title="Skills">
-        <ul className="sc-rows">
-          <li><b>Office &amp; tools</b><span>{group('Office & tools').join(' · ')}</span></li>
-          <li><b>Systems</b><span>{group('Systems').join(' · ')}</span></li>
-        </ul>
-      </Card>
-    ),
-  },
-  {
-    id: 'experience',
-    content: (
-      <Card icon={Briefcase} title="From experience">
+      <Card icon={ICONS[g.icon]} title={g.group}>
         <ul className="sc-chips">
-          {group('From experience').map((s) => <li key={s}>{s}</li>)}
-          {group('Driving licence').map((s) => <li key={s}>Driving licence {s.replace('Category ', '')}</li>)}
+          {g.items.map((s) => <li key={s}>{s}</li>)}
         </ul>
       </Card>
     ),
-  },
+  })),
   {
     id: 'languages',
     content: (

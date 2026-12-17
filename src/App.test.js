@@ -54,13 +54,13 @@ test('name is shown as Vlad Codreanu and the highlights gallery is gone', () => 
 
 test('skills stack moves card by card and loops like a smart stack', async () => {
   render(<App />);
-  const deck = screen.getByRole('region', { name: /Skills and numbers, card 1 of 5/ });
+  const deck = screen.getByRole('region', { name: /Skills and numbers, card 1 of 11/ });
   const stack = deck.closest('.smart-stack');
   await userEvent.click(within(stack).getByRole('button', { name: 'Next card' }));
-  expect(deck).toHaveAccessibleName(/card 2 of 5/);
+  expect(deck).toHaveAccessibleName(/card 2 of 11/);
   deck.focus();
   await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
-  expect(deck).toHaveAccessibleName(/card 5 of 5/);
+  expect(deck).toHaveAccessibleName(/card 11 of 11/);
 });
 
 test('journey is a stack with each year listed once', async () => {
@@ -114,4 +114,12 @@ test('statement from the CV, no public certificate link, new contact line', () =
   expect(screen.getByText(/Have a role in mind\?/)).toBeInTheDocument();
   expect(document.querySelector('.story-photo img')).not.toBeNull();
   expect(document.querySelector('.story-text').textContent).toMatch(/customer-focused ICT Engineer/);
+});
+
+test('skills stack lists the expanded skill groups', () => {
+  render(<App />);
+  const stack = within(document.querySelector('.ss--skills'));
+  ['Front-end', 'CRM & Salesforce', 'Office & productivity', 'IT & systems', 'Customer & sales', 'Communication & teamwork', 'Digital & social', 'On the road']
+    .forEach((g) => expect(stack.getByText(g)).toBeInTheDocument());
+  ['Excel', 'Windows XP, 7, 8, 10 & 11', 'Git & GitHub'].forEach((s) => expect(stack.getByText(s)).toBeInTheDocument());
 });
