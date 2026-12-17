@@ -4,8 +4,11 @@ import CV from '../data';
 import SmartStack from '../SmartStack';
 
 // Each year appears once in the rail; entries that share a year are consecutive cards.
-// Newest first, as recruiters read a CV.
-const ENTRIES = [...CV.journey].reverse();
+// Newest first, as recruiters read a CV. Internship and training cards get their own stack below.
+const isInternship = (e) => e.kind === 'Internship' || e.kind === 'Training';
+const NEWEST = [...CV.journey].reverse();
+const ENTRIES = NEWEST.filter((e) => !isInternship(e));
+const INTERNSHIPS = NEWEST.filter(isInternship);
 
 export const YEARS = ENTRIES.reduce((groups, entry, i) => {
   const last = groups[groups.length - 1];
@@ -14,7 +17,7 @@ export const YEARS = ENTRIES.reduce((groups, entry, i) => {
   return groups;
 }, []);
 
-const CARDS = ENTRIES.map((s) => ({
+const toCard = (s) => ({
   id: s.title,
   label: `${s.title}, ${s.org}`,
   content: (
@@ -38,7 +41,10 @@ const CARDS = ENTRIES.map((s) => ({
       )}
     </div>
   ),
-}));
+});
+
+const CARDS = ENTRIES.map(toCard);
+const INTERN_CARDS = INTERNSHIPS.map(toCard);
 
 const Journey = () => {
   const api = useRef(null);
@@ -69,6 +75,10 @@ const Journey = () => {
             ))}
           </ol>
           <SmartStack items={CARDS} label="Journey" className="ss--journey" apiRef={api} onChange={setIndex} loop={false} />
+        </div>
+        <div className="journey-body journey-sub">
+          <h3 className="sub-title">Internships</h3>
+          <SmartStack items={INTERN_CARDS} label="Internships" className="ss--journey ss--intern" loop={false} />
         </div>
       </div>
     </section>

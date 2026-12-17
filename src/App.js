@@ -2,7 +2,6 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { setupMotion } from './motion';
 import { Hero, Nav, Story } from './sections/Top';
 import Journey from './sections/Journey';
-import Projects from './sections/Projects';
 import { Numbers } from './sections/Skills';
 import { ContactDialog } from './sections/Bottom';
 import PrintCV from './PrintCV';
@@ -25,7 +24,6 @@ const App = () => {
               <Hero onContact={openContact} />
               <Story />
               <Journey />
-              <Projects />
               <Numbers />
             </main>
           </div>

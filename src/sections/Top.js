@@ -6,7 +6,6 @@ import { CV_PDF, scrollToId } from '../motion';
 const LINKS = [
   ['story', 'About'],
   ['journey', 'Journey'],
-  ['projects', 'Projects'],
   ['skills', 'Skills'],
 ];
 

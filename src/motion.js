@@ -61,20 +61,6 @@ function journey() {
   gsap.fromTo('.ss--journey', { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.ss--journey', start: 'top 85%' } });
 }
 
-/* ───────────────────────── Projects ───────────────────────── */
-function projects() {
-  gsap.fromTo('.projects .eyebrow, .projects .h2', { opacity: 0, y: 30 }, {
-    opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out',
-    scrollTrigger: { trigger: '.projects', start: 'top 75%' },
-  });
-  gsap.utils.toArray('.project').forEach((row) => {
-    gsap.fromTo(row, { opacity: 0, y: 24 }, {
-      opacity: 1, y: 0, duration: 1, ease: 'expo.out',
-      scrollTrigger: { trigger: row, start: 'top 90%' },
-    });
-  });
-}
-
 /* ───────────────────────── 4. Numbers ───────────────────────── */
 function numbers() {
   gsap.fromTo('.numbers-head > *', { opacity: 0, y: 30 }, {
@@ -119,7 +105,6 @@ export function setupMotion(scope) {
         hero({ scrollOut: fine }),
         story(),
         journey(),
-        projects(),
         numbers(),
       ];
 
