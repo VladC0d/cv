@@ -170,6 +170,19 @@ const CV = {
       group: 'IT & systems', icon: 'monitor',
       items: ['Windows XP, 7, 8, 10 & 11', 'OS installation & updates', 'Drivers & software setup', 'MS Office installation', 'Basic hardware troubleshooting', 'Printers & peripherals', 'Home network & Wi-Fi setup'],
     },
+    // From the self-hosted NAS project (Obsidian: 10 Projects / Personal NAS on Android).
+    {
+      group: 'Home lab & NAS', icon: 'drive',
+      items: ['Self-hosted NAS on Android', 'Linux & Termux', 'Shell scripting (sh/Bash)', 'Magisk root & boot scripts', 'NTFS mounting (ntfs-3g)', 'SELinux troubleshooting', 'Dufs file server', 'Custom web UI (HTML, CSS, JS)', 'Read-only data protection', 'Safe eject & auto-remount'],
+    },
+    {
+      group: 'Networking & remote access', icon: 'network',
+      items: ['Tailscale VPN', 'AdGuard Home (DNS over HTTPS)', 'Router admin (TP-Link)', 'Firmware updates', 'DHCP reservation & static IP', 'Wi-Fi channel planning (2.4 / 5 GHz)', 'LAN speed testing'],
+    },
+    {
+      group: 'Android & device tools', icon: 'phone',
+      items: ['ADB (USB & Wi-Fi)', 'scrcpy remote control', 'Android debloating', 'PowerShell', 'libimobiledevice (iPhone diagnostics)', 'Hardware fault diagnosis'],
+    },
     {
       group: 'Customer & sales', icon: 'handshake',
       items: ['Customer service', 'Client needs analysis', 'Insurance advice', 'Negotiation', 'Relationship building', 'Complaint handling', 'Conflict de-escalation', 'Explaining products simply'],
