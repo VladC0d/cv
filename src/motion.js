@@ -19,34 +19,15 @@ export const scrollToId = (id) => {
 };
 
 /* ───────────────────────── 1. Hero ───────────────────────── */
-function hero({ parallax }) {
-  const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-  intro
-    .fromTo('.hero-object',
-      { opacity: 0, scale: 0.86, y: 40, filter: 'blur(12px)' },
-      { opacity: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 2.2 }, 0)
-    .fromTo('.hero-turn', { rotationY: 70 }, { rotationY: 34, duration: 2.6, ease: 'power3.out' }, 0)
-    .fromTo('.hero-line', { yPercent: 110 }, { yPercent: 0, duration: 1.4, stagger: 0.1 }, 0.15)
-    .fromTo('.hero-fade', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 0.45);
+function hero() {
+  gsap.timeline({ defaults: { ease: 'expo.out' } })
+    .fromTo('.hero-line', { yPercent: 110 }, { yPercent: 0, duration: 1.4, stagger: 0.1 }, 0.1)
+    .fromTo('.hero-fade', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 0.4);
 
-  // scroll-out: the sheet turns toward its profile, grows and drops; the text lifts away
+  // scroll-out: the text lifts away and fades by 60% of the hero
   const out = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
-  gsap.fromTo('.hero-out', { rotationY: 0, scale: 1, yPercent: 0 }, { rotationY: -22, scale: 1.12, yPercent: 8, ease: 'none', scrollTrigger: out });
   gsap.fromTo('.hero-copy', { yPercent: 0 }, { yPercent: -30, ease: 'none', scrollTrigger: out });
   gsap.fromTo('.hero-copy', { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { ...out, end: '60% top' } });
-
-  if (parallax) {
-    const tilt = document.querySelector('.hero-tilt');
-    const ry = gsap.quickTo(tilt, 'rotationY', { duration: 1.2, ease: 'power3.out' });
-    const rx = gsap.quickTo(tilt, 'rotationX', { duration: 1.2, ease: 'power3.out' });
-    const onMove = (e) => {
-      ry(((e.clientX / window.innerWidth) - 0.5) * 16);
-      rx(-((e.clientY / window.innerHeight) - 0.5) * 6);
-    };
-    window.addEventListener('pointermove', onMove);
-    return () => window.removeEventListener('pointermove', onMove);
-  }
-  return undefined;
 }
 
 /* ───────────────────────── 2. Story ───────────────────────── */
@@ -142,11 +123,9 @@ function numbers() {
     opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out',
     scrollTrigger: { trigger: '.numbers', start: 'top 80%' },
   });
-  gsap.utils.toArray('.list li, .list-title').forEach((li) => {
-    gsap.fromTo(li, { opacity: 0, y: 16 }, {
-      opacity: 1, y: 0, duration: 0.9, ease: 'expo.out',
-      scrollTrigger: { trigger: li, start: 'top 94%' },
-    });
+  gsap.fromTo('.stack-wrap', { opacity: 0, y: 40, scale: 0.96 }, {
+    opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'expo.out',
+    scrollTrigger: { trigger: '.stack-wrap', start: 'top 85%' },
   });
   gsap.utils.toArray('.stat-num').forEach((el) => {
     const value = Number(el.dataset.value);
@@ -233,7 +212,7 @@ export function setupMotion(scope) {
         : null;
 
       const cleanups = [
-        hero({ parallax: fine && desktop }),
+        hero(),
         story(),
         desktop && tall ? journeyPinned() : journeyStacked(),
         numbers(),

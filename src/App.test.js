@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from './App';
 import CV from './data';
 
@@ -42,4 +43,20 @@ test('name is shown as Vlad Codreanu and the highlights gallery is gone', () => 
   render(<App />);
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('VladCodreanu');
   expect(screen.queryByRole('tablist', { name: 'Highlights' })).not.toBeInTheDocument();
+});
+
+test('skills stack moves between cards like a smart stack', async () => {
+  render(<App />);
+  const stack = screen.getByRole('region', { name: /card 1 of 5/ });
+  expect(screen.getByRole('button', { name: 'Previous card' })).toBeDisabled();
+  await userEvent.click(screen.getByRole('button', { name: 'Next card' }));
+  expect(stack).toHaveAccessibleName(/card 2 of 5/);
+  stack.focus();
+  await userEvent.keyboard('{ArrowDown}');
+  expect(stack).toHaveAccessibleName(/card 3 of 5/);
+});
+
+test('hero has no 3D sheet', () => {
+  const { container } = render(<App />);
+  expect(container.querySelector('.sheet')).toBeNull();
 });

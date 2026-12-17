@@ -45,38 +45,6 @@ export const Nav = () => {
   );
 };
 
-/* A small CSS-3D "CV sheet": the hero object that turns in and tilts with the cursor. */
-export const CvSheet = () => (
-  <div className="sheet">
-    <div className="sheet-face sheet-front">
-      <div className="sheet-head">
-        <span className="sheet-mono">{CV.initials}</span>
-        <span className="sheet-id">
-          <b>{CV.name.first}</b>
-          <b>{CV.name.last}</b>
-          <i>{CV.title}</i>
-        </span>
-      </div>
-      <div className="sheet-body">
-        <span className="sheet-h">Profile</span>
-        <span className="sheet-line w90" /><span className="sheet-line w75" /><span className="sheet-line w60" />
-        <span className="sheet-h">Experience</span>
-        <span className="sheet-row"><em>Bolt / Uber</em><small>2025 – now</small></span>
-        <span className="sheet-row"><em>Generali</em><small>2024 – 2026</small></span>
-        <span className="sheet-row"><em>Pentalog · React</em><small>2023</small></span>
-        <span className="sheet-h">Skills</span>
-        <span className="sheet-chips">
-          {['React', 'Customer service', 'MS Office', 'Salesforce'].map((s) => <span key={s}>{s}</span>)}
-        </span>
-      </div>
-      <span className="sheet-gloss" />
-    </div>
-    <div className="sheet-face sheet-back" />
-    <div className="sheet-edge sheet-edge--r" />
-    <div className="sheet-edge sheet-edge--l" />
-  </div>
-);
-
 export const Hero = () => (
   <section className="hero" id="top">
     <div className="hero-bg" aria-hidden="true">
@@ -105,19 +73,6 @@ export const Hero = () => (
           </button>
         </div>
         <p className="hero-where hero-fade"><MapPin size={15} /> {CV.contact.location}</p>
-      </div>
-
-      <div className="hero-stage" aria-hidden="true">
-        <div className="hero-out">
-          <div className="hero-object">
-            <div className="hero-turn">
-              <div className="hero-tilt">
-                <CvSheet />
-              </div>
-            </div>
-          </div>
-        </div>
-        <span className="hero-floor" />
       </div>
     </div>
 

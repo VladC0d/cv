@@ -2,7 +2,7 @@
 
 Personal CV site built with React (Create React App). Live at https://vladc0d.github.io/cv
 
-- **On screen:** a single scrolling landing page animated with GSAP (ScrollTrigger + ScrollSmoother): a 3D CV sheet in the hero, a short statement with a photo, a pinned journey through each year, a compact list of numbers and skills, a schematic of strengths and a contact section. Users who prefer reduced motion get a static version.
+- **On screen:** a single scrolling landing page animated with GSAP (ScrollTrigger + ScrollSmoother): a short statement with a photo, a pinned journey through each year, a swipeable stack of numbers and skills (like an iPhone Smart Stack), a schematic of strengths and a contact section. Users who prefer reduced motion get a static version.
 - **PDF:** the "Download PDF" button opens the print dialog; choose "Save as PDF". A separate one-page A4 layout is used for print.
 
 ## Editing the content

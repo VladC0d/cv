@@ -1,32 +1,118 @@
+import { useRef, useState } from 'react';
+import { Briefcase, ChevronDown, ChevronUp, Hash, Heart, Languages, Monitor } from 'lucide-react';
 import CV from '../data';
+
+const flat = (groups) => groups.flatMap((g) => g.items);
+
+// Cards of the stack: swipe or scroll up and down inside it, like an iPhone Smart Stack.
+const CARDS = [
+  {
+    id: 'numbers', icon: Hash, title: 'In numbers',
+    body: (
+      <ul className="sc-numbers">
+        {CV.numbers.map((n) => (
+          <li key={n.label}><b className="stat-num" data-value={n.value}>{n.value}</b><span>{n.label}</span></li>
+        ))}
+      </ul>
+    ),
+  },
+  {
+    id: 'tools', icon: Monitor, title: 'Skills',
+    body: (
+      <ul className="sc-rows">
+        {CV.skills.filter((g) => g.group !== 'From experience' && g.group !== 'Driving licence').map((g) => (
+          <li key={g.group}><b>{g.group}</b><span>{g.items.join(' · ')}</span></li>
+        ))}
+      </ul>
+    ),
+  },
+  {
+    id: 'experience', icon: Briefcase, title: 'From experience',
+    body: (
+      <ul className="sc-chips">
+        {flat(CV.skills.filter((g) => g.group === 'From experience')).map((s) => <li key={s}>{s}</li>)}
+        {flat(CV.skills.filter((g) => g.group === 'Driving licence')).map((s) => <li key={s}>Driving licence {s.replace('Category ', '')}</li>)}
+      </ul>
+    ),
+  },
+  {
+    id: 'languages', icon: Languages, title: 'Languages',
+    body: (
+      <ul className="sc-rows">
+        {CV.languages.map((l) => <li key={l.name}><b>{l.name}</b><span>{l.level}</span></li>)}
+      </ul>
+    ),
+  },
+  {
+    id: 'interests', icon: Heart, title: 'Outside work',
+    body: (
+      <ul className="sc-tiles">
+        {CV.interests.map((i) => <li key={i.name}>{i.name}</li>)}
+      </ul>
+    ),
+  },
+];
+
+const Stack = () => {
+  const ref = useRef(null);
+  const [active, setActive] = useState(0);
+
+  const onScroll = () => {
+    const el = ref.current;
+    if (el) setActive(Math.round(el.scrollTop / el.clientHeight));
+  };
+  const go = (i) => {
+    const el = ref.current;
+    if (!el) return;
+    const next = Math.max(0, Math.min(CARDS.length - 1, i));
+    el.scrollTo?.({ top: next * el.clientHeight, behavior: 'smooth' });
+    setActive(next);
+  };
+  const onKey = (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); go(active + 1); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); go(active - 1); }
+  };
+
+  return (
+    <div className="stack-wrap">
+      <div className="stack-depth" aria-hidden="true" />
+      <div
+        ref={ref}
+        className="stack"
+        tabIndex={0}
+        role="region"
+        aria-roledescription="stack"
+        aria-label={`Skills and numbers, card ${active + 1} of ${CARDS.length}. Use arrow keys or swipe up and down.`}
+        onScroll={onScroll}
+        onKeyDown={onKey}
+      >
+        {CARDS.map(({ id, icon: Icon, title, body }, i) => (
+          <article key={id} className={`stack-card stack-card--${id}`} aria-hidden={i !== active}>
+            <header className="stack-card-head"><Icon size={15} /> {title}</header>
+            <div className="stack-card-body">{body}</div>
+          </article>
+        ))}
+      </div>
+      <div className="stack-side">
+        <button type="button" className="stack-arrow" onClick={() => go(active - 1)} disabled={active === 0} aria-label="Previous card"><ChevronUp size={16} /></button>
+        <ol className="stack-dots" aria-hidden="true">
+          {CARDS.map((c, i) => <li key={c.id} className={i === active ? 'is-on' : ''} />)}
+        </ol>
+        <button type="button" className="stack-arrow" onClick={() => go(active + 1)} disabled={active === CARDS.length - 1} aria-label="Next card"><ChevronDown size={16} /></button>
+      </div>
+    </div>
+  );
+};
 
 export const Numbers = () => (
   <section className="numbers" id="skills">
-    <div className="wrap numbers-inner">
+    <div className="wrap numbers-grid">
       <div className="numbers-head">
         <p className="eyebrow">Skills &amp; numbers</p>
         <h2 className="h2 h2--sm">What is under <span className="soft">the hood.</span></h2>
+        <p className="numbers-hint">Swipe or scroll up and down on the stack to see each card.</p>
       </div>
-
-      <ul className="list list--numbers">
-        {CV.numbers.map((n) => (
-          <li key={n.label}>
-            <b className="stat-num" data-value={n.value}>{n.value}</b>
-            <span>{n.label}</span>
-          </li>
-        ))}
-      </ul>
-
-      <h3 className="list-title">Skills</h3>
-      <ul className="list">
-        {CV.skills.map((g) => (
-          <li key={g.group}><b>{g.group}</b><span>{g.items.join(' · ')}</span></li>
-        ))}
-        {CV.languages.map((l) => (
-          <li key={l.name}><b>{l.name}</b><span>{l.level}</span></li>
-        ))}
-        <li><b>Outside work</b><span>{CV.interests.map((i) => i.name).join(' · ')}</span></li>
-      </ul>
+      <Stack />
     </div>
   </section>
 );
