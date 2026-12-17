@@ -76,16 +76,6 @@ function numbers() {
   });
 }
 
-/* ───────────────────────── 5. Contact ───────────────────────── */
-function contact() {
-  const st = { trigger: '.contact', start: 'top 70%' };
-  gsap.fromTo('.contact-fade', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, ease: 'expo.out', scrollTrigger: st });
-  gsap.fromTo('.contact-glow', { yPercent: -15 }, {
-    yPercent: 15, ease: 'none',
-    scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'bottom top', scrub: true },
-  });
-}
-
 /* ───────────────────────── Setup ───────────────────────── */
 export function setupMotion(scope) {
   const mm = gsap.matchMedia(scope);
@@ -111,7 +101,6 @@ export function setupMotion(scope) {
         story(),
         journey(),
         numbers(),
-        contact(),
       ];
 
       const refresh = () => ScrollTrigger.refresh();

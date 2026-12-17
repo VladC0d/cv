@@ -30,13 +30,20 @@ test('content follows the Europass CV', () => {
     expect(screen.getAllByText(new RegExp(t)).length).toBeGreaterThan(0));
 });
 
-test('contact shows email, WhatsApp username and GitHub only', () => {
+test('contact panel opens from the Contact and Get in touch buttons', async () => {
   render(<App />);
-  expect(screen.queryByText('the next role?')).not.toBeInTheDocument();
-  expect(screen.queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
-  expect(screen.queryByRole('link', { name: /735/ })).not.toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /WhatsApp: chhod/ })).toHaveAttribute('href', 'https://wa.me/chhod');
-  expect(screen.getByRole('link', { name: /GitHub/ })).toBeInTheDocument();
+  expect(document.getElementById('contact')).toBeNull();
+  const dialog = screen.getByRole('dialog', { hidden: true });
+  expect(dialog.closest('.contact-modal')).not.toHaveClass('is-open');
+  await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
+  expect(dialog.closest('.contact-modal')).toHaveClass('is-open');
+  expect(within(dialog).queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
+  expect(within(dialog).getByRole('link', { name: /WhatsApp: chhod/ })).toHaveAttribute('href', 'https://wa.me/chhod');
+  expect(within(dialog).getByRole('link', { name: /GitHub/ })).toBeInTheDocument();
+  await userEvent.keyboard('{Escape}');
+  expect(dialog.closest('.contact-modal')).not.toHaveClass('is-open');
+  await userEvent.click(screen.getByRole('button', { name: /Get in touch/ }));
+  expect(dialog.closest('.contact-modal')).toHaveClass('is-open');
 });
 
 test('name is shown as Vlad Codreanu and the highlights gallery is gone', () => {
@@ -76,8 +83,9 @@ test('hero has no 3D sheet', () => {
   expect(container.querySelector('.sheet')).toBeNull();
 });
 
-test('PDF buttons download the Europass CV instead of printing', () => {
+test('PDF buttons download the Europass CV instead of printing', async () => {
   render(<App />);
+  await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
   const links = screen.getAllByRole('link', { name: /PDF/ });
   expect(links.length).toBe(3);
   links.forEach((a) => {
@@ -89,6 +97,7 @@ test('PDF buttons download the Europass CV instead of printing', () => {
 test('copy email is an icon button that turns into a checkmark', async () => {
   Object.assign(navigator, { clipboard: { writeText: jest.fn().mockResolvedValue() } });
   render(<App />);
+  await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
   const btn = screen.getByRole('button', { name: 'Copy email' });
   expect(btn).not.toHaveTextContent('Copy email');
   await userEvent.click(btn);

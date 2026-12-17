@@ -251,14 +251,23 @@ body {
 .sc-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .sc-tiles li { display: flex; align-items: flex-end; min-height: 92px; padding: 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); font-size: 15px; font-weight: 600; }
 
-/* ═════════════ 5. Contact ═════════════ */
-.contact { position: relative; overflow: hidden; padding: 16vh 0 0; }
-.contact-glow { position: absolute; left: 50%; top: 10%; width: 1100px; height: 800px; margin-left: -550px; background: radial-gradient(ellipse, rgba(47, 111, 237, 0.35), transparent 62%); pointer-events: none; }
-.contact-inner { position: relative; }
-.contact-lead { margin-top: 4px; font-size: clamp(20px, 2.2vw, 28px); font-weight: 500; color: var(--text); line-height: 1.6; color: var(--text-2); max-width: 52ch; }
-.contact-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.footer { position: relative; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 18vh; padding-top: 28px; padding-bottom: 32px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+/* ═════════════ 5. Contact panel ═════════════ */
+.contact-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; pointer-events: none; }
+.contact-modal.is-open { pointer-events: auto; }
+.contact-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transition: opacity 0.35s; }
+.contact-modal.is-open .contact-backdrop { opacity: 1; }
+.contact-panel {
+  position: relative; width: min(640px, 100%); max-height: calc(100vh - 40px); overflow-y: auto;
+  padding: clamp(26px, 4vw, 40px); border-radius: 28px;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(47, 111, 237, 0.22), transparent 60%), linear-gradient(160deg, #10151f, #0a0d14);
+  border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9);
+  opacity: 0; transform: translateY(24px) scale(0.97); transition: opacity 0.35s, transform 0.45s var(--ease);
+}
+.contact-modal.is-open .contact-panel { opacity: 1; transform: none; }
+.contact-close { position: absolute; top: 16px; right: 16px; width: 40px; min-height: 40px; height: 40px; }
+.contact-lead { margin-top: 4px; padding-right: 36px; font-size: clamp(19px, 2vw, 24px); font-weight: 500; line-height: 1.5; color: var(--text); }
+.contact-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 
 /* ═════════════ Responsive ═════════════ */
 @media (max-width: 899px) {
@@ -278,6 +287,8 @@ body {
 @media (max-width: 560px) {
   .nav-name { display: none; }
   .hero-ctas .btn, .contact-buttons .btn { flex: 1 1 auto; }
+  .contact-modal { place-items: end center; padding: 0; }
+  .contact-panel { width: 100%; max-height: 92vh; border-radius: 28px 28px 0 0; transform: translateY(100%); padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
   .ss-inner, .ss--journey .ss-inner { padding: 20px 20px 22px; }
   .sc-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .sc-numbers .stat-num { font-size: 32px; }
@@ -301,7 +312,7 @@ body {
 @media print {
   @page { size: A4; margin: 0; }
   html, body { background: #fff; height: auto !important; min-height: 0 !important; overflow: visible !important; }
-  .screen { display: none !important; }
+  .screen, .contact-modal { display: none !important; }
 
   .print-cv {
     display: grid;

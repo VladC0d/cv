@@ -7,7 +7,6 @@ const LINKS = [
   ['story', 'Story'],
   ['journey', 'Journey'],
   ['skills', 'Skills'],
-  ['contact', 'Contact'],
 ];
 
 const jump = (id) => (e) => {
@@ -15,7 +14,7 @@ const jump = (id) => (e) => {
   scrollToId(id);
 };
 
-export const Nav = () => {
+export const Nav = ({ onContact }) => {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -39,13 +38,13 @@ export const Nav = () => {
         <a className="btn btn--ghost btn--sm" href={CV_PDF.href} download={CV_PDF.download}>
           <Download size={15} /> PDF
         </a>
-        <a href="#contact" className="btn btn--solid btn--sm" onClick={jump('contact')}>Contact</a>
+        <button type="button" className="btn btn--solid btn--sm" onClick={onContact} aria-haspopup="dialog">Contact</button>
       </div>
     </header>
   );
 };
 
-export const Hero = () => (
+export const Hero = ({ onContact }) => (
   <section className="hero" id="top">
     <div className="hero-bg" aria-hidden="true">
       <span className="hero-glow" />
@@ -65,9 +64,9 @@ export const Hero = () => (
         <p className="hero-role hero-fade">{CV.title} · {CV.subtitle}</p>
         <p className="hero-lead hero-fade">{CV.heroLead}</p>
         <div className="hero-ctas">
-          <a href="#contact" className="btn btn--solid hero-fade" onClick={jump('contact')}>
+          <button type="button" className="btn btn--solid hero-fade" onClick={onContact} aria-haspopup="dialog">
             <Mail size={17} /> Get in touch
-          </a>
+          </button>
           <a className="btn btn--ghost hero-fade" href={CV_PDF.href} download={CV_PDF.download}>
             <Download size={17} /> Download CV (PDF)
           </a>
