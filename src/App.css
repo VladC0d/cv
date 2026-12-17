@@ -228,6 +228,8 @@ body {
 .scene-details li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.55; color: var(--text-2); }
 .scene-details li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 8px; height: 8px; border-radius: 2px; background: var(--blue); transform: rotate(45deg); }
 
+.entry + .entry { margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
+
 /* pinned mode (desktop): scenes stack and wipe in */
 .journey.is-pinned { padding: 0; }
 .journey.is-pinned .journey-pin { height: 100vh; display: flex; flex-direction: column; padding-top: 104px; }
@@ -236,6 +238,8 @@ body {
 .journey.is-pinned .scene { position: absolute; top: 0; bottom: 36px; left: var(--gutter); right: var(--gutter); }
 .journey.is-pinned .scene-media { height: 100%; }
 .journey.is-pinned .scene-img { aspect-ratio: auto; height: 100%; }
+.journey.is-pinned .scene-copy { position: relative; align-self: stretch; }
+.journey.is-pinned .entry { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 0; border: 0; }
 .journey.is-pinned .scene-summary { font-size: 16px; }
 .journey.is-pinned .scene-details { margin: 14px 0 16px; gap: 7px; }
 .journey.is-pinned .scene-details li { font-size: 14.5px; }

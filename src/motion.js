@@ -66,7 +66,9 @@ function journeyPinned() {
   const root = document.querySelector('.journey');
   const scenes = gsap.utils.toArray('.scene');
   const segs = gsap.utils.toArray('.journey-progress b');
-  const N = scenes.length;
+  // one scroll unit per entry; a year with two entries stays on screen for two units
+  const counts = scenes.map((s) => s.querySelectorAll('.entry').length);
+  const N = counts.reduce((a, b) => a + b, 0);
   root.classList.add('is-pinned');
 
   const tl = gsap.timeline({
@@ -77,37 +79,53 @@ function journeyPinned() {
     },
   });
 
+  const parts = (entry) => entry.querySelectorAll('.scene-kind, .scene-title, .scene-org-line, .scene-summary, .tags, .text-link');
+  const revealItems = (entry, t) => entry.querySelectorAll('.scene-details li').forEach((li, k) => {
+    tl.fromTo(li, { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.1, ease: 'power2.out' }, t + 0.12 + k * 0.1);
+  });
+
+  let t = 0;
   scenes.forEach((scene, i) => {
     const img = scene.querySelector('.scene-img');
-    const copy = scene.querySelectorAll('.scene-kind, .scene-title, .scene-org-line, .scene-summary, .tags, .text-link');
-    const items = scene.querySelectorAll('.scene-details li');
+    const entries = scene.querySelectorAll('.entry');
 
     if (i === 0) {
-      tl.fromTo(img, { scale: 1.08 }, { scale: 1, duration: 1, ease: 'none' }, 0);
+      tl.fromTo(img, { scale: 1.08 }, { scale: 1, duration: counts[0], ease: 'none' }, 0);
     } else {
       const prev = scenes[i - 1];
-      tl.fromTo(scene, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.35 }, i)
-        .fromTo(img, { scale: 1.25 }, { scale: 1, duration: 0.35 }, i)
-        .to(prev.querySelector('.scene-img'), { scale: 0.92, duration: 0.35 }, i)
-        .to(prev.querySelector('.scene-copy'), { opacity: 0, y: -24, duration: 0.25 }, i)
-        .fromTo(copy, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.03, ease: 'power2.out' }, i + 0.12);
+      tl.fromTo(scene, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.35 }, t)
+        .fromTo(img, { scale: 1.25 }, { scale: 1, duration: 0.35 }, t)
+        .to(prev.querySelector('.scene-img'), { scale: 0.92, duration: 0.35 }, t)
+        .to(prev.querySelector('.scene-copy'), { opacity: 0, y: -24, duration: 0.25 }, t)
+        .fromTo(parts(entries[0]), { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.03, ease: 'power2.out' }, t + 0.12);
     }
-    items.forEach((li, k) => {
-      tl.fromTo(li, { opacity: 0, x: -32 }, { opacity: 1, x: 0, duration: 0.1, ease: 'power2.out' }, i + 0.12 + k * 0.1);
-    });
-    tl.fromTo(segs[i], { scaleX: 0 }, { scaleX: 1, duration: 1, ease: 'none' }, i);
+    revealItems(entries[0], t);
+
+    // further entries of the same year swap in while the year card stays
+    for (let j = 1; j < entries.length; j += 1) {
+      const at = t + j;
+      tl.to(entries[j - 1], { opacity: 0, y: -24, duration: 0.25 }, at)
+        .fromTo(entries[j], { opacity: 0 }, { opacity: 1, duration: 0.01 }, at)
+        .fromTo(parts(entries[j]), { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.03, ease: 'power2.out' }, at + 0.12);
+      revealItems(entries[j], at);
+    }
+
+    tl.fromTo(segs[i], { scaleX: 0 }, { scaleX: 1, duration: counts[i], ease: 'none' }, t);
+    t += counts[i];
   });
-  tl.set({}, {}, N); // pad: scene i is fully visible during [i, i + 1)
+  tl.set({}, {}, N); // pad so the timeline is exactly N units long
 
   return () => root.classList.remove('is-pinned');
 }
 
 function journeyStacked() {
   gsap.utils.toArray('.scene').forEach((scene) => {
-    const st = { trigger: scene, start: 'top 75%' };
-    gsap.fromTo(scene.querySelector('.scene-img'), { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: st });
-    gsap.fromTo(scene.querySelectorAll('.scene-copy > *:not(.scene-details)'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: 0.06, ease: 'expo.out', scrollTrigger: st });
-    gsap.fromTo(scene.querySelectorAll('.scene-details li'), { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: st });
+    gsap.fromTo(scene.querySelector('.scene-img'), { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: scene, start: 'top 75%' } });
+  });
+  gsap.utils.toArray('.entry').forEach((entry) => {
+    const st = { trigger: entry, start: 'top 80%' };
+    gsap.fromTo(entry.querySelectorAll(':scope > *:not(.scene-details)'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, stagger: 0.06, ease: 'expo.out', scrollTrigger: st });
+    gsap.fromTo(entry.querySelectorAll('.scene-details li'), { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: st });
   });
 }
 
