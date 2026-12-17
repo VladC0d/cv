@@ -61,7 +61,7 @@ export const Numbers = () => (
     <div className="wrap numbers-grid">
       <div className="numbers-head">
         <p className="eyebrow">Skills</p>
-        <h2 className="h2 h2--sm">What I bring <span className="soft">to the table.</span></h2>
+        <h2 className="h2 h2--sm">My toolkit, <span className="soft">tech and people skills.</span></h2>
       </div>
       <SmartStack items={CARDS} label="Skills and numbers" className="ss--skills" />
     </div>
