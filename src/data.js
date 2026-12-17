@@ -137,9 +137,13 @@ const CV = {
       org: 'OSF Digital — OSF Academy',
       years: 'Jun 2026',
       year: '2026',
-      summary: 'Salesforce Administrator program completed at OSF Academy, the training academy of OSF Digital.',
-      details: [],
-      tags: ['Salesforce', 'CRM'],
+      summary: 'Salesforce Administrator program at OSF Academy, five weeks of online training run by OSF Digital.',
+      details: [
+        'Worked through the Data and User Management module, setting up users, roles, profiles and permission sets, and importing and cleaning data so every team sees exactly the records it needs.',
+        'Customized and automated the platform with custom objects, fields, page layouts and Flows, applying admin best practices to real business scenarios.',
+        'Built reports and dashboards that turn CRM data into clear insights, and completed a dedicated soft skills week, with support from Academy mentors.',
+      ],
+      tags: ['Salesforce', 'CRM', 'Users & permissions', 'Flows', 'Reports & dashboards'],
     },
   ],
 
