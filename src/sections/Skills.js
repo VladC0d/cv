@@ -2,46 +2,31 @@ import CV from '../data';
 
 export const Numbers = () => (
   <section className="numbers" id="skills">
-    <div className="wrap">
+    <div className="wrap numbers-inner">
       <div className="numbers-head">
         <p className="eyebrow">Skills &amp; numbers</p>
-        <h2 className="h2">What is under <span className="soft">the hood.</span></h2>
+        <h2 className="h2 h2--sm">What is under <span className="soft">the hood.</span></h2>
       </div>
-      <span className="draw-line" aria-hidden="true" />
 
-      <ul className="stats">
+      <ul className="list list--numbers">
         {CV.numbers.map((n) => (
-          <li key={n.label} className="stat">
-            <span className="stat-num" data-value={n.value}>{n.value}</span>
-            <span className="stat-label">{n.label}</span>
+          <li key={n.label}>
+            <b className="stat-num" data-value={n.value}>{n.value}</b>
+            <span>{n.label}</span>
           </li>
         ))}
       </ul>
 
-      <dl className="rows">
+      <h3 className="list-title">Skills</h3>
+      <ul className="list">
         {CV.skills.map((g) => (
-          <div key={g.group} className="row">
-            <dt>{g.group}</dt>
-            <dd>{g.items.join(' · ')}</dd>
-          </div>
+          <li key={g.group}><b>{g.group}</b><span>{g.items.join(' · ')}</span></li>
         ))}
         {CV.languages.map((l) => (
-          <div key={l.name} className="row">
-            <dt>{l.name}</dt>
-            <dd>{l.level}</dd>
-          </div>
+          <li key={l.name}><b>{l.name}</b><span>{l.level}</span></li>
         ))}
-      </dl>
-
-      <h3 className="rows-title">Outside work</h3>
-      <dl className="rows">
-        {CV.interests.map((it) => (
-          <div key={it.name} className="row">
-            <dt>{it.name}</dt>
-            <dd>{it.text}</dd>
-          </div>
-        ))}
-      </dl>
+        <li><b>Outside work</b><span>{CV.interests.map((i) => i.name).join(' · ')}</span></li>
+      </ul>
     </div>
   </section>
 );

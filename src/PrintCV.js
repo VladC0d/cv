@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
 import CV from './data';
-import { GithubIcon, LinkedinIcon } from './icons';
+import { GithubIcon } from './icons';
 
 // One-page A4 layout, shown only when printing / saving as PDF.
 const jobs = CV.journey.filter((j) => j.kind === 'Work' || j.kind === 'Internship').reverse();
@@ -21,7 +21,6 @@ const PrintCV = () => {
           <p className="p-contact"><Mail size={11} /> {c.email}</p>
           <p className="p-contact"><Phone size={11} /> {c.phone}</p>
           <p className="p-contact"><MapPin size={11} /> {c.location}</p>
-          <p className="p-contact"><LinkedinIcon size={11} /> {c.linkedin}</p>
           <p className="p-contact"><GithubIcon size={11} /> {c.github}</p>
         </div>
 

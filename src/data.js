@@ -3,7 +3,7 @@
 // `summary` and `details` are the longer texts shown on the website.
 
 const CV = {
-  name: { first: 'Vlad-Ioan', last: 'Codreanu' },
+  name: { first: 'Vlad', last: 'Codreanu' },
   initials: 'VC',
   title: 'ICT Engineer',
   subtitle: 'Front-end (React) · Customer service · Salesforce Administrator',
@@ -17,7 +17,7 @@ const CV = {
   contact: {
     phone: '+40 735 722 314',
     phoneHref: 'tel:+40735722314',
-    whatsapp: 'https://wa.me/40735722314',
+    whatsapp: 'chhod', // WhatsApp username
     email: 'codreanu.vladd@gmail.com',
     location: 'Iași, Romania',
     linkedin: 'linkedin.com/in/codreanu-vlad-961126217',

@@ -1,13 +1,12 @@
-import { render, screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { render, screen } from '@testing-library/react';
 import App from './App';
 import CV from './data';
 
 test('renders a single landing page without a hamburger menu', () => {
   render(<App />);
-  expect(screen.getByRole('heading', { level: 1, name: /Vlad-Ioan/ })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: /Vlad/ })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: /open menu/i })).not.toBeInTheDocument();
-  ['Journey', 'Skills & numbers', 'Highlights'].forEach((t) =>
+  ['Journey', 'Skills & numbers'].forEach((t) =>
     expect(screen.getAllByText(t).length).toBeGreaterThan(0));
 });
 
@@ -30,13 +29,17 @@ test('content follows the Europass CV', () => {
     expect(screen.getAllByText(new RegExp(t)).length).toBeGreaterThan(0));
 });
 
-test('highlights tabs switch and the lightbox opens and closes', async () => {
+test('contact shows email, WhatsApp username and GitHub only', () => {
   render(<App />);
-  const tabs = screen.getByRole('tablist', { name: 'Highlights' });
-  await userEvent.click(within(tabs).getByRole('tab', { name: 'Degree' }));
-  expect(within(tabs).getByRole('tab', { name: 'Degree' })).toHaveAttribute('aria-selected', 'true');
-  await userEvent.click(screen.getByRole('button', { name: 'View larger' }));
-  expect(screen.getByRole('dialog')).toBeInTheDocument();
-  await userEvent.keyboard('{Escape}');
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  expect(screen.queryByText('the next role?')).not.toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: /735/ })).not.toBeInTheDocument();
+  expect(screen.getByText(/WhatsApp: chhod/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /GitHub/ })).toBeInTheDocument();
+});
+
+test('name is shown as Vlad Codreanu and the highlights gallery is gone', () => {
+  render(<App />);
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('VladCodreanu');
+  expect(screen.queryByRole('tablist', { name: 'Highlights' })).not.toBeInTheDocument();
 });

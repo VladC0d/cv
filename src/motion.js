@@ -55,6 +55,10 @@ function story() {
     opacity: 1, stagger: 0.08, ease: 'none',
     scrollTrigger: { trigger: '.story-text', start: 'top 80%', end: 'bottom 45%', scrub: true },
   });
+  gsap.fromTo('.story-photo', { clipPath: 'inset(12% 10% round 20px)', scale: 1.08 }, {
+    clipPath: 'inset(0% 0% round 20px)', scale: 1, ease: 'none',
+    scrollTrigger: { trigger: '.story-photo', start: 'top 95%', end: 'top 40%', scrub: true },
+  });
   gsap.fromTo('.story-meta li', { opacity: 0, y: 30 }, {
     opacity: 1, y: 0, duration: 1.2, stagger: 0.12, ease: 'expo.out',
     scrollTrigger: { trigger: '.story-meta', start: 'top 85%' },
@@ -138,18 +142,10 @@ function numbers() {
     opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out',
     scrollTrigger: { trigger: '.numbers', start: 'top 80%' },
   });
-  gsap.fromTo('.draw-line', { scaleX: 0 }, {
-    scaleX: 1, ease: 'none',
-    scrollTrigger: { trigger: '.draw-line', start: 'top 92%', end: 'top 45%', scrub: true },
-  });
-  gsap.fromTo('.stat', { opacity: 0, y: 40 }, {
-    opacity: 1, y: 0, duration: 1.2, stagger: 0.06, ease: 'expo.out',
-    scrollTrigger: { trigger: '.stats', start: 'top 85%' },
-  });
-  gsap.utils.toArray('.row').forEach((row) => {
-    gsap.fromTo(row, { opacity: 0, y: 24 }, {
-      opacity: 1, y: 0, duration: 1, ease: 'expo.out',
-      scrollTrigger: { trigger: row, start: 'top 92%' },
+  gsap.utils.toArray('.list li, .list-title').forEach((li) => {
+    gsap.fromTo(li, { opacity: 0, y: 16 }, {
+      opacity: 1, y: 0, duration: 0.9, ease: 'expo.out',
+      scrollTrigger: { trigger: li, start: 'top 94%' },
     });
   });
   gsap.utils.toArray('.stat-num').forEach((el) => {
@@ -157,7 +153,7 @@ function numbers() {
     const count = gsap.fromTo(el, { innerText: 0 }, {
       innerText: value, duration: 1.6, ease: 'power3.out', snap: { innerText: 1 }, paused: true,
     });
-    ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => count.play() });
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => count.play() });
   });
 }
 
@@ -204,22 +200,9 @@ function strengths({ pin }) {
   };
 }
 
-/* ───────────────────────── 6. Highlights ───────────────────────── */
-function highlights() {
-  gsap.fromTo('.hl-head > *', { opacity: 0, y: 50 }, {
-    opacity: 1, y: 0, duration: 1.3, stagger: 0.12, ease: 'expo.out',
-    scrollTrigger: { trigger: '.highlights', start: 'top 80%' },
-  });
-  gsap.fromTo('.hl-stage', { clipPath: 'inset(12% 8% round 24px)' }, {
-    clipPath: 'inset(0% 0% round 24px)', ease: 'none',
-    scrollTrigger: { trigger: '.hl-stage', start: 'top 95%', end: 'top 35%', scrub: true },
-  });
-}
-
-/* ───────────────────────── 7. Contact ───────────────────────── */
+/* ───────────────────────── 6. Contact ───────────────────────── */
 function contact() {
   const st = { trigger: '.contact', start: 'top 70%' };
-  gsap.fromTo('.contact-line', { yPercent: 110 }, { yPercent: 0, duration: 1.4, stagger: 0.1, ease: 'expo.out', scrollTrigger: st });
   gsap.fromTo('.contact-fade', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, ease: 'expo.out', scrollTrigger: st });
   gsap.fromTo('.contact-glow', { yPercent: -15 }, {
     yPercent: 15, ease: 'none',
@@ -255,7 +238,6 @@ export function setupMotion(scope) {
         desktop && tall ? journeyPinned() : journeyStacked(),
         numbers(),
         strengths({ pin: desktop && tall }),
-        highlights(),
         contact(),
       ];
 
