@@ -155,16 +155,16 @@ const CV = {
   // Full skill set on the website: the CV skills plus closely related ones.
   skills: [
     {
-      group: 'Front-end', icon: 'code',
-      items: ['React', 'JavaScript', 'HTML', 'CSS', 'JSX', 'Responsive design', 'Git & GitHub', 'npm', 'VS Code', 'Chrome DevTools', 'Debugging & bug fixing'],
-    },
-    {
       group: 'AI tools', icon: 'ai',
       items: ['Claude', 'Claude Code', 'ChatGPT (GPT)', 'Codex', 'Gemini', 'DeepSeek', 'Qwen', 'Ollama (local models)'],
     },
     {
       group: 'CRM & Salesforce', icon: 'cloud',
       items: ['Salesforce Administration', 'Users & permissions', 'Reports & dashboards', 'Data import & cleanup', 'Objects & fields', 'CRM workflows'],
+    },
+    {
+      group: 'Front-end', icon: 'code',
+      items: ['React', 'JavaScript', 'HTML', 'CSS', 'JSX', 'Responsive design', 'Git & GitHub', 'npm', 'VS Code', 'Chrome DevTools', 'Debugging & bug fixing'],
     },
     {
       group: 'Office & productivity', icon: 'file',
