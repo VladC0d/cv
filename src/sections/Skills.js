@@ -1,4 +1,4 @@
-import { Car, Cloud, Code2, FileText, Handshake, HardDrive, Hash, Heart, Languages, Monitor, Network, Share2, Smartphone, Sparkles, Users } from 'lucide-react';
+import { Car, Cloud, Code2, FileText, Handshake, HardDrive, Heart, Languages, Monitor, Network, Share2, Smartphone, Sparkles, Users } from 'lucide-react';
 import CV from '../data';
 import SmartStack from '../SmartStack';
 
@@ -12,18 +12,6 @@ const Card = ({ icon: Icon, title, children }) => (
 );
 
 const CARDS = [
-  {
-    id: 'numbers',
-    content: (
-      <Card icon={Hash} title="In numbers">
-        <ul className="sc-numbers">
-          {CV.numbers.map((n) => (
-            <li key={n.label}><b>{n.prefix}<span className="stat-num" data-value={n.value}>{n.value}</span></b><span>{n.label}</span></li>
-          ))}
-        </ul>
-      </Card>
-    ),
-  },
   ...CV.skills.map((g) => ({
     id: g.group,
     content: (
@@ -63,7 +51,14 @@ export const Numbers = () => (
         <p className="eyebrow">Skills</p>
         <h2 className="h2 h2--sm">Toolkit</h2>
       </div>
-      <SmartStack items={CARDS} label="Skills and numbers" className="ss--skills" />
+      <div className="numbers-side">
+        <ul className="num-line">
+          {CV.numbers.map((n) => (
+            <li key={n.label}><b>{n.prefix}<span className="stat-num" data-value={n.value}>{n.value}</span></b><span>{n.label}</span></li>
+          ))}
+        </ul>
+        <SmartStack items={CARDS} label="Skills" className="ss--skills" />
+      </div>
     </div>
   </section>
 );
