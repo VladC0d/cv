@@ -60,10 +60,10 @@ const PrintCV = () => {
 
       <div className="p-main">
         <h1 className="p-name">{CV.name.first} <strong>{CV.name.last}</strong></h1>
-        <p className="p-sub">{CV.subtitle}</p>
+        <p className="p-sub">{CV.role}</p>
 
         <h2 className="p-h">Profile</h2>
-        <p className="p-text">{CV.summary}</p>
+        <p className="p-text">{CV.statement.join(' ')}</p>
 
         <h2 className="p-h">Work Experience</h2>
         {jobs.map((job) => (

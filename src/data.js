@@ -162,62 +162,41 @@ const CV = {
 
   // Short skill list for the one-page print layout (Ctrl+P).
   skillsPrint: [
-    { group: 'Office & tools', items: ['Microsoft Office', 'SAGA C (accounting software)', 'Social media'] },
-    { group: 'Systems', items: ['Installing and operating Windows XP, 7, 8 and 10', 'MS Office setup'] },
-    { group: 'From experience', items: ['React', 'Customer service', 'Negotiation', 'Teamwork'] },
+    { group: 'Front-end', items: ['React', 'JavaScript', 'HTML', 'CSS', 'Git & GitHub', 'Responsive design'] },
+    { group: 'CRM', items: ['Salesforce Administration', 'Reports & dashboards', 'Users & permissions'] },
+    { group: 'Customer & sales', items: ['Customer service', 'Needs analysis', 'Negotiation', 'Complaint handling'] },
+    { group: 'AI tools', items: ['Claude', 'Claude Code', 'ChatGPT', 'Codex', 'Gemini', 'Ollama'] },
+    { group: 'Home lab', items: ['Linux & Termux', 'Shell scripting', 'Tailscale', 'Self-hosted NAS'] },
+    { group: 'Office & IT', items: ['Microsoft Office', 'Google Workspace', 'SAGA C', 'Windows setup'] },
     { group: 'Driving licence', items: ['Category B'] },
   ],
 
   // Full skill set on the website: the CV skills plus closely related ones.
   skills: [
     {
-      group: 'AI tools', icon: 'ai',
-      items: ['Claude', 'Claude Code', 'ChatGPT (GPT)', 'Codex', 'Gemini', 'DeepSeek', 'Qwen', 'Ollama (local models)'],
+      group: 'Front-end', icon: 'code',
+      items: ['React', 'JavaScript', 'HTML', 'CSS', 'Responsive design', 'Git & GitHub', 'npm', 'VS Code', 'Chrome DevTools', 'Debugging & bug fixing'],
     },
     {
       group: 'CRM & Salesforce', icon: 'cloud',
-      items: ['Salesforce Administration', 'Users & permissions', 'Reports & dashboards', 'Data import & cleanup', 'Objects & fields', 'CRM workflows'],
-    },
-    {
-      group: 'Front-end', icon: 'code',
-      items: ['React', 'JavaScript', 'HTML', 'CSS', 'JSX', 'Responsive design', 'Git & GitHub', 'npm', 'VS Code', 'Chrome DevTools', 'Debugging & bug fixing'],
-    },
-    {
-      group: 'Office & productivity', icon: 'file',
-      items: ['Microsoft Word', 'Excel', 'PowerPoint', 'Outlook', 'Microsoft Teams', 'Google Docs & Sheets', 'SAGA C (accounting software)', 'Data entry', 'Invoicing'],
-    },
-    {
-      group: 'IT & systems', icon: 'monitor',
-      items: ['Windows XP, 7, 8, 10 & 11', 'OS installation & updates', 'Drivers & software setup', 'MS Office installation', 'Basic hardware troubleshooting', 'Printers & peripherals', 'Home network & Wi-Fi setup'],
-    },
-    // From the self-hosted NAS project (Obsidian: 10 Projects / Personal NAS on Android).
-    {
-      group: 'Home lab & NAS', icon: 'drive',
-      items: ['Self-hosted NAS on Android', 'Linux & Termux', 'Shell scripting (sh/Bash)', 'Magisk root & boot scripts', 'NTFS mounting (ntfs-3g)', 'SELinux troubleshooting', 'Dufs file server', 'Custom web UI (HTML, CSS, JS)', 'Read-only data protection', 'Safe eject & auto-remount'],
-    },
-    {
-      group: 'Networking & remote access', icon: 'network',
-      items: ['Tailscale VPN', 'AdGuard Home (DNS over HTTPS)', 'Router admin (TP-Link)', 'Firmware updates', 'DHCP reservation & static IP', 'Wi-Fi channel planning (2.4 / 5 GHz)', 'LAN speed testing'],
-    },
-    {
-      group: 'Android & device tools', icon: 'phone',
-      items: ['ADB (USB & Wi-Fi)', 'scrcpy remote control', 'Android debloating', 'PowerShell', 'libimobiledevice (iPhone diagnostics)', 'Hardware fault diagnosis'],
+      items: ['Salesforce Administration', 'Users & permissions', 'Reports & dashboards', 'Data import & cleanup', 'Objects & fields'],
     },
     {
       group: 'Customer & sales', icon: 'handshake',
-      items: ['Customer service', 'Client needs analysis', 'Insurance advice', 'Negotiation', 'Relationship building', 'Complaint handling', 'Conflict de-escalation', 'Explaining products simply'],
+      items: ['Customer service', 'Client needs analysis', 'Insurance advice', 'Negotiation', 'Relationship building', 'Complaint handling', 'Multilingual communication', 'Teamwork'],
     },
     {
-      group: 'Communication & teamwork', icon: 'users',
-      items: ['Teamwork', 'Cross-functional collaboration', 'Multilingual communication', 'Clear communication', 'Adaptability', 'Time management', 'Problem solving', 'Reliability'],
+      group: 'AI tools', icon: 'ai',
+      items: ['Claude', 'Claude Code', 'ChatGPT (GPT)', 'Codex', 'Gemini', 'DeepSeek', 'Qwen', 'Ollama (local models)'],
+    },
+    // From the self-hosted NAS project (Obsidian: 10 Projects / Personal NAS on Android).
+    {
+      group: 'Home lab & networking', icon: 'drive',
+      items: ['Linux & Termux', 'Shell scripting', 'Self-hosted file server (Dufs)', 'Tailscale VPN', 'AdGuard Home (DNS)', 'Router & DHCP setup', 'ADB & scrcpy'],
     },
     {
-      group: 'Digital & social', icon: 'share',
-      items: ['Social media', 'Facebook & Instagram', 'Content posting', 'Online research', 'Zoom & Google Meet'],
-    },
-    {
-      group: 'On the road', icon: 'car',
-      items: ['Driving licence B', 'Bolt & Uber driver apps', 'GPS navigation (Waze, Google Maps)', 'Route planning', 'Passenger safety'],
+      group: 'Office & IT', icon: 'file',
+      items: ['Word', 'Excel', 'PowerPoint', 'Outlook', 'Microsoft Teams', 'Google Docs & Sheets', 'SAGA C (accounting)', 'Windows 7–11 setup', 'Hardware troubleshooting'],
     },
   ],
   languages: [

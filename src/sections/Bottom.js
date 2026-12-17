@@ -72,7 +72,7 @@ export const ContactDialog = ({ open, onClose }) => {
           <p className="copy-failed" role="alert">Couldn't copy automatically. The address is selected, so you can copy it yourself.</p>
         )}
         <ul className="contact-links">
-          <li><a className="btn btn--ghost" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> WhatsApp: {c.whatsapp}<span className="sr-only"> (opens in a new tab)</span></a></li>
+          <li><a className="btn btn--ghost" href={`https://wa.me/${c.whatsapp}`} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> WhatsApp<span className="sr-only"> (opens in a new tab)</span></a></li>
           <li><a className="btn btn--ghost" href={`https://${c.github}`} target="_blank" rel="noopener noreferrer"><GithubIcon size={17} /> GitHub<span className="sr-only"> (opens in a new tab)</span></a></li>
           <li><a className="btn btn--ghost" href={CV_PDF.href} download={CV_PDF.download}><Download size={17} aria-hidden="true" /> Download CV</a></li>
         </ul>

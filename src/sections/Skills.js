@@ -1,8 +1,8 @@
-import { Car, Cloud, Code2, FileText, Handshake, HardDrive, Heart, Languages, Monitor, Network, Share2, Smartphone, Sparkles, Users } from 'lucide-react';
+import { Cloud, Code2, FileText, Handshake, HardDrive, Heart, Languages, Sparkles } from 'lucide-react';
 import CV from '../data';
 import SmartStack from '../SmartStack';
 
-const ICONS = { ai: Sparkles, code: Code2, cloud: Cloud, file: FileText, monitor: Monitor, drive: HardDrive, network: Network, phone: Smartphone, handshake: Handshake, users: Users, share: Share2, car: Car };
+const ICONS = { ai: Sparkles, code: Code2, cloud: Cloud, file: FileText, drive: HardDrive, handshake: Handshake };
 
 const Card = ({ icon: Icon, title, children }) => (
   <>

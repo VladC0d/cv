@@ -38,7 +38,7 @@ test('contact panel opens from the Contact and Get in touch buttons', async () =
   await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
   expect(dialog.closest('.contact-modal')).toHaveClass('is-open');
   expect(within(dialog).queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
-  expect(within(dialog).getByRole('link', { name: /WhatsApp: chhod/ })).toHaveAttribute('href', 'https://wa.me/chhod');
+  expect(within(dialog).getByRole('link', { name: /^WhatsApp/ })).toHaveAttribute('href', 'https://wa.me/chhod');
   expect(within(dialog).getByRole('link', { name: /GitHub/ })).toBeInTheDocument();
   await userEvent.keyboard('{Escape}');
   expect(dialog.closest('.contact-modal')).not.toHaveClass('is-open');
@@ -54,13 +54,13 @@ test('name is shown as Vlad Codreanu and the highlights gallery is gone', () => 
 
 test('skills stack moves card by card and loops like a smart stack', async () => {
   render(<App />);
-  const deck = screen.getByRole('region', { name: /Skills, card 1 of 14/ });
+  const deck = screen.getByRole('region', { name: /Skills, card 1 of 8/ });
   const stack = deck.closest('.smart-stack');
   await userEvent.click(within(stack).getByRole('button', { name: 'Next card' }));
-  expect(deck).toHaveAccessibleName(/card 2 of 14/);
+  expect(deck).toHaveAccessibleName(/card 2 of 8/);
   deck.focus();
   await userEvent.keyboard('{ArrowLeft}{ArrowLeft}');
-  expect(deck).toHaveAccessibleName(/card 14 of 14/);
+  expect(deck).toHaveAccessibleName(/card 8 of 8/);
 });
 
 test('journey is a stack with each year listed once', async () => {
@@ -116,12 +116,12 @@ test('statement from the CV, no public certificate link, new contact line', () =
   expect(document.querySelector('.story-text').textContent).toMatch(/ICT engineer and front-end developer/);
 });
 
-test('skills stack lists the expanded skill groups', () => {
+test('skills stack is trimmed and starts with the target role', () => {
   render(<App />);
-  const stack = within(document.querySelector('.ss--skills'));
-  ['Front-end', 'AI tools', 'CRM & Salesforce', 'Office & productivity', 'IT & systems', 'Home lab & NAS', 'Networking & remote access', 'Android & device tools', 'Customer & sales', 'Communication & teamwork', 'Digital & social', 'On the road']
-    .forEach((g) => expect(stack.getByText(g)).toBeInTheDocument());
-  ['Excel', 'Windows XP, 7, 8, 10 & 11', 'Git & GitHub', 'Tailscale VPN', 'Dufs file server', 'ADB (USB & Wi-Fi)', 'Claude Code', 'Ollama (local models)'].forEach((s) => expect(stack.getByText(s)).toBeInTheDocument());
+  const heads = Array.from(document.querySelectorAll('.ss--skills .ss-head')).map((h) => h.textContent.trim());
+  expect(heads.slice(0, 4)).toEqual(['Front-end', 'CRM & Salesforce', 'Customer & sales', 'AI tools']);
+  expect(heads.length).toBe(8);
+  ['Passenger safety', 'Windows XP, 7, 8, 10 & 11', 'Facebook & Instagram'].forEach((t) => expect(screen.queryByText(t)).not.toBeInTheDocument());
 });
 
 test('numbers line above the stack shows studies, customer service years and satisfied customers only', () => {
