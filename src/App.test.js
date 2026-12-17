@@ -7,7 +7,7 @@ test('renders a single landing page without a hamburger menu', () => {
   render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: /Vlad/ })).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: /open menu/i })).not.toBeInTheDocument();
-  ['Journey', 'Skills & numbers'].forEach((t) =>
+  ['Journey', 'What I bring'].forEach((t) =>
     expect(screen.getAllByText(t).length).toBeGreaterThan(0));
 });
 
@@ -72,9 +72,9 @@ test('journey is a stack with each year listed once', async () => {
   expect(screen.getByRole('region', { name: /Journey, card 3 of 7/ })).toBeInTheDocument();
 });
 
-test('what I bring section and react internship label are gone', () => {
+test('old strengths section and react internship label are gone', () => {
   render(<App />);
-  expect(screen.queryByText('What I bring')).not.toBeInTheDocument();
+  expect(document.querySelector('.strengths, .schematic')).toBeNull();
   expect(screen.queryByText('React (internship)')).not.toBeInTheDocument();
 });
 
