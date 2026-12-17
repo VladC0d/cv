@@ -9,12 +9,16 @@ const LINKS = [
   ['skills', 'Skills'],
 ];
 
+const HOME = `${process.env.PUBLIC_URL}/`;
+export const CONTACT_HREF = `${process.env.PUBLIC_URL}/contact/`;
+
 const jump = (id) => (e) => {
   e.preventDefault();
   scrollToId(id);
 };
 
-export const Nav = ({ onContact }) => {
+export const Nav = ({ page = 'home' }) => {
+  const onHome = page === 'home';
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState(null);
   useEffect(() => {
@@ -39,26 +43,33 @@ export const Nav = ({ onContact }) => {
 
   return (
     <header className={`nav${scrolled ? ' is-scrolled' : ''}`}>
-      <a href="#top" className="nav-brand" onClick={jump('top')}>
+      <a href={onHome ? '#top' : HOME} className="nav-brand" onClick={onHome ? jump('top') : undefined}>
         <span className="mono">{CV.initials}</span>
         <span className="nav-name">{CV.name.first} {CV.name.last}</span>
       </a>
       <nav className="nav-links" aria-label="Page sections">
         {LINKS.map(([id, label]) => (
-          <a key={id} href={`#${id}`} onClick={jump(id)} aria-current={active === id ? 'location' : undefined}>{label}</a>
+          <a
+            key={id}
+            href={onHome ? `#${id}` : `${HOME}#${id}`}
+            onClick={onHome ? jump(id) : undefined}
+            aria-current={onHome && active === id ? 'location' : undefined}
+          >
+            {label}
+          </a>
         ))}
       </nav>
       <div className="nav-actions">
         <a className="btn btn--ghost btn--sm" href={CV_PDF.href} download={CV_PDF.download} aria-label="Download CV">
           <Download size={15} aria-hidden="true" /> CV
         </a>
-        <button type="button" className="btn btn--solid btn--sm" onClick={onContact} aria-haspopup="dialog">Contact</button>
+        <a className="btn btn--solid btn--sm" href={CONTACT_HREF} aria-current={onHome ? undefined : 'page'}>Contact</a>
       </div>
     </header>
   );
 };
 
-export const Hero = ({ onContact }) => (
+export const Hero = () => (
   <section className="hero" id="top">
     <div className="hero-bg" aria-hidden="true">
       <span className="hero-glow" />
@@ -78,9 +89,9 @@ export const Hero = ({ onContact }) => (
         <p className="hero-role hero-fade">{CV.role}</p>
         <p className="hero-lead hero-fade">{CV.heroLead}</p>
         <div className="hero-ctas">
-          <button type="button" className="btn btn--solid hero-fade" onClick={onContact} aria-haspopup="dialog">
+          <a className="btn btn--solid hero-fade" href={CONTACT_HREF}>
             <Mail size={17} aria-hidden="true" /> Contact me
-          </button>
+          </a>
           <a className="btn btn--ghost hero-fade" href={CV_PDF.href} download={CV_PDF.download}>
             <Download size={17} aria-hidden="true" /> Download CV
           </a>

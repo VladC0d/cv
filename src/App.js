@@ -1,38 +1,58 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { setupMotion } from './motion';
+import { useLayoutEffect, useRef } from 'react';
+import { scrollToId, setupMotion } from './motion';
 import { Hero, Nav, Story } from './sections/Top';
 import Journey from './sections/Journey';
 import { Numbers } from './sections/Skills';
-import { ContactDialog } from './sections/Bottom';
+import { ContactPage } from './sections/Contact';
 import PrintCV from './PrintCV';
 import './App.css';
 
-const App = () => {
+// GitHub Pages serves /cv/contact/ from a copy of index.html (see scripts/postbuild.js)
+const isContactPath = () => /\/contact\/?$/.test(window.location.pathname);
+
+const Landing = () => {
   const root = useRef(null);
-  const [contactOpen, setContactOpen] = useState(false);
-  const openContact = useCallback(() => setContactOpen(true), []);
-  const closeContact = useCallback(() => setContactOpen(false), []);
-  useLayoutEffect(() => setupMotion(root.current), []);
+  useLayoutEffect(() => {
+    const cleanup = setupMotion(root.current);
+    // arriving from the contact page with #story, #journey or #skills
+    const id = window.location.hash.slice(1);
+    let raf;
+    if (id && document.getElementById(id)) raf = requestAnimationFrame(() => scrollToId(id));
+    return () => {
+      if (raf) cancelAnimationFrame(raf);
+      cleanup?.();
+    };
+  }, []);
 
   return (
-    <>
-      <div className="screen" ref={root} inert={contactOpen}>
-        <Nav onContact={openContact} />
-        <div id="smooth-wrapper">
-          <div id="smooth-content">
-            <main>
-              <Hero onContact={openContact} />
-              <Story />
-              <Journey />
-              <Numbers />
-            </main>
-          </div>
+    <div className="screen" ref={root}>
+      <Nav />
+      <div id="smooth-wrapper">
+        <div id="smooth-content">
+          <main>
+            <Hero />
+            <Story />
+            <Journey />
+            <Numbers />
+          </main>
         </div>
       </div>
-      <ContactDialog open={contactOpen} onClose={closeContact} />
-      <PrintCV />
-    </>
+    </div>
   );
 };
+
+const App = () => (
+  <>
+    {isContactPath() ? (
+      <div className="screen screen--contact">
+        <Nav page="contact" />
+        <ContactPage />
+      </div>
+    ) : (
+      <Landing />
+    )}
+    <PrintCV />
+  </>
+);
 
 export default App;

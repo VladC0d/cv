@@ -1,31 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Download, FileText, Mail, MessageCircle, X } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, ArrowUpRight, Check, Copy, Download, FileText, Mail, MessageCircle } from 'lucide-react';
 import CV from '../data';
 import { GithubIcon } from '../icons';
 import { CV_PDF } from '../motion';
 
-/* ───────── Contact panel: opened from the Contact and Get in touch buttons ───────── */
+/* ───────── Contact page: its own address, /contact/ ───────── */
 
-export const ContactDialog = ({ open, onClose }) => {
+export const ContactPage = () => {
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
-  const closeRef = useRef(null);
   const c = CV.contact;
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const prevFocus = document.activeElement;
-    closeRef.current?.focus();
-    const onKey = (e) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-      prevFocus?.focus?.();
-    };
-  }, [open, onClose]);
+  const home = `${process.env.PUBLIC_URL}/`;
 
   const copy = async () => {
     try {
@@ -43,19 +28,17 @@ export const ContactDialog = ({ open, onClose }) => {
   };
 
   return (
-    <div className={`contact-modal${open ? ' is-open' : ''}`} aria-hidden={!open} inert={!open}>
-      <div className="contact-backdrop" onClick={onClose} />
-      <div className="contact-panel" role="dialog" aria-modal="true" aria-labelledby="contact-title">
-        <span className="cp-grabber" aria-hidden="true" />
+    <main className="contact-page" id="contact-page">
+      <a className="cp-back" href={home}>
+        <ArrowLeft size={16} aria-hidden="true" /> Back to CV
+      </a>
+      <div className="contact-card">
         <header className="cp-head">
           <img className="cp-avatar" src={`${process.env.PUBLIC_URL}/photo.jpg`} alt="" />
           <div className="cp-id">
-            <h2 id="contact-title" className="cp-name">{CV.name.first} {CV.name.last}</h2>
+            <h1 id="contact-title" className="cp-name">{CV.name.first} {CV.name.last}</h1>
             <p className="cp-role">{CV.role}</p>
           </div>
-          <button ref={closeRef} type="button" className="btn btn--ghost btn--icon contact-close" onClick={onClose} aria-label="Close">
-            <X size={18} />
-          </button>
         </header>
 
         <p className="cp-status"><span className="status-dot" /> {CV.status}</p>
@@ -108,6 +91,6 @@ export const ContactDialog = ({ open, onClose }) => {
           </li>
         </ul>
       </div>
-    </div>
+    </main>
   );
 };

@@ -3,6 +3,9 @@ import userEvent from '@testing-library/user-event';
 import App from './App';
 import CV from './data';
 
+const atContact = () => window.history.pushState({}, '', '/contact/');
+afterEach(() => window.history.pushState({}, '', '/'));
+
 test('renders a single landing page without a hamburger menu', () => {
   render(<App />);
   expect(screen.getByRole('heading', { level: 1, name: /Vlad/ })).toBeInTheDocument();
@@ -30,20 +33,28 @@ test('content follows the Europass CV', () => {
     expect(screen.getAllByText(new RegExp(t)).length).toBeGreaterThan(0));
 });
 
-test('contact panel opens from the Contact and Get in touch buttons', async () => {
+test('Contact and Contact me open the separate contact page, not a pop-up', () => {
   render(<App />);
-  expect(document.getElementById('contact')).toBeNull();
-  const dialog = screen.getByRole('dialog', { hidden: true });
-  expect(dialog.closest('.contact-modal')).not.toHaveClass('is-open');
-  await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
-  expect(dialog.closest('.contact-modal')).toHaveClass('is-open');
-  expect(within(dialog).queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
-  expect(within(dialog).getByRole('link', { name: /^WhatsApp/ })).toHaveAttribute('href', 'https://wa.me/chhod');
-  expect(within(dialog).getByRole('link', { name: /GitHub/ })).toBeInTheDocument();
-  await userEvent.keyboard('{Escape}');
-  expect(dialog.closest('.contact-modal')).not.toHaveClass('is-open');
-  await userEvent.click(screen.getByRole('button', { name: /Contact me/ }));
-  expect(dialog.closest('.contact-modal')).toHaveClass('is-open');
+  expect(screen.queryByRole('dialog', { hidden: true })).not.toBeInTheDocument();
+  expect(document.querySelector('.contact-page')).toBeNull();
+  expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/contact/');
+  expect(screen.getByRole('link', { name: /Contact me/ })).toHaveAttribute('href', '/contact/');
+});
+
+test('contact page has email, WhatsApp, GitHub and CV, and links back to the sections', () => {
+  atContact();
+  render(<App />);
+  const page = document.querySelector('.contact-page');
+  expect(page).not.toBeNull();
+  expect(document.getElementById('journey')).toBeNull();
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Vlad Codreanu');
+  expect(within(page).queryByRole('link', { name: /LinkedIn/ })).not.toBeInTheDocument();
+  expect(within(page).getByRole('link', { name: /^WhatsApp/ })).toHaveAttribute('href', 'https://wa.me/chhod');
+  expect(within(page).getByRole('link', { name: /GitHub/ })).toBeInTheDocument();
+  expect(within(page).getByRole('link', { name: /codreanu\.vladd@gmail\.com/ })).toHaveAttribute('href', 'mailto:codreanu.vladd@gmail.com');
+  expect(screen.getByRole('link', { name: /Back to CV/ })).toHaveAttribute('href', '/');
+  expect(screen.getByRole('link', { name: 'Journey' })).toHaveAttribute('href', '/#journey');
+  expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('aria-current', 'page');
 });
 
 test('name is shown as Vlad Codreanu and the highlights gallery is gone', () => {
@@ -105,11 +116,15 @@ test('hero has no 3D sheet', () => {
   expect(container.querySelector('.sheet')).toBeNull();
 });
 
-test('Download CV buttons serve the PDF built from the site', async () => {
+test('Download CV buttons serve the PDF built from the site', () => {
+  const { unmount } = render(<App />);
+  const landing = screen.getAllByRole('link', { name: /Download CV/ });
+  expect(landing.length).toBe(2);
+  unmount();
+  atContact();
   render(<App />);
-  await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
-  const links = screen.getAllByRole('link', { name: /Download CV/ });
-  expect(links.length).toBe(3);
+  const links = [...landing, ...screen.getAllByRole('link', { name: /Download CV/ })];
+  expect(links.length).toBe(4);
   links.forEach((a) => {
     expect(a).toHaveAttribute('href', expect.stringMatching(/Vlad-Codreanu-CV\.pdf$/));
     expect(a).toHaveAttribute('download', 'Vlad-Codreanu-CV.pdf');
@@ -118,8 +133,8 @@ test('Download CV buttons serve the PDF built from the site', async () => {
 
 test('copy email is an icon button that turns into a checkmark', async () => {
   Object.assign(navigator, { clipboard: { writeText: jest.fn().mockResolvedValue() } });
+  atContact();
   render(<App />);
-  await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
   const btn = screen.getByRole('button', { name: 'Copy email' });
   expect(btn).not.toHaveTextContent('Copy email');
   await userEvent.click(btn);
@@ -133,7 +148,7 @@ test('statement from the CV, no public certificate link, new contact line', () =
   expect(screen.queryByText(/View certificate/)).not.toBeInTheDocument();
   expect(document.querySelector('a[href*="certificate.osf.digital"]')).toBeNull();
   expect(screen.queryByText(/Based in Iași, Romania\. Send me/)).not.toBeInTheDocument();
-  expect(screen.getByText(/Have a role in mind\?/)).toBeInTheDocument();
+  expect(screen.queryByText(/Have a role in mind\?/)).not.toBeInTheDocument(); // lives on /contact/ now
   expect(document.querySelector('.story-photo img')).not.toBeNull();
   expect(document.querySelector('.story-text').textContent).toMatch(/ICT engineer and a tech generalist/);
 });
@@ -154,16 +169,6 @@ test('numbers line above the stack shows studies, customer service years and sat
   expect(card).toHaveTextContent(/\+\d+years? in customer service work/);
   expect(card).toHaveTextContent('+75satisfied customers');
   ['festivals', 'languages', 'professional roles'].forEach((t) => expect(card).not.toHaveTextContent(t));
-});
-
-test('page behind the contact panel is inert while it is open', async () => {
-  const { container } = render(<App />);
-  const screenEl = container.querySelector('.screen');
-  expect(screenEl.inert).toBeFalsy();
-  await userEvent.click(screen.getByRole('button', { name: 'Contact' }));
-  expect(screenEl).toHaveAttribute('inert');
-  await userEvent.keyboard('{Escape}');
-  expect(screenEl).not.toHaveAttribute('inert');
 });
 
 test('internships get their own stack; projects section is hidden for now', () => {
