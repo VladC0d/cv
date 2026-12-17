@@ -60,19 +60,17 @@ body {
   font: inherit; font-size: 15px; font-weight: 600; text-decoration: none;
   color: var(--text); background: transparent;
   border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
-  transition: color 0.3s, background-color 0.3s, border-color 0.3s, opacity 0.3s, box-shadow 0.4s, transform 160ms var(--ease-out);
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, opacity 200ms ease, box-shadow 250ms ease, transform 160ms var(--ease-out);
 }
 .btn:active { transform: scale(0.97); }
 .btn--solid { background: #fff; color: #07090d; border-color: #fff; }
-.btn--solid:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; box-shadow: 0 10px 30px -10px rgba(47, 111, 237, 0.8); }
-.btn--ghost:hover { border-color: var(--blue); color: var(--blue); }
 .btn--sm { min-height: 38px; padding: 8px 16px; font-size: 14px; }
 /* copy-email icon button: the copy icon morphs into a checkmark */
 .copy-btn { position: relative; overflow: hidden; }
 .copy-ic { position: absolute; left: 50%; top: 50%; margin: -9px 0 0 -9px; transition: opacity 200ms ease, filter 200ms ease, transform 200ms var(--ease-out); }
 .copy-ic--check { margin: -10px 0 0 -10px; opacity: 0; filter: blur(2px); transform: scale(0.5) rotate(-30deg); color: var(--green); }
 .copy-ic--check path, .copy-ic--check polyline { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 260ms 80ms var(--ease-out); }
-.copy-btn.is-copied, .copy-btn.is-copied:hover { border-color: var(--green); color: var(--text); }
+.copy-btn.is-copied { border-color: var(--green); color: var(--text); }
 .copy-btn.is-copied .copy-ic--copy { opacity: 0; filter: blur(2px); transform: scale(0.5) rotate(30deg); }
 .copy-btn.is-copied .copy-ic--check { opacity: 1; filter: none; transform: none; }
 .copy-btn.is-copied .copy-ic--check path, .copy-btn.is-copied .copy-ic--check polyline { stroke-dashoffset: 0; }
@@ -80,25 +78,34 @@ body {
 .copy-failed { margin-top: 12px; font-size: 14px; color: var(--text-2); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .btn--icon { width: 46px; padding: 0; background: rgba(15, 20, 29, 0.8); }
-.btn--icon:hover { border-color: var(--blue); color: var(--blue); }
-/* touch screens: no hover colours, so a tapped button keeps its normal look */
-@media (hover: none) {
-  .btn--ghost:hover { border-color: var(--line); color: var(--text); }
-  .btn--solid:hover { background: #fff; border-color: #fff; color: #07090d; box-shadow: none; }
-  .btn--icon:hover { border-color: var(--line); color: var(--text); }
+/* hover only for a real mouse: on touch, a tap would leave the hover look stuck */
+@media (hover: hover) and (pointer: fine) {
+  .btn--solid:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; box-shadow: 0 10px 30px -10px rgba(47, 111, 237, 0.8); }
+  .btn--ghost:hover, .btn--icon:hover { border-color: var(--blue); color: var(--blue); }
+  .copy-btn.is-copied:hover { border-color: var(--green); color: var(--text); }
+  .text-link:hover { border-color: var(--blue); }
+  .nav-brand:hover .mono { transform: rotate(-12deg) scale(1.06); }
+  .nav-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+  .scroll-cue:hover { color: #fff; }
+  .year-btn:hover { color: var(--text); }
+  .ss-tab:hover:not(.is-on) { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
+  .ss-arrow:hover:not(:disabled) { color: var(--blue); border-color: var(--blue); }
 }
+/* press feedback: everything tappable answers the touch */
+a, button { -webkit-tap-highlight-color: transparent; }
+.nav-links a:active, .ss-tab:active, .year-btn:active, .text-link:active { transform: scale(0.97); }
+.ss-arrow:not(:disabled):active { transform: scale(0.92); }
+.nav-brand:active .mono { transform: scale(0.94); }
 .text-link {
   display: inline-flex; align-items: center; gap: 6px; margin-top: 16px;
   color: var(--blue); font-weight: 600; font-size: 15px; text-decoration: none;
-  border-bottom: 1px solid transparent; transition: border-color 0.3s, opacity 0.3s;
+  border-bottom: 1px solid transparent; transition: border-color 200ms ease, opacity 200ms ease, transform 160ms var(--ease-out);
 }
-.text-link:hover { border-color: var(--blue); }
 
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li {
   font-size: 13px; font-weight: 600; color: var(--text-2);
   padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px;
-  transition: border-color 0.3s, color 0.3s;
 }
 
 /* ═════════════ Nav ═════════════ */
@@ -107,7 +114,7 @@ body {
   height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 0 var(--gutter);
   background: transparent; border-bottom: 1px solid transparent;
-  transition: background-color 0.5s, border-color 0.5s, backdrop-filter 0.5s, -webkit-backdrop-filter 0.5s;
+  transition: background-color 300ms ease, border-color 300ms ease, backdrop-filter 300ms ease, -webkit-backdrop-filter 300ms ease;
 }
 .nav.is-scrolled {
   background: rgba(0, 0, 0, 0.72);
@@ -120,15 +127,13 @@ body {
   display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
   background: linear-gradient(135deg, var(--blue-deep), #1e40af); color: #fff;
   font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
-  transition: transform 0.5s var(--ease);
+  transition: transform 250ms var(--ease-out);
 }
-.nav-brand:hover .mono { transform: rotate(-12deg) scale(1.06); }
 .nav-links { display: flex; gap: 4px; }
 .nav-links a {
   padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 500;
-  color: var(--text-2); text-decoration: none; transition: color 0.3s, background-color 0.3s;
+  color: var(--text-2); text-decoration: none; transition: color 200ms ease, background-color 200ms ease, transform 160ms var(--ease-out);
 }
-.nav-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
 .nav-links a[aria-current] { color: #fff; background: rgba(255, 255, 255, 0.08); }
 .nav-actions { display: flex; gap: 8px; }
 
@@ -165,8 +170,7 @@ body {
 .hero-where { display: flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--muted); font-size: 14px; }
 
 /* scroll cue */
-.scroll-cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600; transition: color 0.3s; }
-.scroll-cue:hover { color: #fff; }
+.scroll-cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600; transition: color 200ms ease; }
 .scroll-cue-line { position: relative; width: 1px; height: 56px; background: var(--line); overflow: hidden; }
 .scroll-cue-line i { position: absolute; left: 0; top: 0; width: 1px; height: 50%; background: linear-gradient(transparent, #fff); animation: cue 2s ease-in-out infinite; }
 @keyframes cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
@@ -195,10 +199,9 @@ body {
   display: flex; align-items: center; gap: 12px; padding: 8px 0; width: 100%;
   border: 0; background: none; cursor: pointer; text-align: left;
   font: inherit; font-size: 15px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap;
-  transition: color 0.3s;
+  transform-origin: 0 50%; transition: color 200ms ease, transform 160ms var(--ease-out);
 }
-.year-line { display: block; width: 18px; height: 1px; background: var(--line); transition: width 0.4s var(--ease), background-color 0.3s; }
-.year-btn:hover { color: var(--text); }
+.year-line { display: block; width: 18px; height: 1px; background: var(--line); transition: width 250ms var(--ease-out), background-color 200ms ease; }
 .year-btn.is-on { color: var(--text); }
 .year-btn.is-on .year-line { width: 40px; background: var(--blue); }
 .scene-kind { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px; color: var(--muted); font-weight: 600; }
@@ -229,7 +232,7 @@ body {
 /* ═════════════ Smart stack (iPhone-style) ═════════════ */
 .smart-stack { display: flex; flex-direction: column; gap: 14px; width: 100%; }
 .ss--skills { max-width: 560px; }
-.ss-deck { position: relative; min-height: 160px; padding-right: 28px; transition: height 0.32s var(--ease); overflow: hidden; border-radius: 28px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; box-sizing: content-box; }
+.ss-deck { position: relative; min-height: 160px; padding-right: 28px; transition: height 260ms var(--ease-out); overflow: hidden; border-radius: 28px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; box-sizing: content-box; }
 .ss-deck:active { cursor: grabbing; }
 .ss-deck:focus-visible { outline: 2px solid #6aa7ff; outline-offset: 6px; border-radius: 28px; }
 .ss-card {
@@ -253,13 +256,11 @@ body {
   white-space: nowrap; min-height: 34px; padding: 6px 13px; border-radius: 999px;
   border: 1px solid var(--line); background: transparent; color: var(--text-2);
   font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
-  transition: color 0.25s, background-color 0.25s, border-color 0.25s;
+  transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, transform 160ms var(--ease-out);
 }
-.ss-tab:hover { color: #fff; border-color: rgba(255, 255, 255, 0.3); }
 .ss-tab.is-on { background: #fff; color: #07090d; border-color: #fff; }
 .ss-pos { min-width: 3.6em; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; }
-.ss-arrow { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text-2); cursor: pointer; transition: color 0.3s, border-color 0.3s; }
-.ss-arrow:hover:not(:disabled) { color: var(--blue); border-color: var(--blue); }
+.ss-arrow { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text-2); cursor: pointer; transition: color 200ms ease, border-color 200ms ease, opacity 200ms ease, transform 160ms var(--ease-out); }
 .ss-arrow:disabled { opacity: 0.3; cursor: default; }
 
 .numbers-side { display: flex; flex-direction: column; gap: 24px; min-width: 0; }

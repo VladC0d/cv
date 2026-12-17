@@ -25,7 +25,7 @@ export const scrollToId = (id) => {
 function hero({ scrollOut }) {
   gsap.timeline({ defaults: { ease: 'expo.out' } })
     .fromTo('.hero-line', { yPercent: 110 }, { yPercent: 0, duration: 1.4, stagger: 0.1 }, 0.1)
-    .fromTo('.hero-fade', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08 }, 0.4);
+    .fromTo('.hero-fade', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.08, clearProps: 'transform' }, 0.4);
 
   // scroll-out (mouse/trackpad only): the text lifts away and fades by 60% of the hero.
   // On touch screens it would leave an empty black screen after the hero.
@@ -47,8 +47,8 @@ function story() {
     clipPath: 'inset(0% 0% round 20px)', scale: 1, ease: 'none',
     scrollTrigger: { trigger: '.story-photo', start: 'top 95%', end: 'top 45%', scrub: true },
   });
-  gsap.fromTo('.story-meta li', { opacity: 0, y: 30 }, {
-    opacity: 1, y: 0, duration: 1.2, stagger: 0.12, ease: 'expo.out',
+  gsap.fromTo('.story-meta li', { opacity: 0, y: 20 }, {
+    opacity: 1, y: 0, duration: 0.9, stagger: { each: 0.07, ease: 'power1.in' }, ease: 'expo.out',
     scrollTrigger: { trigger: '.story-meta', start: 'top 85%' },
   });
 }
@@ -56,19 +56,19 @@ function story() {
 /* ───────────────────────── 3. Journey ───────────────────────── */
 function journey() {
   const st = { trigger: '.journey', start: 'top 75%' };
-  gsap.fromTo('.journey-head > *', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', scrollTrigger: st });
-  gsap.fromTo('.year-rail li', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.9, stagger: 0.06, ease: 'expo.out', scrollTrigger: st });
-  gsap.fromTo('.ss--journey', { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.ss--journey', start: 'top 85%' } });
+  gsap.fromTo('.journey-head > *', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out', scrollTrigger: st });
+  gsap.fromTo('.year-rail li', { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.7, stagger: { each: 0.05, ease: 'power1.in' }, ease: 'expo.out', scrollTrigger: st });
+  gsap.fromTo('.ss--journey', { opacity: 0, y: 24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.ss--journey', start: 'top 85%' } });
 }
 
 /* ───────────────────────── 4. Numbers ───────────────────────── */
 function numbers() {
-  gsap.fromTo('.numbers-head > *', { opacity: 0, y: 30 }, {
-    opacity: 1, y: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out',
+  gsap.fromTo('.numbers-head > *', { opacity: 0, y: 20 }, {
+    opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out',
     scrollTrigger: { trigger: '.numbers', start: 'top 80%' },
   });
-  gsap.fromTo('.ss--skills', { opacity: 0, y: 40, scale: 0.96 }, {
-    opacity: 1, y: 0, scale: 1, duration: 1.2, ease: 'expo.out',
+  gsap.fromTo('.ss--skills', { opacity: 0, y: 24, scale: 0.97 }, {
+    opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'expo.out',
     scrollTrigger: { trigger: '.ss--skills', start: 'top 85%' },
   });
   gsap.utils.toArray('.stat-num').forEach((el) => {

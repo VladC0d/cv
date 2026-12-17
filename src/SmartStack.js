@@ -99,7 +99,7 @@ export default function SmartStack({ items, label, className = '', onChange, api
       // front card slides out to the left and goes underneath the rest
       gsap.set(old, { zIndex: n + 1 });
       gsap.set(neu, { zIndex: n });
-      tl.to(old, { x: -w * 0.45, scale: 0.97, opacity: 0, duration: 0.18 * k, ease: 'power2.in' }, 0)
+      tl.to(old, { x: -w * 0.45, scale: 0.97, opacity: 0, duration: 0.18 * k, ease: 'power2.out' }, 0)
         .set(old, { zIndex: back.zIndex, x: back.x + 10 })
         .to(old, { x: back.x, scale: back.scale, opacity: back.opacity, duration: 0.18 * k, ease: 'power2.out' })
         .to(neu, { x: 0, scale: 1, opacity: 1, duration: 0.26 * k, ease: 'power3.out' }, 0.05 * k);
@@ -134,7 +134,8 @@ export default function SmartStack({ items, label, className = '', onChange, api
   const drag = useRef(null);
   const onPointerDown = (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    drag.current = { y0: e.clientY, x0: e.clientX, dx: 0, active: false, id: e.pointerId };
+    if (drag.current) return; // a second finger mid-drag must not make the card jump
+    drag.current = { y0: e.clientY, x0: e.clientX, dx: 0, active: false, id: e.pointerId, t0: 0 };
   };
   const onPointerMove = (e) => {
     const g = drag.current;
@@ -143,18 +144,27 @@ export default function SmartStack({ items, label, className = '', onChange, api
     if (!g.active) {
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - g.y0)) return;
       g.active = true;
+      g.t0 = performance.now();
       deckRef.current?.setPointerCapture?.(e.pointerId);
     }
     g.dx = dx;
-    gsap.set(cardRefs.current[indexRef.current], { x: dx * 0.6 });
+    // at the first or last card (no loop) the card resists more the further it is pulled
+    const i = indexRef.current;
+    const edge = !loop && ((dx > 0 && i === 0) || (dx < 0 && i === n - 1));
+    const x = edge ? Math.sign(dx) * 40 * (1 - Math.exp(-Math.abs(dx) / 120)) : dx * 0.6;
+    gsap.set(cardRefs.current[i], { x });
   };
-  const onPointerUp = () => {
+  const onPointerUp = (e) => {
     const g = drag.current;
+    if (g && e && g.id !== e.pointerId) return;
     drag.current = null;
     if (!g || !g.active) return;
     const i = indexRef.current;
-    if (g.dx < -50 && (loop || i < n - 1)) next();
-    else if (g.dx > 50 && (loop || i > 0)) prev();
+    // a quick flick is enough: distance OR speed (px per ms)
+    const speed = Math.abs(g.dx) / Math.max(1, performance.now() - g.t0);
+    const swiped = Math.abs(g.dx) > 50 || (speed > 0.11 && Math.abs(g.dx) > 12);
+    if (swiped && g.dx < 0 && (loop || i < n - 1)) next();
+    else if (swiped && g.dx > 0 && (loop || i > 0)) prev();
     else gsap.to(cardRefs.current[indexRef.current], { x: 0, duration: 0.25, ease: 'power3.out' });
   };
 
