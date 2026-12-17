@@ -147,7 +147,7 @@ const CV = {
   skills: [
     { group: 'Office & tools', items: ['Microsoft Office', 'SAGA C (accounting software)', 'Social media'] },
     { group: 'Systems', items: ['Installing and operating Windows XP, 7, 8 and 10', 'MS Office setup'] },
-    { group: 'From experience', items: ['React (internship)', 'Customer service', 'Negotiation', 'Teamwork'] },
+    { group: 'From experience', items: ['React', 'Customer service', 'Negotiation', 'Teamwork'] },
     { group: 'Driving licence', items: ['Category B'] },
   ],
   languages: [
@@ -160,14 +160,6 @@ const CV = {
     { name: 'Language learning', text: 'A way to challenge myself and understand different cultures; it improves my communication and keeps me engaged.' },
     { name: 'Gym & fitness', text: 'I train regularly to stay disciplined and focused, manage stress and keep a healthy routine.' },
     { name: 'Photography', text: 'It makes me slow down and notice details: capturing moments, perspectives and small stories.' },
-  ],
-
-  strengths: [
-    { title: 'Customer service', text: 'Professional, clear and friendly with every client, with consistently high ratings as a Bolt and Uber driver.' },
-    { title: 'Clear communication', text: 'At Generali I explained insurance options in a way clients understood, and built long-term relationships.' },
-    { title: 'Front-end foundation', text: 'A React internship at Pentalog with real bug fixes and features, on top of an ICT engineering degree.' },
-    { title: 'Adaptability', text: 'I adapt quickly: new environments, real-time changes on the road and international guests at Electric Castle.' },
-    { title: 'Ownership', text: 'Responsible and motivated: I take ownership of my work and aim for consistent results.' },
   ],
 };
 

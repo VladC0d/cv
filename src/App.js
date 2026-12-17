@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { setupMotion } from './motion';
 import { Hero, Nav, Story } from './sections/Top';
 import Journey from './sections/Journey';
-import { Numbers, Strengths } from './sections/Skills';
+import { Numbers } from './sections/Skills';
 import { Contact } from './sections/Bottom';
 import PrintCV from './PrintCV';
 import './App.css';
@@ -22,7 +22,6 @@ const App = () => {
               <Story />
               <Journey />
               <Numbers />
-              <Strengths />
               <Contact />
             </main>
           </div>

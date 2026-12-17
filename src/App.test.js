@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from './App';
 import CV from './data';
@@ -45,15 +45,30 @@ test('name is shown as Vlad Codreanu and the highlights gallery is gone', () => 
   expect(screen.queryByRole('tablist', { name: 'Highlights' })).not.toBeInTheDocument();
 });
 
-test('skills stack moves between cards like a smart stack', async () => {
+test('skills stack moves card by card and loops like a smart stack', async () => {
   render(<App />);
-  const stack = screen.getByRole('region', { name: /card 1 of 5/ });
-  expect(screen.getByRole('button', { name: 'Previous card' })).toBeDisabled();
-  await userEvent.click(screen.getByRole('button', { name: 'Next card' }));
-  expect(stack).toHaveAccessibleName(/card 2 of 5/);
-  stack.focus();
-  await userEvent.keyboard('{ArrowDown}');
-  expect(stack).toHaveAccessibleName(/card 3 of 5/);
+  const deck = screen.getByRole('region', { name: /Skills and numbers, card 1 of 5/ });
+  const stack = deck.closest('.smart-stack');
+  await userEvent.click(within(stack).getByRole('button', { name: 'Next card' }));
+  expect(deck).toHaveAccessibleName(/card 2 of 5/);
+  deck.focus();
+  await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+  expect(deck).toHaveAccessibleName(/card 5 of 5/);
+});
+
+test('journey is a stack with each year listed once', async () => {
+  render(<App />);
+  const rail = screen.getByRole('list', { name: 'Years' });
+  const years = within(rail).getAllByRole('button').map((b) => b.textContent);
+  expect(years).toEqual([...new Set(years)]);
+  await userEvent.click(within(rail).getByRole('button', { name: '2023' }));
+  expect(screen.getByRole('region', { name: /Journey, card 3 of 7/ })).toBeInTheDocument();
+});
+
+test('what I bring section and react internship label are gone', () => {
+  render(<App />);
+  expect(screen.queryByText('What I bring')).not.toBeInTheDocument();
+  expect(screen.queryByText('React (internship)')).not.toBeInTheDocument();
 });
 
 test('hero has no 3D sheet', () => {

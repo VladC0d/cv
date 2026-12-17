@@ -88,20 +88,16 @@ export const Story = () => {
   const words = CV.statement.split(' ');
   return (
     <section className="story" id="story">
-      <div className="wrap">
-        <div className="story-grid">
-          <div>
-            <p className="eyebrow">The short version</p>
-            <p className="story-text">
-              {words.map((w, i) => (
-                <span key={i} className="word">{w} </span>
-              ))}
-            </p>
-          </div>
-          <figure className="story-photo">
-            <img src={`${process.env.PUBLIC_URL}/photo.jpg`} alt={`${CV.name.first} ${CV.name.last}`} loading="lazy" />
-          </figure>
-        </div>
+      <div className="story-bg" aria-hidden="true">
+        <img src={`${process.env.PUBLIC_URL}/photo.jpg`} alt="" />
+      </div>
+      <div className="wrap story-inner">
+        <p className="eyebrow">The short version</p>
+        <p className="story-text">
+          {words.map((w, i) => (
+            <span key={i} className="word">{w} </span>
+          ))}
+        </p>
         <ul className="story-meta">
           <li><small>Based in</small>{CV.contact.location}</li>
           <li><small>Education</small>ICT Engineer, TU Iași</li>
