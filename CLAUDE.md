@@ -55,6 +55,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
   - Hero glow and light sweep stay (from the owner's animation spec).
 - **Content and wording**
   - Role: "Tech Generalist · Salesforce Administrator".
+  - About paragraph (`statement`, also the PDF profile) is about the person, not tech: plain words, problem solver, calm under pressure, teamwork. It must make sense for any job (e.g. hotel work), so no jargon like "tech generalist", NAS or React there.
   - Salesforce is a completed program at OSF Academy. Never write "certified".
   - Skills section: eyebrow "Skills", heading exactly "Toolkit". Not "My toolkit", nothing extra.
   - Numbers line above the Skills stack, not inside it:

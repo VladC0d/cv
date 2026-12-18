@@ -150,7 +150,7 @@ test('statement from the CV, no public certificate link, new contact line', () =
   expect(screen.queryByText(/Based in Iași, Romania\. Send me/)).not.toBeInTheDocument();
   expect(screen.queryByText(/Have a role in mind\?/)).not.toBeInTheDocument(); // lives on /contact/ now
   expect(document.querySelector('.story-photo img')).not.toBeNull();
-  expect(document.querySelector('.story-text').textContent).toMatch(/ICT engineer and a tech generalist/);
+  expect(document.querySelector('.story-text').textContent).toMatch(/hands-on problem solver who stays calm under pressure/);
 });
 
 test('skills stack is trimmed and starts with the target role', () => {

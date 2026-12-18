@@ -12,7 +12,7 @@ const CV = {
   // Who to hire him as, in one line (hero).
   role: 'Tech Generalist · Salesforce Administrator',
   statement: [
-    "I'm an ICT engineer and a tech generalist. At Pentalog I contributed bug fixes and features to real React projects alongside a cross-functional team, and I completed the Salesforce Administrator program at OSF Academy. At home I built and run my own NAS on an Android phone. Over two years with clients at Generali and Bolt/Uber taught me to listen first, explain clearly and take ownership of the result.",
+    "I'm a hands-on problem solver who stays calm under pressure. I listen first, explain things clearly and take responsibility for the result. I work well in a team, learn new things fast and pay attention to the small details that make people feel looked after.",
   ],
   summary:
     'Responsible and motivated, with a strong focus on efficiency and collaboration. I adapt easily to new environments, communicate clearly, and take ownership of my responsibilities to achieve consistent results.',
