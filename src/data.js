@@ -12,7 +12,7 @@ const CV = {
   // Who to hire him as, in one line (hero).
   role: 'Tech Generalist · Salesforce Administrator',
   statement: [
-    "I'm a hands-on problem solver who stays calm under pressure. I listen first, explain things clearly and take responsibility for the result. I work well in a team, learn new things fast and pay attention to the small details that make people feel looked after.",
+    "A hands-on problem solver who stays calm under pressure. I listen first, explain things clearly and take responsibility for the result. I work well in a team, learn new things fast and pay attention to the small details that make people feel looked after.",
   ],
   summary:
     'Responsible and motivated, with a strong focus on efficiency and collaboration. I adapt easily to new environments, communicate clearly, and take ownership of my responsibilities to achieve consistent results.',
