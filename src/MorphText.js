@@ -24,15 +24,15 @@ const IN = [
   { filter: 'blur(0)', opacity: 1 },
 ];
 
-// Shared start, and shared end when only digits differ (they are equally wide, so the end stays put).
+// Shared start and end stay put, as long as only digits differ (they are equally wide).
+// When the length changes the whole text melts, so it also works for centred text.
 const split = (from, to) => {
+  if (from.length !== to.length) return { start: '', before: from, after: to, end: '' };
   let a = 0;
   while (a < Math.min(from.length, to.length) && from[a] === to[a]) a += 1;
   let z = 0;
-  if (from.length === to.length) {
-    while (z < to.length - a && from[from.length - 1 - z] === to[to.length - 1 - z]) z += 1;
-    if (!/^\d*$/.test(from.slice(a, from.length - z) + to.slice(a, to.length - z))) z = 0;
-  }
+  while (z < to.length - a && from[from.length - 1 - z] === to[to.length - 1 - z]) z += 1;
+  if (!/^\d*$/.test(from.slice(a, from.length - z) + to.slice(a, to.length - z))) return { start: '', before: from, after: to, end: '' };
   return { start: to.slice(0, a), before: from.slice(a, from.length - z), after: to.slice(a, to.length - z), end: to.slice(to.length - z) };
 };
 

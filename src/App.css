@@ -196,7 +196,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .journey-year { padding-top: 6px; font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .morph-text { font-kerning: none; }
 .morph-still { position: relative; z-index: 1; }
-.morph-box { display: inline-grid; justify-items: start; margin: -0.3em; padding: 0.3em; background: #000; filter: contrast(14); }
+.morph-box { display: inline-grid; justify-items: var(--morph-align, start); margin: -0.3em; padding: 0.3em; background: #000; filter: contrast(14); }
 .morph-box > span { grid-area: 1 / 1; }
 .scene-kind { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px; color: var(--muted); font-weight: 600; }
 .scene-kind span { color: var(--blue); padding: 4px 10px; border-radius: 999px; background: rgba(106, 167, 255, 0.12); }
@@ -354,7 +354,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .story-photo { order: -1; width: min(100%, 300px); }
   .numbers-grid { grid-template-columns: minmax(0, 1fr); }
   .journey-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .journey-year { padding-top: 0; font-size: 32px; }
+  .journey-year { padding-top: 0; font-size: 32px; text-align: center; --morph-align: center; }
   .project { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 @media (max-width: 560px) {

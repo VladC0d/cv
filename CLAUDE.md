@@ -27,7 +27,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
 - `src/App.js`: picks the page by pathname. `/contact/` renders `Nav page="contact"` plus `ContactPage`; anything else renders the landing page (`Landing`). A hash such as `#journey` scrolls to that section after the motion setup.
 - `src/sections/Top.js`: `Nav`, `Hero`, `Story` (About, with the photo). `CONTACT_HREF` is `${PUBLIC_URL}/contact/`.
 - `src/sections/Journey.js`:
-  - the full year range of the current card (`2026–Present`) above/beside the stack; only this text morphs (`src/MorphText.js`). No visible section heading, kind label or extra arrows (owner removed them); the h2 is sr-only;
+  - the year of the current card (`2026`, `2024–2026`; ongoing jobs show only the start year, no "–Present"), centred above the stack on phones, left column on desktop; only this text morphs (`src/MorphText.js`). No visible section heading, kind label or extra arrows (owner removed them); the h2 is sr-only;
   - the Journey stack (6 cards, no loop; newest first: Web Designer, Feb 2026 – Present);
   - the Internships stack (Salesforce + Pentalog, no loop).
 - `src/sections/Skills.js`: the "Skills" eyebrow, the heading "Toolkit", the numbers line, and the Skills stack (loops, labelled tabs).

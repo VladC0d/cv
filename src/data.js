@@ -118,7 +118,7 @@ const CV = {
       org: 'Bolt / Uber',
       place: 'Iași',
       years: 'Nov 2025 – Present',
-      year: '2025–Present',
+      year: '2025',
       summary: 'Ride-hailing driver for Bolt and Uber in Iași, focused on safe, comfortable trips and good service.',
       details: [
         'Delivered high-quality customer service to a diverse range of clients, staying professional, clear and friendly at all times.',
@@ -137,7 +137,7 @@ const CV = {
       org: 'Freelance',
       place: 'Iași',
       years: 'Feb 2026 – Present',
-      year: '2026–Present',
+      year: '2026',
       summary: 'Freelance web designer, building clear, modern websites that work well on phones and computers.',
       details: [
         'Designed and built responsive websites from first idea to launch, turning each client’s needs into clear layouts that work on any screen.',

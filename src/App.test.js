@@ -100,14 +100,14 @@ test('the year above the journey stack is one line of text that follows the card
   render(<App />);
   const year = document.querySelector('.journey-year');
   const stack = document.querySelector('.ss--journey');
-  expect(year.textContent).toBe('2026–Present');
+  expect(year.textContent).toBe('2026');
   expect(year.querySelectorAll('button').length).toBe(0);
   await userEvent.click(within(stack).getByRole('button', { name: 'Next card' }));
-  expect(year.textContent).toBe('2025–Present');
+  expect(year.textContent).toBe('2025');
   await userEvent.click(within(stack).getByRole('button', { name: 'Next card' }));
   expect(year.textContent).toBe('2024–2026');
   await userEvent.click(within(stack).getByRole('button', { name: 'Previous card' }));
-  expect(year.textContent).toBe('2025–Present');
+  expect(year.textContent).toBe('2025');
 });
 
 test('old strengths section and react internship label are gone', () => {
@@ -184,5 +184,5 @@ test('internships get their own stack; projects section is hidden for now', () =
   expect(intern.querySelector('.ss-pos').textContent).toBe('1 / 2');
   const titles = Array.from(intern.querySelectorAll('.scene-title')).map((h) => h.textContent);
   expect(titles).toEqual(['Salesforce Administrator', 'Front-end Internship (React)']);
-  expect(document.querySelector('.journey-year').textContent).toBe('2026–Present');
+  expect(document.querySelector('.journey-year').textContent).toBe('2026');
 });
