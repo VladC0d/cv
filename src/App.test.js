@@ -91,18 +91,27 @@ test('journey stack stops at both ends', async () => {
   render(<App />);
   const stack = document.querySelector('.ss--journey');
   expect(within(stack).getByRole('button', { name: 'Previous card' })).toBeDisabled();
-  await userEvent.click(within(screen.getByRole('list', { name: 'Years' })).getByRole('button', { name: '2019' }));
+  const cal = screen.getByRole('group', { name: 'Year' });
+  for (let i = 0; i < 5; i += 1) await userEvent.click(within(cal).getByRole('button', { name: 'Older year' }));
   expect(stack.querySelector('.ss-pos').textContent).toBe('6 / 6');
+  expect(within(cal).getByRole('button', { name: 'Older year' })).toBeDisabled();
   expect(within(stack).getByRole('button', { name: 'Next card' })).toBeDisabled();
 });
 
-test('journey is a stack with each year listed once', async () => {
+test('wall calendar above the journey stack follows the cards, one page per year', async () => {
   render(<App />);
-  const rail = screen.getByRole('list', { name: 'Years' });
-  const years = within(rail).getAllByRole('button').map((b) => b.textContent);
-  expect(years).toEqual([...new Set(years)]);
-  await userEvent.click(within(rail).getByRole('button', { name: '2023' }));
+  const cal = screen.getByRole('group', { name: 'Year' });
+  const page = () => cal.querySelector('.calendar-slot').textContent;
+  expect(page()).toMatch(/^Work2026to Present$/);
+  expect(within(cal).getByRole('button', { name: 'Newer year' })).toBeDisabled();
+  // calendar drives the stack
+  for (let i = 0; i < 3; i += 1) await userEvent.click(within(cal).getByRole('button', { name: 'Older year' }));
   expect(document.querySelector('.ss--journey .ss-pos').textContent).toBe('4 / 6');
+  expect(page()).toMatch(/2023/);
+  // and the stack drives the calendar
+  await userEvent.click(within(document.querySelector('.ss--journey')).getByRole('button', { name: 'Previous card' }));
+  expect(page()).toMatch(/^Work2024to 2026$/);
+  expect(cal.querySelector('[aria-live]').textContent).toBe('Year: 2024–2026');
 });
 
 test('old strengths section and react internship label are gone', () => {
@@ -179,7 +188,5 @@ test('internships get their own stack; projects section is hidden for now', () =
   expect(intern.querySelector('.ss-pos').textContent).toBe('1 / 2');
   const titles = Array.from(intern.querySelectorAll('.scene-title')).map((h) => h.textContent);
   expect(titles).toEqual(['Salesforce Administrator', 'Front-end Internship (React)']);
-  const years = within(screen.getByRole('list', { name: 'Years' })).getAllByRole('button').map((b) => b.textContent);
-  expect(years[0]).toBe('2026–Present');
-  expect(years[years.length - 1]).toBe('2019');
+  expect(document.querySelector('.journey-cal .calendar-slot').textContent).toMatch(/2026/);
 });

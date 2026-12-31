@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import CV from '../data';
 import SmartStack from '../SmartStack';
+import WallCalendar from '../WallCalendar';
 
 // Each year appears once in the rail; entries that share a year are consecutive cards.
 // Newest first, as recruiters read a CV. Internship and training cards get their own stack below.
@@ -43,6 +44,18 @@ const toCard = (s) => ({
   ),
 });
 
+// one calendar page per year: the kind of work as the header, the start year large, the end year small
+const yearPage = (g) => {
+  const [from, to] = g.year.split('–');
+  return (
+    <div className="cal-sheet">
+      <span className="cal-head">{ENTRIES[g.indexes[0]].kind}</span>
+      <span className="cal-year">{from}</span>
+      <span className="cal-to">{to ? `to ${to}` : '\u00a0'}</span>
+    </div>
+  );
+};
+
 const CARDS = ENTRIES.map(toCard);
 const INTERN_CARDS = INTERNSHIPS.map(toCard);
 
@@ -59,21 +72,17 @@ const Journey = () => {
           <h2 className="h2 h2--sm">Today, <span className="soft">back to 2019.</span></h2>
         </div>
         <div className="journey-body">
-          <ol className="year-rail" aria-label="Years">
-            {YEARS.map((g, i) => (
-              <li key={g.year}>
-                <button
-                  type="button"
-                  className={`year-btn${i === activeYear ? ' is-on' : ''}`}
-                  aria-current={i === activeYear ? 'step' : undefined}
-                  onClick={() => api.current?.goTo(g.indexes[0])}
-                >
-                  <span className="year-line" aria-hidden="true" />
-                  {g.year}
-                </button>
-              </li>
-            ))}
-          </ol>
+          <WallCalendar
+            className="journey-cal"
+            label="Year"
+            pages={YEARS}
+            index={activeYear}
+            onChange={(i) => api.current?.goTo(YEARS[i].indexes[0])}
+            renderFront={yearPage}
+            getLabel={(g) => g.year}
+            prevLabel="Newer year"
+            nextLabel="Older year"
+          />
           <SmartStack items={CARDS} label="Journey" className="ss--journey" apiRef={api} onChange={setIndex} loop={false} />
         </div>
         <div className="journey-body journey-sub">
