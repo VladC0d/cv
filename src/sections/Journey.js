@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import CV from '../data';
 import SmartStack from '../SmartStack';
-import FlipText from '../FlipText';
+import MorphText from '../MorphText';
 
 // Each year appears once in the rail; entries that share a year are consecutive cards.
 // Newest first, as recruiters read a CV. Internship and training cards get their own stack below.
@@ -56,7 +56,7 @@ const Journey = () => {
       <div className="wrap">
         <h2 className="sr-only">Journey</h2>
         <div className="journey-body">
-          <p className="journey-year"><FlipText text={YEARS[activeYear].year} index={activeYear} /></p>
+          <p className="journey-year"><MorphText text={YEARS[activeYear].year} /></p>
           <SmartStack items={CARDS} label="Journey" className="ss--journey" onChange={setIndex} loop={false} />
         </div>
         <div className="journey-body journey-sub">

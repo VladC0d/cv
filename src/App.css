@@ -192,9 +192,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .journey-body { display: grid; grid-template-columns: 170px minmax(0, 760px); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .journey-sub { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .sub-title { padding-top: 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-/* year of the current journey card; the text alone flips (src/FlipText.js) */
+/* year of the current journey card; each character morphs into the next one (src/MorphText.js) */
 .journey-year { padding-top: 6px; font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.flip-text { display: inline-block; transform-origin: 50% 50%; will-change: transform, opacity; }
+.morph-text { font-kerning: none; }
+.morph-still { position: relative; z-index: 1; }
+.morph-box { display: inline-grid; justify-items: start; margin: -0.3em; padding: 0.3em; background: #000; filter: contrast(14); }
+.morph-box > span { grid-area: 1 / 1; }
 .scene-kind { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px; color: var(--muted); font-weight: 600; }
 .scene-kind span { color: var(--blue); padding: 4px 10px; border-radius: 999px; background: rgba(106, 167, 255, 0.12); }
 .scene-title { margin-top: 14px; font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }

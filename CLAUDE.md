@@ -27,7 +27,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
 - `src/App.js`: picks the page by pathname. `/contact/` renders `Nav page="contact"` plus `ContactPage`; anything else renders the landing page (`Landing`). A hash such as `#journey` scrolls to that section after the motion setup.
 - `src/sections/Top.js`: `Nav`, `Hero`, `Story` (About, with the photo). `CONTACT_HREF` is `${PUBLIC_URL}/contact/`.
 - `src/sections/Journey.js`:
-  - the full year range of the current card (`2026–Present`) above/beside the stack; only this text flips (`src/FlipText.js`). No visible section heading, kind label or extra arrows (owner removed them); the h2 is sr-only;
+  - the full year range of the current card (`2026–Present`) above/beside the stack; only this text morphs (`src/MorphText.js`). No visible section heading, kind label or extra arrows (owner removed them); the h2 is sr-only;
   - the Journey stack (6 cards, no loop; newest first: Web Designer, Feb 2026 – Present);
   - the Internships stack (Salesforce + Pentalog, no loop).
 - `src/sections/Skills.js`: the "Skills" eyebrow, the heading "Toolkit", the numbers line, and the Skills stack (loops, labelled tabs).
@@ -36,7 +36,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
   - WhatsApp, GitHub, Download CV.
   - "Back to CV" link.
 - `src/sections/Projects.js`: kept for later. It is not rendered and not in the nav ("momentan").
-- `src/FlipText.js`: one inline text that flips vertically when it changes (out 110 ms, swap while edge-on, in 190 ms). Web Animations API, transform + opacity only; fast swipes land on the last value; reduced motion swaps at once.
+- `src/MorphText.js`: text that melts into the next text (two overlaid spans blur in opposite directions, `contrast()` on their black box fuses them into one shape, 420 ms). Unchanged characters stay still. Filter + opacity via Web Animations API; needs light text on black. Reduced motion swaps at once. GSAP MorphSVG on glyph outlines was tried: crumpled mid-frames and slower.
 - `src/SmartStack.js`: an iPhone-style card deck.
   - Input: GSAP, pointer drag with a velocity flick (speed > 0.11 px/ms), edge friction when `loop={false}`, a multi-touch guard, trackpad deltaX, arrow keys.
   - Back cards use `hidden="until-found"` with a `beforematch` listener, so find-in-page reaches them.
@@ -102,7 +102,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
 
 ## History (latest first)
 
-- Year rail replaced by one line of text that flips with the Journey card; "Today, back to 2019." heading removed. A 3D calendar and a larger flip panel were tried first and lagged.
+- Year text morphs into the next one; it replaced a flip, which had replaced the year rail, a 3D calendar and a flip panel. "Today, back to 2019." heading removed.
 - Web Designer (Freelance, Iași, Feb 2026 – Present) added as the newest job: 3 points on the site and in the PDF; PDF print spacing tightened to keep one page.
 - About text rewritten as a plain, person-first problem-solver statement (starts "A hands-on problem solver").
 - Salesforce Administrator card:
