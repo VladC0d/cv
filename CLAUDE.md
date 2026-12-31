@@ -28,7 +28,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
 - `src/sections/Top.js`: `Nav`, `Hero`, `Story` (About, with the photo). `CONTACT_HREF` is `${PUBLIC_URL}/contact/`.
 - `src/sections/Journey.js`:
   - the year rail;
-  - the Journey stack (5 cards, no loop);
+  - the Journey stack (6 cards, no loop; newest first: Web Designer, Feb 2026 – Present);
   - the Internships stack (Salesforce + Pentalog, no loop).
 - `src/sections/Skills.js`: the "Skills" eyebrow, the heading "Toolkit", the numbers line, and the Skills stack (loops, labelled tabs).
 - `src/sections/Contact.js`: the contact page card.
@@ -75,6 +75,8 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
   - Swipe right-to-left with fast animation.
   - Journey and Internships do not loop.
   - Skills loops and has tabs.
+- **Job cards**
+  - Every job has 3 points on the site (`details`) and 3 in the PDF (`points`). The Web Designer (Freelance, Feb 2026 – Present) card follows this.
 - **Pentalog and Salesforce cards**
   - Each has a summary plus 3 bullets.
   - Salesforce bullets match the Pentalog bullets in style and length, about 480 characters.
@@ -98,6 +100,8 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
 
 ## History (latest first)
 
+- Web Designer (Freelance, Iași, Feb 2026 – Present) added as the newest job: 3 points on the site and in the PDF; PDF print spacing tightened to keep one page.
+- About text rewritten as a plain, person-first problem-solver statement (starts "A hands-on problem solver").
 - Salesforce Administrator card:
   - summary plus 3 bullets drawn from the OSF Academy program description;
   - the program: 5 weeks online; Data and User Management, Automation & Customization, Reports & Dashboards, a soft skills week, mentors;

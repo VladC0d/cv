@@ -92,7 +92,7 @@ test('journey stack stops at both ends', async () => {
   const stack = document.querySelector('.ss--journey');
   expect(within(stack).getByRole('button', { name: 'Previous card' })).toBeDisabled();
   await userEvent.click(within(screen.getByRole('list', { name: 'Years' })).getByRole('button', { name: '2019' }));
-  expect(stack.querySelector('.ss-pos').textContent).toBe('5 / 5');
+  expect(stack.querySelector('.ss-pos').textContent).toBe('6 / 6');
   expect(within(stack).getByRole('button', { name: 'Next card' })).toBeDisabled();
 });
 
@@ -102,7 +102,7 @@ test('journey is a stack with each year listed once', async () => {
   const years = within(rail).getAllByRole('button').map((b) => b.textContent);
   expect(years).toEqual([...new Set(years)]);
   await userEvent.click(within(rail).getByRole('button', { name: '2023' }));
-  expect(document.querySelector('.ss--journey .ss-pos').textContent).toBe('3 / 5');
+  expect(document.querySelector('.ss--journey .ss-pos').textContent).toBe('4 / 6');
 });
 
 test('old strengths section and react internship label are gone', () => {
@@ -180,6 +180,6 @@ test('internships get their own stack; projects section is hidden for now', () =
   const titles = Array.from(intern.querySelectorAll('.scene-title')).map((h) => h.textContent);
   expect(titles).toEqual(['Salesforce Administrator', 'Front-end Internship (React)']);
   const years = within(screen.getByRole('list', { name: 'Years' })).getAllByRole('button').map((b) => b.textContent);
-  expect(years[0]).toBe('2025–Present');
+  expect(years[0]).toBe('2026–Present');
   expect(years[years.length - 1]).toBe('2019');
 });

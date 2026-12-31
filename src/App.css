@@ -455,7 +455,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .p-skill-items { font-size: 8.5pt; line-height: 1.45; }
   .p-lang { display: flex; justify-content: space-between; font-size: 8.5pt; margin-bottom: 1.2mm; }
 
-  .p-main { padding: 11mm 13mm 8mm 11mm; }
+  .p-main { padding: 10mm 13mm 7mm 11mm; }
   .p-name { font-size: 26pt; font-weight: 300; line-height: 1.05; letter-spacing: -0.02em; color: #111; }
   .p-name strong { font-weight: 800; }
   .p-sub { font-size: 9pt; color: #1e4fc2; font-weight: 600; margin-top: 2mm; }
@@ -465,7 +465,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: #111;
-    margin: 6mm 0 3mm;
+    margin: 4.5mm 0 2.5mm;
     display: flex;
     align-items: center;
     gap: 3mm;
@@ -473,7 +473,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .p-h::after { content: ''; flex: 1; height: 1px; background: #e3e3e8; }
   .p-h::before { content: ''; width: 6mm; height: 2px; background: #2f6fed; }
   .p-text { line-height: 1.65; color: #444; }
-  .p-job { margin-bottom: 3.5mm; }
+  .p-job { margin-bottom: 2.8mm; }
   .p-job-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 4mm; margin-bottom: 1.5mm; }
   .p-job-title { font-weight: 700; color: #111; font-size: 10pt; line-height: 1.4; }
   .p-date {
@@ -485,7 +485,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
     border-radius: 1mm;
     white-space: nowrap;
   }
-  .p-bullets li { position: relative; padding-left: 4mm; line-height: 1.55; color: #444; margin-bottom: 0.6mm; }
+  .p-bullets li { position: relative; padding-left: 4mm; line-height: 1.5; color: #444; margin-bottom: 0.5mm; }
   .p-bullets li::before { content: '•'; position: absolute; left: 0.5mm; color: #2f6fed; }
   .p-link { font-size: 8.5pt; color: #1e4fc2; font-weight: 500; text-decoration: none; }
 }

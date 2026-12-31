@@ -132,6 +132,26 @@ const CV = {
       ],
     },
     {
+      kind: 'Work',
+      title: 'Web Designer',
+      org: 'Freelance',
+      place: 'Iași',
+      years: 'Feb 2026 – Present',
+      year: '2026–Present',
+      summary: 'Freelance web designer, building clear, modern websites that work well on phones and computers.',
+      details: [
+        'Designed and built responsive websites from first idea to launch, turning each client’s needs into clear layouts that work on any screen.',
+        'Built sites with modern tools such as React, Vite and Tailwind CSS, published them online and kept them updated after launch.',
+        'Worked directly with clients to gather content, explain options in plain words and adjust the design quickly based on their feedback.',
+      ],
+      tags: ['Web design', 'Responsive design', 'React', 'Client communication'],
+      points: [
+        'Designed and built responsive websites from idea to launch, based on each client’s needs.',
+        'Built sites with React, Vite and Tailwind CSS; published them and kept them up to date.',
+        'Worked directly with clients on content, explained options clearly and adjusted designs to their feedback.',
+      ],
+    },
+    {
       kind: 'Training',
       title: 'Salesforce Administrator',
       org: 'OSF Digital — OSF Academy',
