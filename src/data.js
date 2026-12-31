@@ -8,9 +8,9 @@ const CV = {
   title: 'Tech Generalist',
   status: 'Open to new opportunities',
   heroLead:
-    'ICT engineer from Iași with a React internship at Pentalog, Salesforce Administrator training at OSF Academy, a self-hosted NAS I built and run, and over two years of client-facing work at Generali and Bolt/Uber.',
+    'ICT engineer from Iași with a React internship at Pentalog, Salesforce Administrator training at OSF Academy, and over two years of client-facing work at Generali and Bolt/Uber.',
   // Who to hire him as, in one line (hero).
-  role: 'Tech Generalist · Salesforce Administrator',
+  role: 'Tech Generalist',
   statement: [
     "A hands-on problem solver who stays calm under pressure. I listen first, explain things clearly and take responsibility for the result. I work well in a team, learn new things fast and pay attention to the small details that make people feel looked after.",
   ],
