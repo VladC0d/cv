@@ -98,17 +98,17 @@ test('journey stack stops at both ends', async () => {
   expect(within(stack).getByRole('button', { name: 'Next card' })).toBeDisabled();
 });
 
-test('wall calendar above the journey stack follows the cards, one page per year', async () => {
+test('year above the journey stack flips with the cards, one page per year', async () => {
   render(<App />);
   const cal = screen.getByRole('group', { name: 'Year' });
-  const page = () => cal.querySelector('.calendar-slot').textContent;
+  const page = () => cal.querySelector('.flip-slot').textContent;
   expect(page()).toMatch(/^Work2026to Present$/);
   expect(within(cal).getByRole('button', { name: 'Newer year' })).toBeDisabled();
-  // calendar drives the stack
+  // the year panel drives the stack
   for (let i = 0; i < 3; i += 1) await userEvent.click(within(cal).getByRole('button', { name: 'Older year' }));
   expect(document.querySelector('.ss--journey .ss-pos').textContent).toBe('4 / 6');
   expect(page()).toMatch(/2023/);
-  // and the stack drives the calendar
+  // and the stack drives the year panel
   await userEvent.click(within(document.querySelector('.ss--journey')).getByRole('button', { name: 'Previous card' }));
   expect(page()).toMatch(/^Work2024to 2026$/);
   expect(cal.querySelector('[aria-live]').textContent).toBe('Year: 2024–2026');
@@ -188,5 +188,5 @@ test('internships get their own stack; projects section is hidden for now', () =
   expect(intern.querySelector('.ss-pos').textContent).toBe('1 / 2');
   const titles = Array.from(intern.querySelectorAll('.scene-title')).map((h) => h.textContent);
   expect(titles).toEqual(['Salesforce Administrator', 'Front-end Internship (React)']);
-  expect(document.querySelector('.journey-cal .calendar-slot').textContent).toMatch(/2026/);
+  expect(document.querySelector('.journey-year .flip-slot').textContent).toMatch(/2026/);
 });
