@@ -56,7 +56,6 @@ function story() {
 /* ───────────────────────── 3. Journey ───────────────────────── */
 function journey() {
   const st = { trigger: '.journey', start: 'top 75%' };
-  gsap.fromTo('.journey-head > *', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'expo.out', scrollTrigger: st });
   gsap.fromTo('.journey-year', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', clearProps: 'transform', scrollTrigger: st });
   gsap.fromTo('.ss--journey', { opacity: 0, y: 24, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: '.ss--journey', start: 'top 85%' } });
 }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -24,7 +24,7 @@ const pose = (p, n) => {
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-export default function SmartStack({ items, label, className = '', onChange, apiRef, loop = true, tabs = false }) {
+function SmartStack({ items, label, className = '', onChange, apiRef, loop = true, tabs = false }) {
   const n = items.length;
   const deckRef = useRef(null);
   const cardRefs = useRef([]);
@@ -295,3 +295,6 @@ export default function SmartStack({ items, label, className = '', onChange, api
     </div>
   );
 }
+
+// memo: a card change also updates the parent (the year above the journey stack); without it every card re-renders
+export default memo(SmartStack);

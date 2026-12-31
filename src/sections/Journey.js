@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import CV from '../data';
 import SmartStack from '../SmartStack';
-import FlipPanel from '../FlipPanel';
+import FlipText from '../FlipText';
 
 // Each year appears once in the rail; entries that share a year are consecutive cards.
 // Newest first, as recruiters read a CV. Internship and training cards get their own stack below.
@@ -44,46 +44,20 @@ const toCard = (s) => ({
   ),
 });
 
-// one page per year: the kind of work, the start year large, the end year small
-const yearPage = (g) => {
-  const [from, to] = g.year.split('–');
-  return (
-    <div className="year-sheet">
-      <span className="year-kind">{ENTRIES[g.indexes[0]].kind}</span>
-      <span className="year-big">{from}</span>
-      <span className="year-to">{to ? `to ${to}` : '\u00a0'}</span>
-    </div>
-  );
-};
-
 const CARDS = ENTRIES.map(toCard);
 const INTERN_CARDS = INTERNSHIPS.map(toCard);
 
 const Journey = () => {
-  const api = useRef(null);
   const [index, setIndex] = useState(0);
   const activeYear = YEARS.findIndex((g) => g.indexes.includes(index));
 
   return (
     <section className="journey" id="journey">
       <div className="wrap">
-        <div className="journey-head">
-          <p className="eyebrow">Journey</p>
-          <h2 className="h2 h2--sm">Today, <span className="soft">back to 2019.</span></h2>
-        </div>
+        <h2 className="sr-only">Journey</h2>
         <div className="journey-body">
-          <FlipPanel
-            className="journey-year"
-            label="Year"
-            pages={YEARS}
-            index={activeYear}
-            onChange={(i) => api.current?.goTo(YEARS[i].indexes[0])}
-            renderPage={yearPage}
-            getLabel={(g) => g.year}
-            prevLabel="Newer year"
-            nextLabel="Older year"
-          />
-          <SmartStack items={CARDS} label="Journey" className="ss--journey" apiRef={api} onChange={setIndex} loop={false} />
+          <p className="journey-year"><FlipText text={YEARS[activeYear].year} index={activeYear} /></p>
+          <SmartStack items={CARDS} label="Journey" className="ss--journey" onChange={setIndex} loop={false} />
         </div>
         <div className="journey-body journey-sub">
           <h3 className="sub-title">Internships</h3>

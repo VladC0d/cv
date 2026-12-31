@@ -27,7 +27,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
 - `src/App.js`: picks the page by pathname. `/contact/` renders `Nav page="contact"` plus `ContactPage`; anything else renders the landing page (`Landing`). A hash such as `#journey` scrolls to that section after the motion setup.
 - `src/sections/Top.js`: `Nav`, `Hero`, `Story` (About, with the photo). `CONTACT_HREF` is `${PUBLIC_URL}/contact/`.
 - `src/sections/Journey.js`:
-  - the current year above/beside the stack (`src/FlipPanel.js`): plain text (kind, start year large, "to …"), flips vertically to the new year when the card changes. Not a literal calendar: owner wants only the flip motion;
+  - the full year range of the current card (`2026–Present`) above/beside the stack; only this text flips (`src/FlipText.js`). No visible section heading, kind label or extra arrows (owner removed them); the h2 is sr-only;
   - the Journey stack (6 cards, no loop; newest first: Web Designer, Feb 2026 – Present);
   - the Internships stack (Salesforce + Pentalog, no loop).
 - `src/sections/Skills.js`: the "Skills" eyebrow, the heading "Toolkit", the numbers line, and the Skills stack (loops, labelled tabs).
@@ -36,10 +36,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
   - WhatsApp, GitHub, Download CV.
   - "Back to CV" link.
 - `src/sections/Projects.js`: kept for later. It is not rendered and not in the nav ("momentan").
-- `src/FlipPanel.js`: content-agnostic vertical flip (like a wall-calendar page, without the calendar look).
-  - Props: `pages`, `index` + `onChange` (controlled), `renderPage` fills `.flip-slot`, `getLabel` for screen readers, `onFlipComplete`; ref API `next()`, `prev()`, `goTo(i)`.
-  - Kept cheap on purpose (the 3D calendar version lagged): one layer, `perspective()` inside the transform, rotateX 0→90° around the top edge plus a fade, 360 ms, Web Animations API, no shadows or 3D context. Reverse plays backwards. No WAAPI or reduced motion: instant change.
-  - On phones its own arrows are hidden (the stack arrows sit right below).
+- `src/FlipText.js`: one inline text that flips vertically when it changes (out 110 ms, swap while edge-on, in 190 ms). Web Animations API, transform + opacity only; fast swipes land on the last value; reduced motion swaps at once.
 - `src/SmartStack.js`: an iPhone-style card deck.
   - Input: GSAP, pointer drag with a velocity flick (speed > 0.11 px/ms), edge friction when `loop={false}`, a multi-touch guard, trackpad deltaX, arrow keys.
   - Back cards use `hidden="until-found"` with a `beforematch` listener, so find-in-page reaches them.
@@ -68,7 +65,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
     - "+75 satisfied customers".
   - Skills stack order: Front-end, CRM & Salesforce, Customer & sales, AI tools, Home lab & networking, Office & IT, Languages, Outside work.
   - AI tools card: Claude, Claude Code, ChatGPT (GPT), Codex, Gemini, DeepSeek, Qwen, Ollama.
-  - Years are written in full (start year large, "to 2025" / "to Present" below), never "2021–25".
+  - Years are written in full, e.g. "2021–2025", never "2021–25".
   - About: photo on the right on desktop, above the text on phone.
 - **Contact**
   - It is a separate page, not a pop-up or modal.
@@ -87,6 +84,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
 
 ## Gotchas
 
+- Do not animate the SmartStack deck height: it re-laid out the page every frame and was the main lag on phones. Judge smoothness with CDP CPU throttling (6x), not at full speed. `SmartStack` is wrapped in `memo`.
 - ScrollSmoother blocks Playwright's own scrolling. Use `page.evaluate(() => el.click())` or `scrollIntoView` inside the page.
 - Infinite CSS animations (status dot) throw on `Animation.finish()`. Wrap the call in try/catch in tests.
 - jsdom lacks `scrollIntoView` and `scrollTo`. Call them optionally or avoid them in effects.
@@ -104,7 +102,7 @@ Local check: copy `build/` to `<scratch>/srv/cv`, serve it with `python3 -m http
 
 ## History (latest first)
 
-- Year rail replaced by the current year as plain text that flips vertically when the Journey card changes (a literal 3D wall calendar was tried first; it lagged and the owner wanted only the motion).
+- Year rail replaced by one line of text that flips with the Journey card; "Today, back to 2019." heading removed. A 3D calendar and a larger flip panel were tried first and lagged.
 - Web Designer (Freelance, Iași, Feb 2026 – Present) added as the newest job: 3 points on the site and in the PDF; PDF print spacing tightened to keep one page.
 - About text rewritten as a plain, person-first problem-solver statement (starts "A hands-on problem solver").
 - Salesforce Administrator card:

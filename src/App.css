@@ -189,20 +189,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
 
 /* ═════════════ 3. Journey ═════════════ */
 .journey { padding: clamp(3rem, 6vw, 5rem) 0 clamp(2.5rem, 5vw, 4rem); }
-.journey-head { margin-bottom: 36px; }
 .journey-body { display: grid; grid-template-columns: 170px minmax(0, 760px); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .journey-sub { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .sub-title { padding-top: 6px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
-/* year above the journey stack (src/FlipPanel.js): flips vertically when the card changes */
-.flip-panel { display: flex; flex-direction: column; gap: 14px; }
-.flip-stage { position: relative; }
-.flip-page { background: var(--bg); }
-.flip-page--top { position: absolute; inset: 0; transform-origin: top center; will-change: transform, opacity; }
-.flip-controls { display: flex; gap: 8px; }
-.year-sheet { display: flex; flex-direction: column; padding-top: 4px; }
-.year-kind { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
-.year-big { margin-top: 6px; font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; }
-.year-to { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--muted); }
+/* year of the current journey card; the text alone flips (src/FlipText.js) */
+.journey-year { padding-top: 6px; font-size: 26px; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.flip-text { display: inline-block; transform-origin: 50% 50%; will-change: transform, opacity; }
 .scene-kind { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 14px; color: var(--muted); font-weight: 600; }
 .scene-kind span { color: var(--blue); padding: 4px 10px; border-radius: 999px; background: rgba(106, 167, 255, 0.12); }
 .scene-title { margin-top: 14px; font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
@@ -231,7 +223,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 /* ═════════════ Smart stack (iPhone-style) ═════════════ */
 .smart-stack { display: flex; flex-direction: column; gap: 14px; width: 100%; }
 .ss--skills { max-width: 560px; }
-.ss-deck { position: relative; min-height: 160px; padding-right: 28px; transition: height 260ms var(--ease-out); overflow: hidden; border-radius: 28px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; box-sizing: content-box; }
+.ss-deck { position: relative; min-height: 160px; padding-right: 28px; overflow: hidden; border-radius: 28px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; box-sizing: content-box; }
 .ss-deck:active { cursor: grabbing; }
 .ss-deck:focus-visible { outline: 2px solid #6aa7ff; outline-offset: 6px; border-radius: 28px; }
 .ss-card {
@@ -359,9 +351,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .story-photo { order: -1; width: min(100%, 300px); }
   .numbers-grid { grid-template-columns: minmax(0, 1fr); }
   .journey-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .journey-year { margin-bottom: 4px; }
-  .journey-year .flip-controls { display: none; } /* the stack arrows right below do the same */
-  .year-big { font-size: 44px; }
+  .journey-year { padding-top: 0; font-size: 32px; }
   .project { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 @media (max-width: 560px) {
